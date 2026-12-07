@@ -28,6 +28,7 @@ SLUG = 'medical-billing-massachusetts'
 M = 'https://medcaremso.com/'
 G = {'bh-s69': 'g-4203011', 'bh-s70': 'g-75c3838', 'bh-s22': 'g-daf597e', 'bh-s23': 'g-7d1bb48', 'bh-s24': 'g-87bf82c',
      'bh-s25': 'g-0a82201', 'bh-s26': 'g-8cf2965', 'w-50': 'g-1cfdd56', 'p-0': 'g-77ebbd6'}
+MA_HERO = 412239                         # massachusetts-banner.webp (1920x900), uploaded by the client
 IMG_TELE, IMG_DUAL = 380216, 380042      # existing illustrations used by the Behavioral Health rows
 
 
@@ -467,7 +468,9 @@ def build(ca, tx):
     random.seed(4120)
     CA = {e['id']: copy.deepcopy(e) for e in ca}
     TX = {e['id']: copy.deepcopy(e) for e in tx}
-    CA['d8ac86e'] = json.loads(json.dumps(CA['d8ac86e']).replace('Medical Billing California', 'Medical Billing Massachusetts'))
+    hero = json.dumps(CA['d8ac86e']).replace('"image-attachment-id", "value": 376853}', f'"image-attachment-id", "value": {MA_HERO}}}')
+    assert str(MA_HERO) in hero, 'hero image id not swapped'
+    CA['d8ac86e'] = json.loads(hero.replace('Medical Billing California', 'Medical Billing Massachusetts'))
 
     for sec in list(CA.values()) + list(TX.values()):
         for i, t in TEXTS.items():

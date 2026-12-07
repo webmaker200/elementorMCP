@@ -12,7 +12,7 @@ Content: Google Doc "Medical Billing Services in Massachusetts" (1yP6-qGr8SWtfMz
 - Use `--password PW` instead of `--public` to keep the page private for review. The post id is in `POST_ID.txt`.
 
 ## Sections, in the doc's order
-1. Hero and form: California d8ac86e. The hero photo is California's generic doctor image, because the Media Library has no Massachusetts image.
+1. Hero and form: California d8ac86e, with the client's banner `massachusetts-banner.webp` (media 412239, 1920×900) and a solid white form box.
 2. KPIs: California ad92569, without the green box.
 3. **New:** MassHealth decision tree: who gets the claim, with BILL/BH tags and the "Plans change" note.
 4. **New:** MassHealth claim timeline: navy background, 5 checkpoints on a gradient line, and an audit button. On tablet and mobile the line runs vertically.
