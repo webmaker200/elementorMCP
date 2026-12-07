@@ -402,7 +402,7 @@ def vs_section():
        'background: var(--PureWhite); border: 1px solid #E3E9EF; box-shadow: 0 8px 24px rgba(15, 45, 78, 0.05);',
         tablet='flex-direction: column; align-items: center; text-align: center; gap: 16px;',
         mobile='padding: 22px 18px;')
-    return section([h2(VS_H), intro(VS_P), grid, foot], 'background-color: var(--PureWhite);')
+    return section([h2(VS_H), intro(VS_P), grid, foot], 'background-color: var(--AzureMist);')
 
 
 SERVICE_ICONS = [
@@ -469,9 +469,10 @@ def build(ca, sp, tx):
         hd, pp = card['elements']
         hd['settings']['title']['value'] = title
         pp['settings']['paragraph']['value'] = body
-        add_css(card, HOVER)
+        add_css(card, 'background-color: var(--PureWhite); ' + HOVER)
     grid['elements'] = cards
     set_grid_rows(grid, 3, 6)
+    add_css(find(pay, 'b27b9a5'), 'background-color: var(--PureWhite);')     # CTA box: white, arcs kept
 
     # services: own layout (white icon cards, 4 per row) so it doesn't repeat the Lose Revenue cards
     srv = services_section()
@@ -496,10 +497,13 @@ def build(ca, sp, tx):
 
     # section backgrounds: neighbours always differ, brand variables only
     for sec, var in ((kpi, 'PureWhite'), (pay, 'LightGreenBackground'), (bill, 'PureWhite'), (CA['ce0a3b8'], 'BackGround'),
-                     (CA['75d5ffd'], 'AzureMist'), (CA['d303d44'], 'PureWhite'), (CA['df3702f'], 'BackGround')):
+                     (CA['75d5ffd'], 'DeepSkyBlue'), (CA['d303d44'], 'PureWhite'), (CA['df3702f'], 'BackGround')):
         add_css(sec, f'background-color: var(--{var});')
     tst = CA['5f5a6aed']['settings']
-    tst.update({'background_background': 'classic', 'background_color': '#F8F8F8'})   # V3 container; = BackGround
+    tst.update({'background_background': 'classic', 'background_color': '#FFFFFF'})   # V3 container; = PureWhite
+    add_css(find(CA['75d5ffd'], '9f42ec6'), 'color: var(--PureWhite);')                # EHR heading on DeepSkyBlue
+    add_css(CA['75d5ffd'], '& .elementor-swiper-button { color: var(--PureWhite) !important; } '          # carousel arrows on DeepSkyBlue
+                           '& .elementor-swiper-button svg { fill: var(--PureWhite) !important; }')
 
     page = [CA['d8ac86e'], kpi, region_section(), pay, srv, bill, CA['ce0a3b8'], CA['75d5ffd'],
             cities_section(), measure_section(), vs_section(), CA['5f5a6aed'], CA['d303d44'], CA['df3702f']]
