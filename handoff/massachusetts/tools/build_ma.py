@@ -138,15 +138,15 @@ TREE_NOTE = ('<strong>Plans change.</strong> ' + x('https://www.mass.gov/doc/all
 TL_H = 'The MassHealth <span>Claim Timeline</span>'
 TL_P = 'MassHealth has strict time limits and they are shorter than many commercial plans. Missing one deadline is losing a valid claim.'
 TIMELINE = [
-    ('Before the visit', 'Day 0', 'Three checks', '#3D8FD6',
+    ('Before the visit', 'Day 0', 'Three checks', '#9CD8F6',
      'Confirm the plan type in POSC, check for other insurance, and ' + x('https://www.mass.gov/info-details/aca-section-6401-ordering-referring-and-prescribing-provider-requirements', 'make sure any ordering or referring provider is enrolled with MassHealth') + '. A claim is denied if that provider\'s NPI is missing or the provider isn\'t enrolled.'),
-    ('Other coverage', 'Bill them first', 'Other insurance pays first', '#2FA4A0',
+    ('Other coverage', 'Bill them first', 'Other insurance pays first', '#95C59C',
      'MassHealth is the payer of last resort. Under coordination of benefits, Medicare or the commercial plan is billed first, and MassHealth must receive the claim within 90 days of that plan’s explanation of benefits (EOB).'),
     ('First Deadline', 'Day 90', 'MassHealth must have the claim', '#7EB13E',
      'Under ' + x('https://www.mass.gov/info-details/masshealth-billing-and-claims-claims-submission', '130 CMR 450.309') + ' and M.G.L. c. 118E §38, MassHealth must receive the claim within 90 days of the visit. Late claims are denied with error code 296 unless a ' + x('https://www.mass.gov/doc/all-provider-bulletin-179-90-day-waiver-request-and-new-90-day-waiver-request-form/download', '90-day waiver') + ' applies, such as coverage granted after the visit.'),
-    ('Last chance to correct', 'Month 12', 'Final resubmission date', '#F0A947',
+    ('Last chance to correct', 'Month 12', 'Final resubmission date', '#EDA01C',
      'A claim sent on time can be fixed and resubmitted, but only up to 12 months from the date of service. The final deadline in ' + x('https://www.law.cornell.edu/regulations/massachusetts/130-CMR-450-314', '130 CMR 450.314') + ', except as allowed in 450.313 and 450.323. Claims past it are denied with error code ' + x('https://www.mass.gov/info-details/billing-timelines-and-appeal-procedures', '853 or 855') + '.'),
-    ('With other insurance', 'Month 18', 'Final deadline, extended', '#E8604C',
+    ('With other insurance', 'Month 18', 'Final deadline, extended', '#EDA01C',
      'When another insurer is billed first, the final deadline stretches to 18 months from the date of service.'),
 ]
 TL_END = 'We track every MassHealth claim against these dates, so nothing ages past a deadline unnoticed.'
@@ -279,7 +279,7 @@ def timeline_section(cta_button):
                             f'&::before {{ content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 2px); height: 4px; '
                             f'background: linear-gradient(90deg, {c}, {nxt}); }} '
                             f'&::after {{ content: ""; position: absolute; left: 0; top: calc(50% - 10px); width: 20px; height: 20px; box-sizing: border-box; '
-                            f'border-radius: 50%; border: 4px solid {c}; background: #0F2A47; }}',
+                            f'border-radius: 50%; border: 4px solid {c}; background: var(--DeepSkyBlue); }}',
                         tablet=f'grid-column: 1; grid-row: {2 * k - 1} / span 2; height: auto; '
                                f'&::before {{ left: calc(50% - 2px); right: auto; top: {"10px" if k == 1 else "0"}; bottom: 0; width: 4px; height: auto; '
                                f'background: linear-gradient(180deg, {c}, {nxt}); }} &::after {{ left: calc(50% - 10px); top: 6px; }}'))
@@ -299,7 +299,7 @@ def timeline_section(cta_button):
     return section([h2(TL_H, 'text-align: center; color: var(--PureWhite);', span='var(--HealthGreen)'),
                     intro(TL_P, 'width: 70%; text-align: center; color: rgba(255, 255, 255, 0.78);',
                           tablet='width: 100%; color: rgba(255, 255, 255, 0.78);', mobile='color: rgba(255, 255, 255, 0.78);'), line, foot],
-                   'background-color: #0F2A47;')
+                   'background-color: var(--DeepSkyBlue);')
 
 
 def cred_section():
@@ -349,8 +349,7 @@ def every_section():
     for k, (icon, title, body) in enumerate(EVERY):
         dark = k % 2 == 0
         fg, sub = ('var(--PureWhite)', 'rgba(255, 255, 255, 0.8)') if dark else (NAVY, 'var(--DarkGray)')
-        bgc = 'linear-gradient(160deg, #2C6CA8 0%, #1B4F86 100%)' if k == 0 else (
-            'linear-gradient(160deg, #22558C 0%, #163F6C 100%)' if dark else 'var(--PureWhite)')
+        bgc = 'var(--DeepSkyBlue)' if dark else 'var(--PureWhite)'
         ico = ICONS[icon]
         cards.append(div([
             div([div([], f'flex: 0 0 44px; width: 44px; height: 44px; border-radius: 10px; background: {"rgba(255,255,255,0.16)" if dark else "#7EB13E"}; '
@@ -376,7 +375,7 @@ def every_section():
                 intro(EVERY_P, 'width: 100%; text-align: start;', tablet='text-align: center;')],
                'width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 8%; align-items: end;',
                tablet='grid-template-columns: minmax(0, 1fr); row-gap: 14px;')
-    return section([head, row], 'background-color: #F4F7F1;')
+    return section([head, row], 'background-color: var(--BackGround);')
 
 
 def where_section():
@@ -401,6 +400,36 @@ def bh_row(img_id, alt, title, kids, image_first, gsec):
     text = div([h2(title, 'text-align: start;', mobile='font-size: 1.6rem; text-align: center;')] + kids, gclasses=(G['bh-s25'], G['w-50'], G['p-0']))
     pic = div([image(img_id, alt, (G['bh-s23'] if image_first else G['bh-s26'],))], gclasses=(G['bh-s24'], G['w-50'], G['p-0']))
     return el('e-flexbox', children=[pic, text] if image_first else [text, pic], widget=False, gclasses=(G[gsec], PARENT))
+
+
+PAYER_ICONS = [
+    "<path d='M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z'/><path d='M12 9v6M9 12h6'/>",                                       # Medicare
+    "<path d='M9 3h6v6h6v6h-6v6H9v-6H3V9h6z'/>",                                                                                # Blue Cross
+    "<path d='M4 21V5l8-3 8 3v16'/><path d='M9 21v-5h6v5'/><path d='M8 8h.01M12 8h.01M16 8h.01M8 12h.01M12 12h.01M16 12h.01'/>",  # Point32Health / commercial
+    "<circle cx='9' cy='8' r='3.5'/><path d='M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6'/><path d='M16 4.6a3.5 3.5 0 0 1 0 6.8'/><path d='M18 14.4c2.1.7 3.5 2.7 3.5 5.6'/>",  # state employees / marketplace
+]
+
+
+def payers_section():
+    """Same card layout as the New York "Our Medical Billing Services in NY" section."""
+    cards = []
+    for k, ((title, body), icon) in enumerate(zip(PAYERS, PAYER_ICONS), 1):
+        cards.append(div([
+            div([div([], 'flex: 0 0 48px; width: 48px; height: 48px; border-radius: 12px; background: var(--DeepSkyBlue); position: relative; '
+                         f'&::before {{ content: ""; position: absolute; inset: 0; background: {stroke_icon(icon)} center / 24px 24px no-repeat; }}'),
+                 p(f'{k:02d}', 'color: var(--LightSkyBlue); font-size: 2rem; font-weight: 700; line-height: 1;')],
+                'display: flex; flex-direction: row; align-items: flex-start; justify-content: space-between;'),
+            h(title, 'h3', f'color: {NAVY}; font-size: 1.1rem; font-weight: 600; line-height: 1.35;'),
+            p(body, 'color: var(--DarkGray); font-size: 15px; line-height: 165%;', gclasses=(TEXT,), mobile='font-size: 15px;'),
+        ], 'position: relative; display: flex; flex-direction: column; gap: 14px; padding: 26px 22px 28px; border-radius: 16px; '
+           'background: var(--PureWhite); border: 1px solid var(--Lightgray); border-bottom: 3px solid var(--HealthGreen); '
+           'box-shadow: 0 8px 22px rgba(15, 45, 78, 0.05); ' + HOVER))
+    grid = div(cards, 'width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px;',
+               tablet_extra='grid-template-columns: repeat(2, minmax(0, 1fr));',
+               mobile='grid-template-columns: minmax(0, 1fr); gap: 16px;')
+    return section([h2('Massachusetts Payers We Bill'),
+                    intro(TEXTS['92ae833'], 'width: 80%; text-align: center; & a { color: var(--DeepSkyBlue); text-decoration: underline; }'),
+                    grid], 'background-color: var(--AzureMist);')
 
 
 def tele_section():
@@ -447,21 +476,22 @@ def build(ca, tx):
             except IndexError:
                 pass
 
+    add_css(find(CA['d8ac86e'], '8202ebb'), 'background-color: var(--PureWhite);')   # hero form box: solid white
+    ehr = TX['57e694b']
+    add_css(ehr, 'background-color: var(--DeepSkyBlue); & .elementor-swiper-button { color: var(--PureWhite) !important; } '
+                 '& .elementor-swiper-button svg { fill: var(--PureWhite) !important; }')
+    add_css(find(ehr, 'a9838b4'), 'color: var(--PureWhite);')
     kpi = CA['ad92569']
     kpi['elements'] = [e for e in kpi['elements'] if e['id'] != '476839a']
 
     # payers (Texas compliance cards); its CTA box becomes the MassHealth CTA section
     pay = TX['1d90565']
-    for card, (title, body) in zip(find(pay, '80b07a8')['elements'], PAYERS):
-        hd, pp = card['elements']
-        hd['settings']['title']['value'] = title
-        pp['settings']['paragraph']['value'] = body
-        add_css(card, HOVER)
     cta_box = pay['elements'].pop()
     assert cta_box['id'] == '49834db'
     ny.BUTTON['src'] = find(cta_box, 'ef30ad8')
     add_css_bp(cta_box, 'mobile', 'width: 100%; background-image: none;')
-    cta = section([cta_box], 'background-color: var(--PureWhite);')
+    add_css(cta_box, 'background-color: var(--PureWhite);')
+    cta = section([cta_box], 'background-color: var(--BackGround);')
 
     # services we provide (Texas pastel cards): paragraph -> check list
     srv = TX['f73fb14']
@@ -488,7 +518,7 @@ def build(ca, tx):
                                'settings': {'html': LINK_JS, '_css_classes': 'ma-links'}})
 
     page = [CA['d8ac86e'], kpi, tree_section(), timeline_section(ny.button('Get My Free Billing Audit')), cta, srv,
-            cred_section(), pay, tele_section(), dual_section(), every_section(), where_section(),
+            cred_section(), payers_section(), tele_section(), dual_section(), every_section(), where_section(),
             CA['ce0a3b8'], TX['57e694b'], CA['5f5a6aed'], CA['d303d44'], bottom]
     out = json.loads(re.sub(r'utm_source=medical-billing-[a-z-]+', 'utm_source=' + SLUG, json.dumps(page)))
     seen = set()
