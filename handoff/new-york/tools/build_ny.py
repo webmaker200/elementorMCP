@@ -28,6 +28,7 @@ PARENT, H2, TEXT = 'g-a19eb3a', 'g-0a6ebf3', 'g-6181ecc'   # parent-container, s
 HOVER = ('transition: transform .3s ease, box-shadow .3s ease; '
          '&:hover { transform: scale(1.02); box-shadow: 0 12px 30px rgba(3, 103, 161, 0.14); }')
 NAVY = '#13314F'
+REPORT_IMG = 412220   # monthly-billing-report-sample.webp (assets/), alt text set in the Media Library
 
 
 def a(href, text):
@@ -330,53 +331,12 @@ def measure_section():
                 div(items, 'display: flex; flex-direction: column; margin-top: 6px;')],
                'width: 52%; display: flex; flex-direction: column; gap: 18px;', tablet='width: 100%;')
 
-    lbl = lambda t: p(t, f'{LABEL} color: #1F3B57;')
-    bars = []
-    for name, w, c in (('Medicare (NGS)', 82, '#1F5F95'), ('Anthem BCBS', 64, '#1F5F95'), ('Healthfirst', 48, '#1F5F95'),
-                       ('Excellus BCBS', 36, '#7EB13E')):
-        bars.append(div([p(name, 'color: var(--DarkGray); font-size: 12.5px; line-height: 1.3;'),
-                         div([], f'height: 8px; border-radius: 99px; background: var(--LightSkyBlue); position: relative; overflow: hidden; '
-                                 f'&::before {{ content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: {w}%; '
-                                 f'background: {c}; border-radius: 99px; }}')],
-                        'display: grid; grid-template-columns: 108px minmax(0, 1fr); align-items: center; column-gap: 14px;'))
-    denials = []
-    for txt, badge, fixed in (('Patient’s plan changed before the visit', 'Fixed', True),
-                              ('Approval missing for the service', 'In progress', False),
-                              ('Claim sent to the wrong Blue plan', 'Fixed', True)):
-        denials.append(div([
-            p(txt, f'color: {NAVY}; font-size: 12.5px; line-height: 1.35;'),
-            p(badge, 'flex: 0 0 auto; font-size: 10.5px; font-weight: 600; border-radius: 6px; padding: 3px 8px; '
-                     + ('color: #4E8A1F; background: var(--LightGreenBackground);' if fixed else 'color: var(--DeepSkyBlue); background: var(--AzureMist);')),
-        ], 'display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; '
-           'padding: 10px 14px; border-radius: 8px; background: var(--BackGround);'))
-    cols = []
-    for lab, hgt, c in (('0–30', 86, '#1F5F95'), ('31–60', 56, '#4F8CC2'), ('61–90', 34, '#7EB13E'), ('90+', 18, '#F0A947')):
-        cols.append(div([div([], f'width: 100%; height: {hgt}px; border-radius: 4px 4px 0 0; background: {c};'),
-                         p(lab, 'color: var(--DarkGray); font-size: 11px; text-align: center;')],
-                        'flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px;'))
-    card = div([
-        div([p('Monthly Billing Report', 'color: var(--PureWhite); font-size: 15px; font-weight: 600;'),
-             p('Sample', 'color: var(--PureWhite); font-size: 11px; border-radius: 999px; padding: 3px 10px; '
-                         'background: rgba(255, 255, 255, 0.18);')],
-            'display: flex; flex-direction: row; align-items: center; justify-content: space-between; padding: 18px 22px; '
-            'background: var(--DeepSkyBlue);'),
-        div([lbl('Payments by payer'), div(bars, 'display: flex; flex-direction: column; gap: 10px;'),
-             lbl('Top denial reasons'), div(denials, 'display: flex; flex-direction: column; gap: 8px;'),
-             lbl('A/R by age (days)'),
-             div(cols, 'display: flex; flex-direction: row; align-items: flex-end; gap: 10px; height: 112px; '
-                       'border-bottom: 1px solid #E3EAF1;'),
-             div([p('AM', 'flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; background: var(--HealthGreen); '
-                          'color: var(--PureWhite); font-size: 13px; font-weight: 600; line-height: 40px; text-align: center;'),
-                  div([p('Your account manager', f'color: {NAVY}; font-size: 13px; font-weight: 600;'),
-                       p('Monthly review call · direct line', 'color: var(--DarkGray); font-size: 12px;')],
-                      'display: flex; flex-direction: column; gap: 2px;')],
-                 'display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; '
-                 'background: var(--BackGround); margin-top: 4px;'),
-             p('Illustrative sample, not real client data', 'color: #8A97A6; font-size: 11px; text-align: center;')],
-            'display: flex; flex-direction: column; gap: 14px; padding: 22px;', mobile='padding: 18px;'),
-    ], 'width: 42%; border-radius: 18px; overflow: hidden; background: var(--PureWhite); '
-       'box-shadow: 0 22px 50px rgba(15, 45, 78, 0.12); ' + HOVER,
-        tablet='width: 100%; max-width: 560px;')
+    # the sample report is a single WebP (media 412220, captured from the earlier element version; shadow baked in)
+    card = el('e-image', {'image': {'$$type': 'image', 'value': {'src': {'$$type': 'image-src', 'value': {
+        'id': {'$$type': 'image-attachment-id', 'value': REPORT_IMG}, 'url': None}}, 'size': s('full')}}},
+        styles=st('width: 46%; height: auto; max-width: 620px; margin-inline-end: -24px; transition: transform .3s ease; '
+                  '&:hover { transform: scale(1.02); }',
+                  tablet='width: 100%; max-width: 600px; margin-inline-end: 0;'))
     row = div([left, card], 'width: 100%; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 6%;',
               tablet='flex-direction: column; gap: 40px;')
     return section([row], 'background-color: var(--LightGreenBackground);')
