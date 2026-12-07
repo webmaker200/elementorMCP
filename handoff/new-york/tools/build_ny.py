@@ -276,9 +276,9 @@ def region_section():
         p(REGION_NOTE, 'color: var(--DarkGray); line-height: 170%; & strong { color: var(--DeepSkyBlue); font-weight: 600; }',
           gclasses=(TEXT,)),
     ], 'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 18px; padding: 20px 26px; border-radius: 14px; '
-       'background: var(--PureWhite); border-left: 4px solid var(--HealthGreen);',
+       'background: var(--AzureMist); border-left: 4px solid var(--HealthGreen);',
         mobile='align-items: flex-start; padding: 18px;')
-    return section([h2(REGION_H), intro(REGION_P), table, note], 'background-color: var(--AzureMist);')
+    return section([h2(REGION_H), intro(REGION_P), table, note], 'background-color: var(--PureWhite);')
 
 
 def cities_section():
@@ -456,6 +456,7 @@ def build(ca, sp, tx):
                 pass
 
     # KPIs: heading + three numbers only (the doc has no "Claim More, Faster" box)
+    add_css(find(CA['d8ac86e'], '8202ebb'), 'background-color: var(--PureWhite);')   # hero form box: solid white
     kpi = CA['ad92569']
     kpi['elements'] = [e for e in kpi['elements'] if e['id'] != '476839a']
 
@@ -494,7 +495,7 @@ def build(ca, sp, tx):
         cont['elements'][0]['settings']['paragraph']['value'] = ans
 
     # section backgrounds: neighbours always differ, brand variables only
-    for sec, var in ((kpi, 'PureWhite'), (pay, 'PureWhite'), (bill, 'PureWhite'), (CA['ce0a3b8'], 'BackGround'),
+    for sec, var in ((kpi, 'PureWhite'), (pay, 'LightGreenBackground'), (bill, 'PureWhite'), (CA['ce0a3b8'], 'BackGround'),
                      (CA['75d5ffd'], 'AzureMist'), (CA['d303d44'], 'PureWhite'), (CA['df3702f'], 'BackGround')):
         add_css(sec, f'background-color: var(--{var});')
     tst = CA['5f5a6aed']['settings']
