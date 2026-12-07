@@ -22,6 +22,7 @@ def _post(body, hdr=False):
     cmd = ['curl', '-sS', '-m', '300', '-X', 'POST', '-H', 'Content-Type: application/json', '-H', 'Accept: application/json, text/event-stream', '-H', AUTH]
     if _sid[0]:
         cmd += ['-H', 'Mcp-Session-Id: ' + _sid[0]]
+        cmd += ['-H', 'MCP-Protocol-Version: 2025-06-18']  # required by the server for 2025-06-18 sessions
     if hdr:
         cmd += ['-D', '/tmp/claude-0/_healus_h.txt']
     cmd += ['--data', '@' + f, URL]
