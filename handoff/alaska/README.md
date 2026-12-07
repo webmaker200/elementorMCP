@@ -15,7 +15,7 @@ The client asked for a standard layout rather than a copy of every screenshot. T
 ## Sections and backgrounds
 | # | Section | Source | Background |
 |---|---|---|---|
-| 1 | Hero, centred, with "Book a Free Billing Audit" button | Texas 3eac846; banner 412204 | photo |
+| 1 | Hero: copy on the left, audit form on the right in a solid white box (same as Massachusetts and New York) | California d8ac86e; banner 412204 | photo |
 | 2 | The Numbers Behind Cleaner Alaska Claims (4 KPIs and intro) | California ad92569 | white |
 | 3 | Outsourced services (8 icon cards, 4 per row) | new | light grey |
 | 4 | Billing laws (6 cards) and "Get a Free Alaska Claims Review" box | Texas 1d90565 | white |

@@ -2,7 +2,7 @@
 
 The client asked for a standard layout rather than a copy of every screenshot, so sections are a mix of
 existing site sections and new V4 ones, with no layout repeated back to back:
-  hero (centred + button)                      <- Texas 3eac846, client banner 412204
+  hero (copy + audit form, white form box)     <- California d8ac86e, client banner 412204
   KPIs (4 numbers + intro)                     <- California ad92569
   outsourced services (8)                      new: icon cards, 4 per row (as New York services)
   billing laws (6) + claims-review CTA box     <- Texas 1d90565 (2-col cards + CTA)
@@ -39,10 +39,9 @@ DESC = 'Medical billing services in Alaska for Medicaid, Medicare and Premera. C
 
 # ---------------------------------------------------------------- copy (content doc; obvious typos fixed, see README)
 TEXTS = {
-    # hero (Texas)
-    '7e6c334': 'Medical Billing Services in Alaska for Medicaid, Medicare, and Commercial Claims',
-    '09ca777': 'MedCare MSO offers medical billing services in Alaska with one goal: getting your claims paid correctly the first time. We work with physician groups, tribal health organizations, critical access hospitals, community health centers and behavioral health and specialty practices, from Anchorage to Fairbanks and across Southeast. We handle the billing, from the first eligibility check to the final payment, so your time goes to your patients.',
-    '2298cbb': 'Book a Free Billing Audit',
+    # hero (California)
+    '9e08573': 'Medical Billing Services in Alaska for Medicaid, Medicare, and Commercial Claims',
+    '5813535': 'MedCare MSO offers medical billing services in Alaska with one goal: getting your claims paid correctly the first time. We work with physician groups, tribal health organizations, critical access hospitals, community health centers and behavioral health and specialty practices, from Anchorage to Fairbanks and across Southeast. We handle the billing, from the first eligibility check to the final payment, so your time goes to your patients.',
     # KPIs (California)
     '2cc357f': 'The Numbers Behind Cleaner Alaska Claims',
     # laws (Texas)
@@ -285,11 +284,12 @@ def build(ca, tx):
     CA = {e['id']: copy.deepcopy(e) for e in ca}
     TX = {e['id']: copy.deepcopy(e) for e in tx}
 
-    hero = json.dumps(TX['3eac846']).replace('"image-attachment-id", "value": 387366}', f'"image-attachment-id", "value": {AK_HERO}}}')
+    # hero: same split layout as the other state pages (California d8ac86e: copy left, audit form right in a white box)
+    hero = json.dumps(CA['d8ac86e']).replace('"image-attachment-id", "value": 376853}', f'"image-attachment-id", "value": {AK_HERO}}}')
     assert str(AK_HERO) in hero, 'hero image not swapped'
-    TX['3eac846'] = json.loads(hero)
-
-    hp = find(TX['3eac846'], '09ca777')     # hero copy stays white on every device (Texas sets a dark mobile colour)
+    CA['d8ac86e'] = json.loads(hero.replace('Medical Billing California', 'Medical Billing Alaska'))
+    add_css(find(CA['d8ac86e'], '8202ebb'), 'background-color: var(--PureWhite);')
+    hp = find(CA['d8ac86e'], '5813535')     # hero copy stays white on every device (global-text sets a dark mobile colour)
     for bp in ('desktop', 'tablet', 'mobile_extra', 'mobile'):
         add_css_bp(hp, bp, 'color: var(--PureWhite) !important;')
     for sec in list(CA.values()) + list(TX.values()):
@@ -370,7 +370,7 @@ def build(ca, tx):
     bottom['elements'].append({'id': nid(), 'elType': 'widget', 'widgetType': 'html', 'isInner': False, 'elements': [],
                                'settings': {'html': LINK_JS.replace('ma-links', 'ak-links'), '_css_classes': 'ak-links'}})
 
-    page = [TX['3eac846'], kpi, services_section(), laws, medicaid_section(), pay, tribal_section(), steps_section(),
+    page = [CA['d8ac86e'], kpi, services_section(), laws, medicaid_section(), pay, tribal_section(), steps_section(),
             cities_section(), ehr, why_section(), CA['5f5a6aed'], CA['d303d44'], bottom]
     out = json.loads(re.sub(r'utm_source=[a-z0-9-]+', 'utm_source=' + SLUG, json.dumps(page)))
     seen = set()
