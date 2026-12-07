@@ -445,6 +445,38 @@ def vs_section():
     return section([h2(VS_H), intro(VS_P), grid, foot], 'background-color: var(--PureWhite);')
 
 
+SERVICE_ICONS = [
+    "<path d='M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z'/><path d='M9 12l2 2 4-4'/>",                       # eligibility
+    "<rect x='5' y='4' width='14' height='17' rx='2'/><path d='M9 4V3h6v1'/><path d='M9 13l2 2 4-4'/>",        # prior auth
+    "<path d='M8 8l-4 4 4 4'/><path d='M16 8l4 4-4 4'/><path d='M14 5l-4 14'/>",                               # coding
+    "<path d='M21 3L10 14'/><path d='M21 3l-7 18-4-7-7-4z'/>",                                                  # claim submission
+    "<rect x='3' y='6' width='18' height='13' rx='2'/><path d='M3 10h18'/><path d='M7 15h4'/>",               # payment posting
+    "<path d='M20 11a8 8 0 1 0-2.3 5.7'/><path d='M20 4v7h-7'/>",                                               # denials / appeals
+    "<circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/>",                                                   # A/R follow-up
+    "<rect x='3' y='5' width='18' height='14' rx='2'/><circle cx='9' cy='11' r='2.5'/><path d='M5.5 16.5c.7-1.6 2-2.5 3.5-2.5s2.8.9 3.5 2.5'/><path d='M15 10h3M15 13h3'/>",  # credentialing
+]
+
+
+def services_section():
+    cards = []
+    for k, ((title, body), icon) in enumerate(zip(SERVICES, SERVICE_ICONS), 1):
+        cards.append(div([
+            div([div([], 'flex: 0 0 48px; width: 48px; height: 48px; border-radius: 12px; background: var(--DeepSkyBlue); position: relative; '
+                         f'&::before {{ content: ""; position: absolute; inset: 0; background: {stroke_icon(icon)} center / 24px 24px no-repeat; }}'),
+                 p(f'{k:02d}', 'color: var(--LightSkyBlue); font-size: 2rem; font-weight: 700; line-height: 1;')],
+                'display: flex; flex-direction: row; align-items: flex-start; justify-content: space-between;'),
+            h(title, 'h3', f'color: {NAVY}; font-size: 1.1rem; font-weight: 600; line-height: 1.35;'),
+            p(body, 'color: var(--DarkGray); font-size: 15px; line-height: 165%; '
+                    '& a { color: var(--DeepSkyBlue); text-decoration: underline; }', gclasses=(TEXT,), mobile='font-size: 15px;'),
+        ], 'position: relative; display: flex; flex-direction: column; gap: 14px; padding: 26px 22px 28px; border-radius: 16px; '
+           'background: var(--PureWhite); border: 1px solid var(--Lightgray); border-bottom: 3px solid var(--HealthGreen); '
+           'box-shadow: 0 8px 22px rgba(15, 45, 78, 0.05); ' + HOVER))
+    grid = div(cards, 'width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px;',
+               tablet_extra='grid-template-columns: repeat(2, minmax(0, 1fr));',
+               mobile='grid-template-columns: minmax(0, 1fr); gap: 16px;')
+    return section([h2(SERVICES_H), intro(SERVICES_P, 'width: 80%; text-align: center;'), grid], 'background-color: var(--BackGround);')
+
+
 # ---------------------------------------------------------------- build
 def build(ca, sp, tx):
     random.seed(386956)
@@ -480,21 +512,8 @@ def build(ca, sp, tx):
     grid['elements'] = cards
     set_grid_rows(grid, 3, 6)
 
-    # services: same blue cards as "Where New York Practices Lose Revenue" (California payer-card layout), 8 cards, 2 per row
-    srv = copy.deepcopy(next(e for e in ca if e['id'] == 'd4a5b2b'))
-    srv['elements'] = [e for e in srv['elements'] if e['id'] != 'b27b9a5']      # no CTA box here
-    set_text(find(srv, 'c86391c'), SERVICES_H)
-    set_text(find(srv, '29080ac'), SERVICES_P)
-    sgrid = find(srv, '3cc985f')
-    scards = [copy.deepcopy(sgrid['elements'][0]) for _ in SERVICES]
-    for card, (title, body) in zip(scards, SERVICES):
-        hd, pp = card['elements']
-        hd['settings']['title']['value'] = title
-        pp['settings']['paragraph']['value'] = body
-        add_css(card, HOVER)
-    sgrid['elements'] = scards
-    set_grid_rows(sgrid, 4, 8)
-    add_css_bp(sgrid, 'mobile_extra', 'grid-template-rows: none;')
+    # services: own layout (white icon cards, 4 per row) so it doesn't repeat the Lose Revenue cards
+    srv = services_section()
 
     # payers we bill (Texas pastel cards); the doc has no intro paragraph
     bill = TX['f73fb14']
@@ -515,7 +534,7 @@ def build(ca, sp, tx):
         cont['elements'][0]['settings']['paragraph']['value'] = ans
 
     # section backgrounds: neighbours always differ, brand variables only
-    for sec, var in ((kpi, 'PureWhite'), (pay, 'PureWhite'), (srv, 'BackGround'), (bill, 'PureWhite'), (CA['ce0a3b8'], 'BackGround'),
+    for sec, var in ((kpi, 'PureWhite'), (pay, 'PureWhite'), (bill, 'PureWhite'), (CA['ce0a3b8'], 'BackGround'),
                      (CA['75d5ffd'], 'AzureMist'), (CA['d303d44'], 'PureWhite'), (CA['df3702f'], 'BackGround')):
         add_css(sec, f'background-color: var(--{var});')
     tst = CA['5f5a6aed']['settings']
