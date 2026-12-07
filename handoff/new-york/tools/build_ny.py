@@ -339,14 +339,14 @@ def measure_section():
                   tablet='width: 100%; max-width: 600px; margin-inline-end: 0;'))
     row = div([left, card], 'width: 100%; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 6%;',
               tablet='flex-direction: column; gap: 40px;')
-    return section([row], 'background-color: var(--LightGreenBackground);')
+    return section([row], 'background-color: var(--AzureMist);')
 
 
 def vs_section():
     n = len(VS)
     rows_mx = 1 + 2 * n
     kids = [
-        div([], f'grid-column: 1; grid-row: 1 / -1; border-radius: 18px; background: var(--Lightgray);'),
+        div([], f'grid-column: 1; grid-row: 1 / -1; border-radius: 18px; background: var(--PureWhite); border: 1px solid var(--Lightgray);'),
         div([], f'grid-column: 3; grid-row: 1 / -1; border-radius: 18px; '
                 'background-color: var(--DeepSkyBlue); box-shadow: 0 18px 40px rgba(3, 103, 161, 0.28);',
             mobile_extra='grid-column: 2;'),
@@ -402,7 +402,7 @@ def vs_section():
        'background: var(--PureWhite); border: 1px solid #E3E9EF; box-shadow: 0 8px 24px rgba(15, 45, 78, 0.05);',
         tablet='flex-direction: column; align-items: center; text-align: center; gap: 16px;',
         mobile='padding: 22px 18px;')
-    return section([h2(VS_H), intro(VS_P), grid, foot], 'background-color: var(--AzureMist);')
+    return section([h2(VS_H), intro(VS_P), grid, foot], 'background-color: var(--BackGround);')
 
 
 SERVICE_ICONS = [
