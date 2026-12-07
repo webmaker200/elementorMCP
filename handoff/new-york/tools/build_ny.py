@@ -256,15 +256,15 @@ def region_section():
                 'display: flex; flex-direction: row; align-items: flex-start; gap: 14px;'),
             p(blue, 'color: var(--DeepSkyBlue); font-size: 15px; line-height: 1.55;', tablet='font-size: 14px;',
               mobile_extra=cell_lbl('Main Blue plan')),
-            div([div([p(o, 'font-size: 12.5px; font-weight: 500; line-height: 1.3; color: #3F6E1E; background: #EEF6E7; '
-                           'border: 1px solid #D3E8C2; border-radius: 999px; padding: 5px 12px;') for o in others],
+            div([div([p(o, 'font-size: 12.5px; font-weight: 500; line-height: 1.3; color: #3F6E1E; background: var(--LightGreenBackground); '
+                           'border: 1px solid var(--PastelGreen); border-radius: 999px; padding: 5px 12px;') for o in others],
                      'display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; align-content: flex-start;')],
                 'display: block;', mobile_extra=cell_lbl('Other plans you\'ll see')),
             p(change, 'color: var(--DarkGray); font-size: 15px; line-height: 1.55;', tablet='font-size: 14px;',
               mobile_extra=cell_lbl('What changes for billing')),
         ], TBL_COLS + ' align-items: start; padding: 24px 28px; border-top: 1px solid #E6EDF3; '
-           f'background: {"#FFFFFF" if k % 2 else "#F5F9FC"}; transition: background-color .3s ease; '
-           '&:hover { background: #EEF5FB; }',
+           f'background: {"var(--PureWhite)" if k % 2 else "var(--BackGround)"}; transition: background-color .3s ease; '
+           '&:hover { background: var(--AzureMist); }',
            tablet='padding: 20px; column-gap: 18px;',
            mobile_extra='grid-template-columns: minmax(0, 1fr); row-gap: 14px;' + (' border-top: 0;' if k == 1 else '')))
     table = div([head] + rows, 'width: 100%; border-radius: 16px; overflow: hidden; border: 1px solid #E1E9F0; '
@@ -275,9 +275,9 @@ def region_section():
         p(REGION_NOTE, 'color: var(--DarkGray); line-height: 170%; & strong { color: var(--DeepSkyBlue); font-weight: 600; }',
           gclasses=(TEXT,)),
     ], 'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 18px; padding: 20px 26px; border-radius: 14px; '
-       'background: #EEF5FB; border-left: 4px solid var(--HealthGreen);',
+       'background: var(--PureWhite); border-left: 4px solid var(--HealthGreen);',
         mobile='align-items: flex-start; padding: 18px;')
-    return section([h2(REGION_H), intro(REGION_P), table, note], 'background-color: var(--PureWhite);')
+    return section([h2(REGION_H), intro(REGION_P), table, note], 'background-color: var(--AzureMist);')
 
 
 def cities_section():
@@ -293,7 +293,7 @@ def cities_section():
         ], f'grid-column: {k}; grid-row: {1 if up else 3}; align-self: {"end" if up else "start"}; position: relative; '
            f'display: flex; flex-direction: column; gap: 6px; text-align: center; padding: {"0 10px 24px" if up else "24px 10px 0"}; '
            f'&::after {{ content: ""; position: absolute; left: 50%; {"bottom" if up else "top"}: 4px; width: 1px; height: 14px; '
-           f'background: #B9CFE2; }}',
+           f'background: var(--SkyBlue); }}',
            tablet=f'grid-column: 2; grid-row: {k}; align-self: center; text-align: left; padding: 16px 0 16px 14px; '
                   '&::after { display: none; }')
         dot = div([], f'grid-column: {k}; grid-row: 2; position: relative; height: 44px; '
@@ -310,7 +310,7 @@ def cities_section():
                tablet='grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: none; max-width: 640px; margin-top: 0;')
     end = p(CITIES_END, 'color: var(--DeepSkyBlue); font-weight: 600; text-align: center; margin-top: 10px;', gclasses=(TEXT,))
     return section([h2(CITIES_H), intro(CITIES_P), line, end],
-                   'background-image: linear-gradient(180deg, #FFFFFF 0%, #F2F7FC 100%);')
+                   'background-color: var(--PureWhite);')
 
 
 def measure_section():
@@ -335,7 +335,7 @@ def measure_section():
     for name, w, c in (('Medicare (NGS)', 82, '#1F5F95'), ('Anthem BCBS', 64, '#1F5F95'), ('Healthfirst', 48, '#1F5F95'),
                        ('Excellus BCBS', 36, '#7EB13E')):
         bars.append(div([p(name, 'color: var(--DarkGray); font-size: 12.5px; line-height: 1.3;'),
-                         div([], f'height: 8px; border-radius: 99px; background: #E8EFF5; position: relative; overflow: hidden; '
+                         div([], f'height: 8px; border-radius: 99px; background: var(--LightSkyBlue); position: relative; overflow: hidden; '
                                  f'&::before {{ content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: {w}%; '
                                  f'background: {c}; border-radius: 99px; }}')],
                         'display: grid; grid-template-columns: 108px minmax(0, 1fr); align-items: center; column-gap: 14px;'))
@@ -346,9 +346,9 @@ def measure_section():
         denials.append(div([
             p(txt, f'color: {NAVY}; font-size: 12.5px; line-height: 1.35;'),
             p(badge, 'flex: 0 0 auto; font-size: 10.5px; font-weight: 600; border-radius: 6px; padding: 3px 8px; '
-                     + ('color: #4E8A1F; background: #E4F1D8;' if fixed else 'color: #1F5F95; background: #DFECF8;')),
+                     + ('color: #4E8A1F; background: var(--LightGreenBackground);' if fixed else 'color: var(--DeepSkyBlue); background: var(--AzureMist);')),
         ], 'display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; '
-           'padding: 10px 14px; border-radius: 8px; background: #F3F7FB;'))
+           'padding: 10px 14px; border-radius: 8px; background: var(--BackGround);'))
     cols = []
     for lab, hgt, c in (('0–30', 86, '#1F5F95'), ('31–60', 56, '#4F8CC2'), ('61–90', 34, '#7EB13E'), ('90+', 18, '#F0A947')):
         cols.append(div([div([], f'width: 100%; height: {hgt}px; border-radius: 4px 4px 0 0; background: {c};'),
@@ -371,7 +371,7 @@ def measure_section():
                        p('Monthly review call · direct line', 'color: var(--DarkGray); font-size: 12px;')],
                       'display: flex; flex-direction: column; gap: 2px;')],
                  'display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; '
-                 'background: #F3F7FB; margin-top: 4px;'),
+                 'background: var(--BackGround); margin-top: 4px;'),
              p('Illustrative sample, not real client data', 'color: #8A97A6; font-size: 11px; text-align: center;')],
             'display: flex; flex-direction: column; gap: 14px; padding: 22px;', mobile='padding: 18px;'),
     ], 'width: 42%; border-radius: 18px; overflow: hidden; background: var(--PureWhite); '
@@ -379,19 +379,19 @@ def measure_section():
         tablet='width: 100%; max-width: 560px;')
     row = div([left, card], 'width: 100%; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 6%;',
               tablet='flex-direction: column; gap: 40px;')
-    return section([row], 'background-color: #F4F8FB;')
+    return section([row], 'background-color: var(--LightGreenBackground);')
 
 
 def vs_section():
     n = len(VS)
     rows_mx = 1 + 2 * n
     kids = [
-        div([], f'grid-column: 1; grid-row: 1 / -1; border-radius: 18px; background: #F1F3F5;'),
+        div([], f'grid-column: 1; grid-row: 1 / -1; border-radius: 18px; background: var(--Lightgray);'),
         div([], f'grid-column: 3; grid-row: 1 / -1; border-radius: 18px; '
-                'background-image: linear-gradient(160deg, #2C6CA8 0%, #174C80 100%); box-shadow: 0 18px 40px rgba(23, 76, 128, 0.28);',
+                'background-color: var(--DeepSkyBlue); box-shadow: 0 18px 40px rgba(3, 103, 161, 0.28);',
             mobile_extra='grid-column: 2;'),
         div([h('In-house billing team', 'h3', 'color: #1D2B3A; font-size: 1.15rem; font-weight: 600;', mobile='font-size: .95rem;'),
-             div([], 'flex: 0 0 34px; width: 34px; height: 34px; border-radius: 8px; background: #E1E5EA; position: relative; '
+             div([], 'flex: 0 0 34px; width: 34px; height: 34px; border-radius: 8px; background: var(--PureWhite); position: relative; '
                      f'&::before {{ content: ""; position: absolute; inset: 0; background: {ICON["home"]} center / 18px 18px no-repeat; }}')],
             'grid-column: 1; grid-row: 1; position: relative; z-index: 1; display: flex; flex-direction: row; align-items: center; '
             'justify-content: flex-end; gap: 12px; padding: 28px 28px 14px;',
@@ -513,6 +513,13 @@ def build(ca, sp, tx):
     for item, cont, (q, ans) in zip(fq['settings']['items'], fq['elements'], FAQ):
         item['item_title'] = q
         cont['elements'][0]['settings']['paragraph']['value'] = ans
+
+    # section backgrounds: neighbours always differ, brand variables only
+    for sec, var in ((kpi, 'PureWhite'), (pay, 'PureWhite'), (srv, 'BackGround'), (bill, 'PureWhite'), (CA['ce0a3b8'], 'BackGround'),
+                     (CA['75d5ffd'], 'AzureMist'), (CA['d303d44'], 'PureWhite'), (CA['df3702f'], 'BackGround')):
+        add_css(sec, f'background-color: var(--{var});')
+    tst = CA['5f5a6aed']['settings']
+    tst.update({'background_background': 'classic', 'background_color': '#F8F8F8'})   # V3 container; = BackGround
 
     page = [CA['d8ac86e'], kpi, region_section(), pay, srv, bill, CA['ce0a3b8'], CA['75d5ffd'],
             cities_section(), measure_section(), vs_section(), CA['5f5a6aed'], CA['d303d44'], CA['df3702f']]
