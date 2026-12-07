@@ -480,16 +480,21 @@ def build(ca, sp, tx):
     grid['elements'] = cards
     set_grid_rows(grid, 3, 6)
 
-    # services accordion (small-practices step list): 10 -> 8 items, no "Step n:" prefix in the doc
-    srv = SP['6bbbe09']
-    set_text(find(srv, 'df204f9'), SERVICES_H)
-    set_text(find(srv, 'f5a556d'), SERVICES_P)
-    acc = find(srv, '60b24dc')
-    acc['elements'] = acc['elements'][:len(SERVICES)]
-    acc['settings']['items'] = acc['settings']['items'][:len(SERVICES)]
-    for item, cont, (title, body) in zip(acc['settings']['items'], acc['elements'], SERVICES):
-        item['item_title'] = title
-        cont['elements'][0]['settings']['paragraph']['value'] = body
+    # services: same blue cards as "Where New York Practices Lose Revenue" (California payer-card layout), 8 cards, 2 per row
+    srv = copy.deepcopy(next(e for e in ca if e['id'] == 'd4a5b2b'))
+    srv['elements'] = [e for e in srv['elements'] if e['id'] != 'b27b9a5']      # no CTA box here
+    set_text(find(srv, 'c86391c'), SERVICES_H)
+    set_text(find(srv, '29080ac'), SERVICES_P)
+    sgrid = find(srv, '3cc985f')
+    scards = [copy.deepcopy(sgrid['elements'][0]) for _ in SERVICES]
+    for card, (title, body) in zip(scards, SERVICES):
+        hd, pp = card['elements']
+        hd['settings']['title']['value'] = title
+        pp['settings']['paragraph']['value'] = body
+        add_css(card, HOVER)
+    sgrid['elements'] = scards
+    set_grid_rows(sgrid, 4, 8)
+    add_css_bp(sgrid, 'mobile_extra', 'grid-template-rows: none;')
 
     # payers we bill (Texas pastel cards); the doc has no intro paragraph
     bill = TX['f73fb14']
