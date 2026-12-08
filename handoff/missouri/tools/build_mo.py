@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 for d in ('healus', 'south-carolina', 'new-york', 'massachusetts'):
     sys.path.insert(0, os.path.join(HERE, '..', '..', d, 'tools'))
 from build_sc import add_css, el, find, nid, regen_ids, s, set_text, walk  # noqa: E402
-from build_ny import HOVER, NAVY, TEXT, add_css_bp, div, h, intro, p, section  # noqa: E402
+from build_ny import HOVER, LABEL, NAVY, TEXT, add_css_bp, div, h, intro, p, section, stroke_icon  # noqa: E402
 from build_ma import G, LINK_JS, a, h2, image, x  # noqa: E402
 
 CA_ID, TX_ID = 386954, 386960
@@ -172,6 +172,85 @@ def blue_section():
     return section([h2(BLUE_H), intro(BLUE_P, 'width: 75%; text-align: center;'), row], 'background-color: var(--AzureMist);')
 
 
+OTHER_ICONS = [
+    "<path d='M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z'/><path d='M12 9v6M9 12h6'/>",                       # Medicare
+    "<path d='M14 4l6 6-9 9H5v-6z'/><path d='M12 6l6 6'/>",                                                      # workers' comp (tool)
+    "<path d='M12 3v18'/><path d='M5 7h14'/><path d='M5 7l-3 7h6z'/><path d='M19 7l-3 7h6z'/>",                  # surprise billing (scales)
+    "<rect x='3' y='5' width='14' height='11' rx='2'/><path d='M17 9l4-2v9l-4-2'/><path d='M7 20h6'/>",           # telehealth
+    "<path d='M4 21V8l8-5 8 5v13'/><path d='M9 21v-6h6v6'/><path d='M4 21h16'/>",                                # state employee plans
+]
+OTHER_TAGS = ['Payer', 'Rule', 'Rule', 'Rule', 'Payer']
+# bento: (grid-column span, tone)
+OTHER_LAYOUT = [(1, 'blue'), (1, 'white'), (1, 'white'), (1, 'green'), (2, 'white')]   # 2-column grid, last card full width
+
+
+def others_section():
+    """Bento grid: wide and narrow cards with colour accents instead of five equal tall boxes."""
+    cards = []
+    for k, ((title, body), icon, tag, (span, tone)) in enumerate(zip(OTHERS, OTHER_ICONS, OTHER_TAGS, OTHER_LAYOUT), 1):
+        dark = tone == 'blue'
+        bgc = {'blue': 'var(--DeepSkyBlue)', 'green': 'var(--LightGreenBackground)', 'white': 'var(--PureWhite)'}[tone]
+        fg, sub = ('var(--PureWhite)', 'rgba(255, 255, 255, 0.85)') if dark else (NAVY, 'var(--DarkGray)')
+        ibg = 'rgba(255, 255, 255, 0.18)' if dark else 'var(--DeepSkyBlue)'
+        chip = ('color: var(--PureWhite); background: rgba(255, 255, 255, 0.18);' if dark else
+                'color: var(--DeepSkyBlue); background: var(--AzureMist);')
+        link = 'color: var(--PureWhite) !important;' if dark else 'color: var(--DeepSkyBlue);'
+        cards.append(div([
+            div([div([], f'flex: 0 0 46px; width: 46px; height: 46px; border-radius: 12px; background: {ibg}; position: relative; '
+                         f'&::before {{ content: ""; position: absolute; inset: 0; background: {stroke_icon(icon)} center / 22px 22px no-repeat; }}'),
+                 div([p(tag, f'font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; border-radius: 999px; '
+                             f'padding: 3px 10px; width: fit-content; {chip}'),
+                      h(title, 'h3', f'color: {fg}; font-size: 1.15rem; font-weight: 600; line-height: 1.3;')],
+                     'display: flex; flex-direction: column; gap: 6px;'),
+                 p(f'{k:02d}', f'margin-left: auto; color: {"rgba(255, 255, 255, 0.25)" if dark else "var(--LightSkyBlue)"}; '
+                               'font-size: 2rem; font-weight: 700; line-height: 1;')],
+                'display: flex; flex-direction: row; align-items: center; gap: 14px;'),
+            p(body, f'color: {sub}; font-size: 14.5px; line-height: 1.65; & a {{ {link} text-decoration: underline; }}'
+                    + (' column-count: 2; column-gap: 40px;' if span == 2 else ''),
+              tablet='column-count: 1;'),
+        ], f'grid-column: span {span}; display: flex; flex-direction: column; gap: 16px; padding: 26px; border-radius: 18px; '
+           f'background: {bgc}; ' + ('' if dark else 'border: 1px solid var(--Lightgray); ')
+           + 'box-shadow: 0 8px 22px rgba(15, 45, 78, 0.06); ' + HOVER,
+            mobile_extra='grid-column: span 1; padding: 22px 20px;'))
+    grid = div(cards, 'width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: stretch;',
+               mobile_extra='grid-template-columns: minmax(0, 1fr);')
+    return section([h2('Other Missouri Payers <span>and Rules</span>'),
+                    intro('Here are some other payers and rules that govern them, we manage all types of claims for healthcare providers in Missouri.',
+                          'width: 75%; text-align: center;'), grid], 'background-color: var(--AzureMist);')
+
+
+CITY_TAGS = [('Main commercial Blue plan', 'Anthem', 'var(--DeepSkyBlue)'), ('Main commercial Blue plan', 'Blue KC', 'var(--HealthGreen)')]
+PIN = stroke_icon("<path d='M12 21s-6-5.3-6-11a6 6 0 0 1 12 0c0 5.7-6 11-6 11z'/><circle cx='12' cy='10' r='2.2'/>")
+
+
+def cities_section():
+    cards = []
+    for (title, body), (lbl, plan, accent) in zip(CITIES, CITY_TAGS):
+        cards.append(div([
+            div([div([], f'flex: 0 0 54px; width: 54px; height: 54px; border-radius: 50%; background: {accent}; position: relative; '
+                         f'&::before {{ content: ""; position: absolute; inset: 0; background: {PIN} center / 26px 26px no-repeat; }}'),
+                 h(title, 'h3', f'color: {NAVY}; font-size: 1.3rem; font-weight: 600; line-height: 1.3;', mobile='font-size: 1.15rem;')],
+                'display: flex; flex-direction: row; align-items: center; gap: 16px;'),
+            div([p(lbl, f'{LABEL} color: var(--DarkGray);'),
+                 p(plan, f'color: {accent}; font-size: 15px; font-weight: 600; line-height: 1;')],
+                'display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; '
+                'padding: 12px 16px; border-radius: 10px; background: var(--BackGround);'),
+            p(body, 'color: var(--DarkGray); line-height: 170%;', gclasses=(TEXT,), mobile='font-size: 15px;'),
+        ], f'display: flex; flex-direction: column; gap: 18px; padding: 30px 28px; border-radius: 20px; background: var(--PureWhite); '
+           f'border-top: 5px solid {accent}; box-shadow: 0 12px 30px rgba(15, 45, 78, 0.08); ' + HOVER,
+            mobile='padding: 24px 20px;'))
+    grid = div(cards, 'width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px;',
+               mobile_extra='grid-template-columns: minmax(0, 1fr);')
+    strip = div([div([], f'flex: 0 0 40px; width: 40px; height: 40px; border-radius: 10px; background: var(--DeepSkyBlue); position: relative; '
+                         f'&::before {{ content: ""; position: absolute; inset: 0; background: {PIN} center / 20px 20px no-repeat; }}'),
+                 p(CITIES_END, 'color: var(--DarkGray); line-height: 165%; & strong { color: var(--DeepSkyBlue); font-weight: 600; }', gclasses=(TEXT,))],
+                'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 16px; padding: 18px 24px; border-radius: 14px; '
+                'background: var(--PureWhite); border: 1px dashed var(--SkyBlue);', mobile='align-items: flex-start;')
+    return section([h2('A Medical Billing Company in Missouri, <span>From St. Louis to Kansas City</span>'),
+                    intro(TEXTS['29080ac'], 'width: 80%; text-align: center;'), grid, strip], 'background-color: var(--BackGround);')
+
+
+
 # ---------------------------------------------------------------- build
 def build(ca, tx):
     random.seed(4124)
@@ -203,11 +282,13 @@ def build(ca, tx):
     for i, t in LANES.items():
         find(lanes, i)['settings']['description_text'] = t
     for card in find(lanes, '79520b2')['elements']:
-        add_css(card, HOVER)
+        add_css(card, 'background-color: var(--AzureMist); border: 1px solid var(--LightSkyBlue); ' + HOVER)
     lanes['elements'].append(intro(LANES_END, 'width: 85%; text-align: center;'))
     add_css(find(lanes, '2541eef'), 'width: 80%; align-self: center; text-align: center;')
     add_css_bp(find(lanes, '2541eef'), 'tablet', 'width: 100%;')
     add_css(find(lanes, 'f0ff24f'), '& a { color: var(--PureWhite) !important; text-decoration: underline; }')
+    for bp in ('desktop', 'tablet', 'mobile_extra', 'mobile'):
+        add_css_bp(find(lanes, 'f0ff24f'), bp, 'color: var(--PureWhite) !important;')
     add_css(lanes, 'background-color: var(--PureWhite); background-image: none; & .elementor-icon-box-description a { color: var(--DeepSkyBlue); text-decoration: underline; }')
 
     # CTA box (Texas), white box on light grey
@@ -219,16 +300,7 @@ def build(ca, tx):
 
     add_css(CA['ce0a3b8'], 'background-color: var(--PureWhite);')
 
-    # other payers and rules: California numbered cards (5, last full width), white cards on light blue
-    oth = CA['242f0fb']
-    for card, (title, body) in zip(find(oth, '2264b96')['elements'], OTHERS):
-        ib, pp = card['elements']
-        ib['settings']['title_text'] = title
-        pp['settings']['paragraph']['value'] = body
-        add_css(card, 'background-color: var(--PureWhite); ' + HOVER + ' ' + LINKS)
-    add_css(find(oth, '2264b96'), 'grid-template-rows: auto;')
-    add_css_bp(find(oth, '2264b96'), 'mobile_extra', 'grid-template-columns: minmax(0, 1fr); grid-template-rows: auto;')
-    add_css(oth, 'background-color: var(--AzureMist);')
+    oth = others_section()
 
     # EHR: brand blue, white heading + arrows
     ehr = TX['57e694b']
@@ -236,20 +308,7 @@ def build(ca, tx):
                  '& .elementor-swiper-button svg { fill: var(--PureWhite) !important; }')
     add_css(find(ehr, 'a9838b4'), 'color: var(--PureWhite);')
 
-    # St. Louis / Kansas City: California payer cards, 2 cards + "across the state" line, no CTA box
-    ct = CA['d4a5b2b']
-    ct['elements'] = [e for e in ct['elements'] if e['id'] != 'b27b9a5']
-    grid = find(ct, '3cc985f')
-    grid['elements'] = grid['elements'][:2]
-    for card, (title, body) in zip(grid['elements'], CITIES):
-        hd, pp = card['elements']
-        hd['settings']['title']['value'] = title
-        pp['settings']['paragraph']['value'] = body
-        add_css(card, 'background-color: var(--PureWhite); ' + HOVER)
-    add_css(grid, 'grid-template-rows: auto;')
-    add_css_bp(grid, 'mobile_extra', 'grid-template-columns: minmax(0, 1fr); grid-template-rows: auto;')
-    ct['elements'].append(intro(CITIES_END, 'width: 85%; text-align: center; & strong { color: var(--DeepSkyBlue); font-weight: 600; }'))
-    add_css(ct, 'background-color: var(--BackGround);')
+    ct = cities_section()
 
     # testimonials + FAQ (9) white
     CA['5f5a6aed']['settings'].update({'background_background': 'classic', 'background_color': '#FFFFFF'})
