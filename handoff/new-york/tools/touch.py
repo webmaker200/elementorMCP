@@ -5,8 +5,17 @@ sys.path.insert(0, os.path.join(HERE, '..', '..', 'healus', 'tools'))
 import mcp  # noqa: E402
 POST = int(sys.argv[1])
 data = json.loads(mcp.rest('GET', f'wp/v2/states/{POST}?context=edit&_fields=meta')['meta']['_elementor_data'])
-kpi = data[1]['elements'][0]
-assert kpi.get('widgetType') == 'e-heading', kpi.get('widgetType')
+def first_heading(els):
+    for e in els:
+        if e.get('widgetType') == 'e-heading':
+            return e
+        r = first_heading(e.get('elements', []))
+        if r:
+            return r
+
+
+kpi = first_heading(data[1:]) or first_heading(data)   # any V4 heading works; it is re-saved with its own text
+assert kpi, 'no e-heading on the page'
 import time
 for attempt in range(6):
     try:
