@@ -1,7 +1,7 @@
 """Build the Oklahoma state page from the content doc "Medical Billing Services in Oklahoma".
 
 Sections follow the doc's screenshots:
-  hero (copy + audit form) + doc button              <- California d8ac86e (+ Texas button 2298cbb)
+  hero (copy + audit form; no button, per client)   <- California d8ac86e
   KPIs (4) + "Find Out What's Holding Up..." box      <- Texas d2e03a9 (KPI grid + callback box), doc image5/8
   outsourced services (8 icon boxes, 2 per row)       <- Texas 0497ce3, image2
   prompt pay / filing / refund rules (4) + CTA box    <- Texas 1d90565, image3
@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 for d in ('healus', 'south-carolina', 'new-york', 'massachusetts', 'alaska'):
     sys.path.insert(0, os.path.join(HERE, '..', '..', d, 'tools'))
 from build_sc import add_css, find, nid, regen_ids, set_text, walk  # noqa: E402
-from build_ny import HOVER, add_css_bp, intro  # noqa: E402
+from build_ny import HOVER, NAVY, TEXT, add_css_bp, div, h, intro, p  # noqa: E402
 from build_ma import LINK_JS, a, x  # noqa: E402
 import build_ak as ak  # noqa: E402
 
@@ -150,6 +150,25 @@ UP = 'https://medcaredemo.online/medcare/wp-content/uploads/'
 LINKS_CSS = '& a { color: var(--DeepSkyBlue); text-decoration: underline; }'
 
 
+
+def rule_rows():
+    """Prompt pay / filing / refund rules as numbered rows: number + title left, explanation right."""
+    rows = []
+    for k, (title, body) in enumerate(LAWS, 1):
+        rows.append(div([
+            div([p(f'{k:02d}', 'flex: 0 0 52px; width: 52px; height: 52px; border-radius: 14px; background: var(--AzureMist); '
+                               'color: var(--DeepSkyBlue); font-size: 18px; font-weight: 600; line-height: 52px; text-align: center;'),
+                 h(title, 'h3', f'color: {NAVY}; font-size: 1.15rem; font-weight: 600; line-height: 1.35;', mobile='font-size: 1.05rem;')],
+                'display: flex; flex-direction: row; align-items: center; gap: 16px;'),
+            p(body, 'color: var(--DarkGray); line-height: 170%; ' + LINKS_CSS, gclasses=(TEXT,), mobile='font-size: 15px;'),
+        ], 'display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); column-gap: 40px; align-items: center; '
+           'padding: 26px 30px; transition: background-color .3s ease; &:hover { background-color: var(--BackGround); }'
+           + (' border-top: 1px solid var(--Lightgray);' if k > 1 else ''),
+            tablet='grid-template-columns: minmax(0, 1fr); row-gap: 14px; padding: 22px;', mobile='padding: 20px 16px;'))
+    return div(rows, 'width: 100%; border-radius: 18px; overflow: hidden; background: var(--PureWhite); border: 1px solid var(--Lightgray); '
+                     'border-left: 4px solid var(--HealthGreen); box-shadow: 0 12px 32px rgba(15, 45, 78, 0.07);')
+
+
 # ---------------------------------------------------------------- build
 def build(ca, tx, al, ks):
     random.seed(4123)
@@ -161,10 +180,6 @@ def build(ca, tx, al, ks):
     # hero
     hero = json.loads(json.dumps(CA['d8ac86e']).replace('"image-attachment-id", "value": 376853}', f'"image-attachment-id", "value": {OK_HERO}}}')
                       .replace('Medical Billing California', 'Medical Billing Oklahoma'))
-    btn = copy.deepcopy(find(TX['3eac846'], '2298cbb'))
-    add_css(btn, 'align-self: flex-start; margin-top: 4px;')
-    add_css_bp(btn, 'mobile_extra', 'align-self: center;')
-    find(hero, '0c15298')['elements'].append(btn)
     add_css(find(hero, '8202ebb'), 'background-color: var(--PureWhite);')
     for bp in ('desktop', 'tablet', 'mobile_extra', 'mobile'):
         add_css_bp(find(hero, '5813535'), bp, 'color: var(--PureWhite) !important;')
@@ -210,13 +225,8 @@ def build(ca, tx, al, ks):
 
     # laws (Texas 4 cards + CTA box)
     laws = TX['1d90565']
-    for card, (title, body) in zip(find(laws, '80b07a8')['elements'], LAWS):
-        hd, pp = card['elements']
-        hd['settings']['title']['value'] = title
-        pp['settings']['paragraph']['value'] = body
-        add_css(card, HOVER + ' ' + LINKS_CSS)
-    add_css(find(laws, '80b07a8'), 'grid-template-rows: auto;')
-    add_css_bp(find(laws, '80b07a8'), 'mobile_extra', 'grid-template-columns: minmax(0, 1fr); grid-template-rows: auto;')
+    lgrid = find(laws, '80b07a8')
+    laws['elements'][laws['elements'].index(lgrid)] = rule_rows()
     add_css_bp(find(laws, '49834db'), 'tablet', 'width: 100%; background-image: none;')
     add_css_bp(find(laws, '49834db'), 'mobile', 'width: 100%; background-image: none;')
     add_css(laws, 'background-color: var(--PureWhite);')
@@ -249,7 +259,22 @@ def build(ca, tx, al, ks):
         pp['settings']['paragraph']['value'] = body
     car['elements'] = slides
     car['settings']['carousel_items'] = [{'slide_title': f'Slide #{k}', '_id': nid()} for k in range(1, len(slides) + 1)]
-    add_css(sp_head, 'background-color: var(--BackGround);')
+    car['settings'].update({'slides_to_show': '5', 'slides_to_show_laptop': '4', 'slides_to_show_tablet_extra': '3',
+                            'slides_to_show_tablet': '2', 'slides_to_show_mobile_extra': '2', 'slides_to_show_mobile': '1'})
+    for slide in slides:
+        card = slide['elements'][0]
+        img, hd, pp = card['elements']
+        card['settings'].update({'min_height': {'unit': 'px', 'size': 0, 'sizes': []},
+                                 'padding': {'unit': 'px', 'top': '22', 'right': '20', 'bottom': '22', 'left': '20', 'isLinked': False},
+                                 'flex_gap': {'column': '10', 'row': '10', 'isLinked': True, 'unit': 'px', 'size': 10}})
+        img['settings'].update({'width': {'unit': 'px', 'size': 52, 'sizes': []}, 'width_laptop': {'unit': 'px', 'size': 52, 'sizes': []}})
+        for bp in ('', '_laptop', '_tablet_extra'):
+            hd['settings']['typography_font_size' + bp] = {'unit': 'em', 'size': 1.1, 'sizes': []}
+        hd['settings']['_element_custom_width'] = {'unit': '%', 'size': 100, 'sizes': []}
+        add_css(pp, 'font-size: 14px; line-height: 1.6;')
+    add_css(sp_head, 'background-color: var(--PureWhite);')
+    sp_car['settings'].update({'background_background': 'classic', 'background_color': '#FFFFFF'})
+    sp_car['settings'].get('__globals__', {}).pop('background_color', None)
 
     # process (Alabama numbered cards), no button in the doc
     proc = AL['3779db1']
