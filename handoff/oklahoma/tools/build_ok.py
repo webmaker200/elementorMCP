@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 for d in ('healus', 'south-carolina', 'new-york', 'massachusetts', 'alaska'):
     sys.path.insert(0, os.path.join(HERE, '..', '..', d, 'tools'))
 from build_sc import add_css, find, nid, regen_ids, set_text, walk  # noqa: E402
-from build_ny import HOVER, NAVY, TEXT, add_css_bp, div, h, intro, p  # noqa: E402
+from build_ny import HOVER, NAVY, TEXT, add_css_bp, div, h, intro, p, stroke_icon  # noqa: E402
 from build_ma import LINK_JS, a, x  # noqa: E402
 import build_ak as ak  # noqa: E402
 
@@ -151,22 +151,30 @@ LINKS_CSS = '& a { color: var(--DeepSkyBlue); text-decoration: underline; }'
 
 
 
-def rule_rows():
-    """Prompt pay / filing / refund rules as numbered rows: number + title left, explanation right."""
-    rows = []
-    for k, (title, body) in enumerate(LAWS, 1):
-        rows.append(div([
-            div([p(f'{k:02d}', 'flex: 0 0 52px; width: 52px; height: 52px; border-radius: 14px; background: var(--AzureMist); '
-                               'color: var(--DeepSkyBlue); font-size: 18px; font-weight: 600; line-height: 52px; text-align: center;'),
-                 h(title, 'h3', f'color: {NAVY}; font-size: 1.15rem; font-weight: 600; line-height: 1.35;', mobile='font-size: 1.05rem;')],
-                'display: flex; flex-direction: row; align-items: center; gap: 16px;'),
-            p(body, 'color: var(--DarkGray); line-height: 170%; ' + LINKS_CSS, gclasses=(TEXT,), mobile='font-size: 15px;'),
-        ], 'display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); column-gap: 40px; align-items: center; '
-           'padding: 26px 30px; transition: background-color .3s ease; &:hover { background-color: var(--BackGround); }'
-           + (' border-top: 1px solid var(--Lightgray);' if k > 1 else ''),
-            tablet='grid-template-columns: minmax(0, 1fr); row-gap: 14px; padding: 22px;', mobile='padding: 20px 16px;'))
-    return div(rows, 'width: 100%; border-radius: 18px; overflow: hidden; background: var(--PureWhite); border: 1px solid var(--Lightgray); '
-                     'border-left: 4px solid var(--HealthGreen); box-shadow: 0 12px 32px rgba(15, 45, 78, 0.07);')
+LAW_ICONS = [
+    "<circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/>",                                                        # prompt pay clock
+    "<rect x='3' y='4' width='18' height='17' rx='2'/><path d='M3 9h18M8 2v4M16 2v4'/><path d='M8 14h4'/>",           # filing limit
+    "<path d='M20 11a8 8 0 1 0-2.3 5.7'/><path d='M20 4v7h-7'/>",                                                    # refund requests
+    "<path d='M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z'/><path d='M12 9v6M9 12h6'/>",                           # surprise billing / telehealth
+]
+
+
+def law_cards():
+    """Same card layout as Massachusetts "Payers We Bill" (icon + number, title, text, green bottom edge), 4 per row."""
+    cards = []
+    for k, ((title, body), icon) in enumerate(zip(LAWS, LAW_ICONS), 1):
+        cards.append(div([
+            div([div([], 'flex: 0 0 48px; width: 48px; height: 48px; border-radius: 12px; background: var(--DeepSkyBlue); position: relative; '
+                         f'&::before {{ content: ""; position: absolute; inset: 0; background: {stroke_icon(icon)} center / 24px 24px no-repeat; }}'),
+                 p(f'{k:02d}', 'color: var(--LightSkyBlue); font-size: 2rem; font-weight: 700; line-height: 1;')],
+                'display: flex; flex-direction: row; align-items: flex-start; justify-content: space-between;'),
+            h(title, 'h3', f'color: {NAVY}; font-size: 1.1rem; font-weight: 600; line-height: 1.35;'),
+            p(body, 'color: var(--DarkGray); font-size: 15px; line-height: 165%; ' + LINKS_CSS, gclasses=(TEXT,), mobile='font-size: 15px;'),
+        ], 'position: relative; display: flex; flex-direction: column; gap: 14px; padding: 26px 22px 28px; border-radius: 16px; '
+           'background: var(--PureWhite); border: 1px solid var(--Lightgray); border-bottom: 3px solid var(--HealthGreen); '
+           'box-shadow: 0 8px 22px rgba(15, 45, 78, 0.05); ' + HOVER))
+    return div(cards, 'width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px;',
+               tablet_extra='grid-template-columns: repeat(2, minmax(0, 1fr));', mobile='grid-template-columns: minmax(0, 1fr); gap: 16px;')
 
 
 # ---------------------------------------------------------------- build
@@ -226,10 +234,10 @@ def build(ca, tx, al, ks):
     # laws (Texas 4 cards + CTA box)
     laws = TX['1d90565']
     lgrid = find(laws, '80b07a8')
-    laws['elements'][laws['elements'].index(lgrid)] = rule_rows()
+    laws['elements'][laws['elements'].index(lgrid)] = law_cards()
     add_css_bp(find(laws, '49834db'), 'tablet', 'width: 100%; background-image: none;')
     add_css_bp(find(laws, '49834db'), 'mobile', 'width: 100%; background-image: none;')
-    add_css(laws, 'background-color: var(--PureWhite);')
+    add_css(laws, 'background-color: var(--AzureMist);')     # light blue, as on Massachusetts
 
     # five steps: blue step band (Alaska / Alabama layout)
     ak.MCD_H, ak.MCD_P, ak.MCD = STEPS_H, STEPS_P, STEPS

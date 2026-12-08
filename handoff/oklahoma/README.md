@@ -13,7 +13,7 @@ Content: Google Doc "Medical Billing Services in Oklahoma" (1C9f2Q74_KSkmP_22ia4
 | 1 | Hero: copy and audit form in a white box (no button, per client) | California d8ac86e | photo (placeholder) |
 | 2 | KPIs (4) and the "Find Out What's Holding Up Your Claims" box (phone number as a tel: link) | Texas d2e03a9 | white |
 | 3 | Outsourced services (8 icon boxes, 2 per row) | Texas 0497ce3 | light grey |
-| 4 | Prompt pay, filing and refund rules (4 numbered rows: title left, text right; `rule_rows()`) and the "Book a Free Oklahoma Claims Review" box | Texas 1d90565 | white |
+| 4 | Prompt pay, filing and refund rules (4 icon cards, 4 per row, same layout as Massachusetts "Payers We Bill"; `law_cards()`) and the "Book a Free Oklahoma Claims Review" box | Texas 1d90565 | AzureMist |
 | 5 | Five SoonerCare / SoonerSelect steps | blue step band (`alaska/tools/build_ak.medicaid_section`) | DeepSkyBlue |
 | 6 | Rural and tribal encounter billing (3 items and photo) | Texas c8217cf | AzureMist |
 | 7 | Specialties carousel (6 linked compact cards, 5 per view on desktop; V4 heading section and V3 nested carousel) | Alabama 1d236f4 and b7cc19d | white |
