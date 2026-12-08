@@ -30,8 +30,8 @@ from build_ma import G, LINK_JS, a, bh_row, bullets, h2, x  # noqa: E402
 CA_ID, TX_ID = 386954, 386960
 SLUG = 'medical-billing-mississippi'
 M = 'https://www.medcaremso.com/'
-MS_HERO = 376853          # placeholder: California's generic doctor banner (no Mississippi banner in the Media Library yet)
-MS_THUMB = None           # set when a Mississippi state-card image is uploaded
+MS_HERO = 412313          # mississippi-banner.webp (1920x900), uploaded by the client
+MS_THUMB = 412312         # mississippi-thumbnail.webp (328x333), featured image
 IMG_TELE = 380216
 
 TITLE = 'Medical Billing Services in Mississippi'
