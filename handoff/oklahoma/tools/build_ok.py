@@ -32,6 +32,7 @@ M = 'https://medcaremso.com/'
 DEMO = f'{M}request-demo/?utm_source={SLUG}'
 OK_HERO = 376853          # placeholder until the Oklahoma banner is in the Media Library
 OK_THUMB = None
+WHY_IMG = 412384           # medcare-doctor-blue-curve-transparent.webp (800x900), uploaded by the client
 
 TITLE = 'Medical Billing Services in Oklahoma | MedCare MSO'
 DESC = 'Are you looking for a medical billing company in Oklahoma? MedCare MSO bills SoonerSelect, Novitas Medicare and BCBSOK. Get a free Oklahoma revenue audit.'
@@ -224,6 +225,8 @@ def build(ca, tx, al, ks):
         ib['selected_icon'] = {'value': icon, 'library': 'fa-regular'}
         ib['title_text'] = title
         ib['description_text'] = body
+        c['settings']['custom_css'] = ('selector { transition: transform .3s ease, box-shadow .3s ease; }\n'
+                                      'selector:hover { transform: scale(1.02); box-shadow: 0 12px 30px rgba(3, 103, 161, 0.14) !important; }')
         cells.append(c)
     sg['elements'] = cells
     sg['settings'].update({'grid_rows_grid': {'unit': 'fr', 'size': 4, 'sizes': []},
@@ -237,7 +240,7 @@ def build(ca, tx, al, ks):
     laws['elements'][laws['elements'].index(lgrid)] = law_cards()
     add_css_bp(find(laws, '49834db'), 'tablet', 'width: 100%; background-image: none;')
     add_css_bp(find(laws, '49834db'), 'mobile', 'width: 100%; background-image: none;')
-    add_css(laws, 'background-color: var(--AzureMist);')     # light blue, as on Massachusetts
+    add_css(laws, 'background-color: var(--PureWhite);')
 
     # five steps: blue step band (Alaska / Alabama layout)
     ak.MCD_H, ak.MCD_P, ak.MCD = STEPS_H, STEPS_P, STEPS
@@ -252,7 +255,7 @@ def build(ca, tx, al, ks):
         ib['settings']['title_text'] = title
         pp['settings']['paragraph']['value'] = body
         add_css(pp, LINKS_CSS) if pp.get('styles') else None
-    add_css(rur, 'background-color: var(--AzureMist); ' + LINKS_CSS)
+    add_css(rur, 'background-color: var(--AzureMist); & a { color: var(--HealthGreen) !important; text-decoration: underline; }')
 
     # specialties carousel (Alabama heading section + V3 nested carousel, 5 -> 6 slides)
     sp_head, sp_car = AL['1d236f4'], AL['b7cc19d']
@@ -305,6 +308,9 @@ def build(ca, tx, al, ks):
 
     # reasons (Kansas why-choose): heading + check list (the doc has no intro line)
     why = KS['e18fdb1']
+    src = find(why, 'e2c0929')['settings']['image']['value']['src']['value']
+    src['id']['value'] = WHY_IMG
+    src['alt'] = {'$$type': 'string', 'value': 'MedCare MSO billing specialist, Oklahoma'}
     set_text(find(why, '18265c0'), WHY_H)
     col = find(why, '83bf197')
     col['elements'] = [e for e in col['elements'] if e['id'] != '2bb7ff9']

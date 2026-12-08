@@ -12,14 +12,14 @@ Content: Google Doc "Medical Billing Services in Oklahoma" (1C9f2Q74_KSkmP_22ia4
 |---|---|---|---|
 | 1 | Hero: copy and audit form in a white box (no button, per client) | California d8ac86e | photo (placeholder) |
 | 2 | KPIs (4) and the "Find Out What's Holding Up Your Claims" box (phone number as a tel: link) | Texas d2e03a9 | white |
-| 3 | Outsourced services (8 icon boxes, 2 per row) | Texas 0497ce3 | light grey |
-| 4 | Prompt pay, filing and refund rules (4 icon cards, 4 per row, same layout as Massachusetts "Payers We Bill"; `law_cards()`) and the "Book a Free Oklahoma Claims Review" box | Texas 1d90565 | AzureMist |
+| 3 | Outsourced services (8 icon boxes, 2 per row; hover via each container's custom CSS) | Texas 0497ce3 | light grey |
+| 4 | Prompt pay, filing and refund rules (4 icon cards, 4 per row, same layout as Massachusetts "Payers We Bill"; `law_cards()`) and the "Book a Free Oklahoma Claims Review" box | Texas 1d90565 | white |
 | 5 | Five SoonerCare / SoonerSelect steps | blue step band (`alaska/tools/build_ak.medicaid_section`) | DeepSkyBlue |
-| 6 | Rural and tribal encounter billing (3 items and photo) | Texas c8217cf | AzureMist |
+| 6 | Rural and tribal encounter billing (3 items and photo; links in HealthGreen) | Texas c8217cf | AzureMist |
 | 7 | Specialties carousel (6 linked compact cards, 5 per view on desktop; V4 heading section and V3 nested carousel) | Alabama 1d236f4 and b7cc19d | white |
 | 8 | Six-step process (numbered cards; Alabama's "Anesthesia" button removed) | Alabama 3779db1 | AzureMist |
 | 9 | EHR carousel with intro | Texas 57e694b | DeepSkyBlue |
-| 10 | Reasons to move (check list and photo) | Kansas e18fdb1 | light grey |
+| 10 | Reasons to move (check list and photo 412384 `medcare-doctor-blue-curve-transparent.webp`) | Kansas e18fdb1 | light grey |
 | 11 | Testimonials | California 5f5a6aed | white |
 | 12 | FAQs (7) | California d303d44 | white |
 | 13 | Bottom CTA bar (with the hidden `ok-links` script) | Texas b7c86b8 | light grey |
