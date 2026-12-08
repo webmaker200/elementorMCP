@@ -23,7 +23,7 @@ import copy, json, os, random, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 for d in ('healus', 'south-carolina', 'new-york', 'massachusetts'):
     sys.path.insert(0, os.path.join(HERE, '..', '..', d, 'tools'))
-from build_sc import add_css, el, find, nid, regen_ids, s, set_text, walk  # noqa: E402
+from build_sc import add_css, el, find, nid, raw, regen_ids, s, set_text, walk  # noqa: E402
 import build_ny as ny  # noqa: E402
 from build_ny import HOVER, ICON, LABEL, NAVY, TEXT, add_css_bp, div, h, intro, p, section, stroke_icon  # noqa: E402
 from build_ma import LINK_JS, a, bullets, h2, x  # noqa: E402
@@ -33,6 +33,12 @@ SLUG = 'medical-billing-alaska'
 M = 'https://medcaremso.com/'
 DEMO = f'{M}request-demo/?utm_source={SLUG}'
 AK_HERO, AK_THUMB, WHY_IMG = 412204, 412203, 399656
+KS_ID = 412021                                      # Kansas state page (takeover + why-choose layouts)
+HUB_IMG = 412292                                    # alaska-billing-takeover-steps.webp (tools/make_hub.py)
+STEP6_ICON = (412293, 'https://medcaredemo.online/medcare/wp-content/uploads/2026/12/step06-icon.svg')
+# placeholder city photos (Anchorage = Alaska thumbnail; others are existing Kentucky / South Carolina photos) until Alaska photos are uploaded
+CITY_IMG = [411415, AK_THUMB, 411416, 411417, 411418, 411419, 411420, 411421, 411422, 411423, 411424,
+            411379, 411380, 411381, 411382, 411383, 411384]
 
 TITLE = 'Medical Billing Services in Alaska | MedCare MSO'
 DESC = 'Medical billing services in Alaska for Medicaid, Medicare and Premera. Choose a medical billing company in Alaska that knows your payers. Free Audit.'
@@ -51,7 +57,7 @@ TEXTS = {
     '03c921a': 'Find out which of your claims are past these deadlines or paid below what you are owed.',
     'ef30ad8': 'Get a Free Claim Review',
     # payers (Texas pastel)
-    '278105a': 'Where Revenue Slips With Each Alaska Payer',
+    '278105a': 'Where Revenue Slips With Each Alaska Payer',   # (unused since the payer cards are numbered cards)
     '5009b5e': 'Every Alaska payer costs you money in its own way. Here is the main risk we watch for with each one, and what we do about it.',
     # EHR (Texas)
     'a9838b4': 'EHR and Practice Management Systems We Work In',
@@ -107,6 +113,8 @@ MCD = [
     ('Fix Denials and Appeal on Time', 'A corrected claim has to reach Alaska Medicaid inside the same 12-month window, so slow rework costs you money. We look at each denial as it comes in, fix the claim and resubmit it. When Medicaid’s decision is wrong, we file a provider appeal. A claim that should be paid is not written off just because a deadline passed.'),
 ]
 
+PAY_H = 'Where Revenue Slips <span>With Each Alaska Payer</span>'
+PAY_P = 'Every Alaska payer costs you money in its own way. Here is the main risk we watch for with each one, and what we do about it.'
 PAYERS = [
     ('Premera Blue Cross Blue Shield of Alaska', 'Premera is Alaska’s largest commercial insurer, and it is the only marketplace insurer that covers the whole state. With that much of your revenue coming through one payer, even small underpayments add up fast. We check every Premera payment against your contracted fee schedule. Out-of-network payments get reviewed under the method Premera adopted in 2024, and we dispute each shortfall we find.'),
     ('Moda in Anchorage, Mat-Su, Kenai, Fairbanks and Southeast', 'Moda sells marketplace plans in only five places: Anchorage, the Mat-Su Borough, the Kenai Peninsula, the Fairbanks North Star Borough and Southeast Alaska. If a patient sees a provider outside Moda’s network, you can end up with a denied or reduced claim. We check network status and plan details before the visit, so you know ahead of time what Moda will pay.'),
@@ -142,6 +150,7 @@ STEPS = [
 ]
 
 CITIES_H = 'Medical Billing Services Across <span>Alaska Cities and Regions</span>'
+CITIES_H_PLAIN = 'Medical Billing Services Across Alaska Cities and Regions'
 CITIES_P = 'Our Alaska medical billing services reach practices in every part of the state, and we adjust billing to the payers in your region.'
 CITIES = ['Eagle River', 'Anchorage', 'Palmer', 'Wasilla', 'Fairbanks', 'Mat-Su Valley', 'Sitka', 'Juneau', 'Southeast Alaska',
           'Ketchikan', 'Soldotna', 'Kenai', 'Bethel', 'Homer', 'Kotzebue', 'Nome', 'Rural hub communities']
@@ -236,53 +245,91 @@ def tribal_section():
     return section([row], 'background-color: var(--LightGreenBackground);')
 
 
-def steps_section():
+def numbered_cards_section(head, intro_text, items, bg):
+    """Numbered white cards (green number badge on the top edge), 3 per row."""
     cards = []
-    for k, (title, body) in enumerate(STEPS, 1):
+    for k, (title, body) in enumerate(items, 1):
         cards.append(div([
             p(str(k), 'position: absolute; top: -22px; left: 24px; width: 44px; height: 44px; border-radius: 50%; '
                       'background: var(--HealthGreen); color: var(--PureWhite); font-size: 18px; font-weight: 600; line-height: 44px; '
                       'text-align: center; box-shadow: 0 0 0 5px var(--PureWhite);'),
-            p(f'Step {k}', f'{LABEL} color: var(--DeepSkyBlue); margin-top: 10px;'),
-            h(title, 'h3', f'color: {NAVY}; font-size: 1.15rem; font-weight: 600; line-height: 1.35;'),
+            h(title, 'h3', f'color: {NAVY}; font-size: 1.15rem; font-weight: 600; line-height: 1.35; margin-top: 12px;'),
             p(body, 'color: var(--DarkGray); line-height: 165%;', gclasses=(TEXT,), mobile='font-size: 15px;'),
         ], 'position: relative; display: flex; flex-direction: column; gap: 8px; padding: 30px 24px 26px; border-radius: 16px; '
            'background: var(--PureWhite); border: 1px solid var(--Lightgray); ' + HOVER))
     grid = div(cards, 'width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; row-gap: 46px; margin-top: 22px;',
                tablet='grid-template-columns: repeat(2, minmax(0, 1fr));', mobile='grid-template-columns: minmax(0, 1fr); row-gap: 40px;')
-    return section([h2(STEPS_H), intro(STEPS_P), grid], 'background-color: var(--BackGround);')
+    return section([h2(head), intro(intro_text), grid], f'background-color: {bg};')
 
 
-def cities_section():
-    chips = [p(c, f'display: inline-flex; align-items: center; gap: 8px; color: {NAVY}; font-size: 15px; font-weight: 500; line-height: 1.3; '
-                  'padding: 11px 18px 11px 14px; border-radius: 999px; background: var(--PureWhite); border: 1px solid var(--LightSkyBlue); '
-                  'box-shadow: 0 4px 12px rgba(15, 45, 78, 0.05); transition: background-color .3s ease, color .3s ease, box-shadow .3s ease; '
-                  f'&::before {{ content: ""; flex: 0 0 18px; width: 18px; height: 18px; background: {PIN} center / contain no-repeat; }} '
-                  '&:hover { background: var(--AzureMist); box-shadow: 0 8px 20px rgba(3, 103, 161, 0.14); }',
-               mobile='font-size: 14px; padding: 9px 14px 9px 12px;') for c in CITIES]
-    wrap = div(chips, 'width: 100%; max-width: 1040px; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 12px;',
-               mobile='gap: 10px;')
-    return section([h2(CITIES_H), intro(CITIES_P), wrap], 'background-color: var(--PureWhite);')
+def cities_section(ca_sec):
+    """California/Kentucky photo-card city grid (245b176). Images are placeholders until Alaska photos are uploaded."""
+    sec = ca_sec
+    set_text(find(sec, '226f454'), CITIES_H_PLAIN)
+    set_text(find(sec, '52b0c66'), CITIES_P)
+    grid = find(sec, '1293631')
+    tpl = grid['elements'][0]
+    cards = []
+    for k, city in enumerate(CITIES):
+        card = copy.deepcopy(tpl)
+        img, label = card['elements']
+        label['settings']['paragraph']['value'] = city
+        src = img['settings']['image']['value']['src']['value']
+        src['id']['value'] = CITY_IMG[k]
+        src['alt'] = {'$$type': 'string', 'value': city}
+        add_css(card, 'flex: 0 0 auto; width: calc(20% - 16px); justify-content: flex-start; ' + HOVER)
+        add_css(label, 'text-align: center;')
+        img['styles'] = {}
+        img_sid = f"e-{img['id']}-{nid()}"
+        img['styles'][img_sid] = {'id': img_sid, 'label': 'local', 'type': 'class', 'variants': [{'meta': {'breakpoint': 'desktop', 'state': None}, 'props': {},
+                                  'custom_css': raw('width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover;')}]}
+        img['settings']['classes'] = {'$$type': 'classes', 'value': [img_sid]}
+        add_css_bp(card, 'tablet', 'width: calc(25% - 15px);')
+        add_css_bp(card, 'mobile', 'width: calc(50% - 8px);')
+        cards.append(card)
+    grid['elements'] = cards
+    # 17 cards: flex-wrap so the last row is centred
+    add_css(grid, 'display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; width: 100%;')
+    add_css_bp(grid, 'mobile', 'gap: 16px;')
+    return sec
 
 
-def why_section():
-    pic = el('e-image', {'image': {'$$type': 'image', 'value': {'src': {'$$type': 'image-src', 'value': {
-        'id': {'$$type': 'image-attachment-id', 'value': WHY_IMG}, 'url': None}}, 'size': s('full')}}},
-        styles=ny.st('width: 38%; height: auto; max-width: 460px;', tablet='width: 60%;', mobile='width: 85%;'))
-    right = div([h2(WHY_H, 'text-align: start;', tablet='text-align: center;'),
-                 intro(WHY_P, 'width: 100%; text-align: start;', tablet='text-align: center;'),
-                 bullets(WHY, color='var(--PureBlack)', css='margin-top: 6px;')],
-                'width: 54%; display: flex; flex-direction: column; gap: 18px;', tablet='width: 100%;')
-    row = div([pic, right], 'width: 100%; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 6%;',
-              tablet='flex-direction: column; gap: 30px;')
-    return section([row], 'background-color: var(--AzureMist);')
+def why_section(ks_sec):
+    """Kansas "Why Kansas Practices Choose MedCare MSO" (e18fdb1): copy + check list left, photo right, grey band."""
+    sec = ks_sec
+    set_text(find(sec, '18265c0'), 'Why Alaska Practices Choose MedCare MSO')
+    set_text(find(sec, '2bb7ff9'), WHY_P)
+    lst = find(sec, 'b844adb')['settings']
+    old = lst['icon_list']
+    lst['icon_list'] = [{'text': w, '_id': old[k]['_id'] if k < len(old) else nid()} for k, w in enumerate(WHY)]
+    return sec
+
+
+def takeover_section(ks_sec):
+    """Kansas "How KanCare Medical Billing Works" (1958f95): numbered timeline left, hub diagram image right."""
+    sec = ks_sec
+    set_text(find(sec, '467c4af'), 'How We Take Over Your Billing in Six Steps')
+    sec['elements'].insert(1, intro(STEPS_P, 'width: 75%; align-self: center; text-align: center;'))
+    tl = find(sec, 'a0bd37b')
+    items = tl['elements'] + [copy.deepcopy(tl['elements'][-1])]
+    for k, (wrap, (title, body)) in enumerate(zip(items, STEPS), 1):
+        box_ = wrap['elements'][0]['settings']
+        box_['title_text'] = title
+        box_['description_text'] = body
+        if k == 6:
+            box_['selected_icon']['value'] = {'url': STEP6_ICON[1], 'id': STEP6_ICON[0]}
+    tl['elements'] = items
+    find(sec, 'd0279f1')['settings']['image']['value']['src']['value']['id']['value'] = HUB_IMG
+    find(sec, 'd0279f1')['settings']['image']['value']['src']['value']['alt'] = {'$$type': 'string', 'value': 'Six steps MedCare MSO uses to take over billing for Alaska practices'}
+    return sec
 
 
 # ---------------------------------------------------------------- build
-def build(ca, tx):
+def build(ca, tx, ks):
     random.seed(4121)
     CA = {e['id']: copy.deepcopy(e) for e in ca}
     TX = {e['id']: copy.deepcopy(e) for e in tx}
+    KS = {e['id']: copy.deepcopy(e) for e in ks}
 
     # hero: same split layout as the other state pages (California d8ac86e: copy left, audit form right in a white box)
     hero = json.dumps(CA['d8ac86e']).replace('"image-attachment-id", "value": 376853}', f'"image-attachment-id", "value": {AK_HERO}}}')
@@ -311,7 +358,7 @@ def build(ca, tx):
     add_css(kgrid, 'width: 85%;')
     add_css_bp(kgrid, 'mobile_extra', 'grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; row-gap: 24px;')
     kpi['elements'].insert(1, intro(KPI_P, 'width: 70%; text-align: center;'))
-    add_css(kpi, 'background-color: var(--PureWhite);')
+    add_css(kpi, 'background-color: var(--BackGround);')     # same as the services section below it
 
     # laws: Texas compliance cards 4 -> 6 (white cards on white? no: section grey-blue cards stay #E8EFF4) + its CTA box
     laws = TX['1d90565']
@@ -329,29 +376,13 @@ def build(ca, tx):
     add_css_bp(find(laws, '49834db'), 'mobile', 'width: 100%; background-image: none;')
     add_css(laws, 'background-color: var(--PureWhite);')
 
-    # payers: Texas pastel cards 3 -> 6 (colours repeat in order)
-    pay = TX['f73fb14']
-    pgrid = find(pay, '0efbe0d')
-    cards = pgrid['elements'] + [copy.deepcopy(c) for c in pgrid['elements']]
-    for card, (title, body) in zip(cards, PAYERS):
-        hd, pp = card['elements']
-        hd['settings']['title']['value'] = title
-        pp['settings']['paragraph']['value'] = body
-        add_css(card, HOVER)
-    pgrid['elements'] = cards
-    add_css(pgrid, 'grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto;')
-    add_css_bp(pgrid, 'tablet', 'grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto;')
-    add_css_bp(pgrid, 'mobile_extra', 'grid-template-columns: minmax(0, 1fr); grid-template-rows: auto;')
-    add_css(pay, 'background-color: var(--PureWhite);')
+    pay = numbered_cards_section(PAY_H, PAY_P, PAYERS, 'var(--AzureMist)')
 
-    # EHR: brand blue, intro paragraph, white heading + arrows
+    # EHR: light-blue band (the photo city section above is blue), with the doc's intro line
     ehr = TX['57e694b']
-    ehr['elements'].insert(1, intro(EHR_P, 'width: 75%; align-self: center; text-align: center; color: rgba(255, 255, 255, 0.85); margin-top: -36px;',
-                                    tablet='width: 100%; color: rgba(255, 255, 255, 0.85); margin-top: -24px;',
-                                    mobile='color: rgba(255, 255, 255, 0.85); margin-top: -20px;'))
-    add_css(ehr, 'background-color: var(--DeepSkyBlue); & .elementor-swiper-button { color: var(--PureWhite) !important; } '
-                 '& .elementor-swiper-button svg { fill: var(--PureWhite) !important; }')
-    add_css(find(ehr, 'a9838b4'), 'color: var(--PureWhite);')
+    ehr['elements'].insert(1, intro(EHR_P, 'width: 75%; align-self: center; text-align: center; margin-top: -36px;',
+                                    tablet='width: 100%; margin-top: -24px;', mobile='margin-top: -20px;'))
+    add_css(ehr, 'background-color: var(--AzureMist);')   # light blue so the white logo boxes stay visible
 
     # testimonials + FAQ white
     CA['5f5a6aed']['settings'].update({'background_background': 'classic', 'background_color': '#FFFFFF'})
@@ -370,8 +401,8 @@ def build(ca, tx):
     bottom['elements'].append({'id': nid(), 'elType': 'widget', 'widgetType': 'html', 'isInner': False, 'elements': [],
                                'settings': {'html': LINK_JS.replace('ma-links', 'ak-links'), '_css_classes': 'ak-links'}})
 
-    page = [CA['d8ac86e'], kpi, services_section(), laws, medicaid_section(), pay, tribal_section(), steps_section(),
-            cities_section(), ehr, why_section(), CA['5f5a6aed'], CA['d303d44'], bottom]
+    page = [CA['d8ac86e'], kpi, services_section(), laws, medicaid_section(), pay, tribal_section(), takeover_section(KS['1958f95']),
+            cities_section(CA['245b176']), ehr, why_section(KS['e18fdb1']), CA['5f5a6aed'], CA['d303d44'], bottom]
     out = json.loads(re.sub(r'utm_source=[a-z0-9-]+', 'utm_source=' + SLUG, json.dumps(page)))
     seen = set()
     for e in out:
@@ -392,7 +423,14 @@ def check(out):
 if __name__ == '__main__':
     ca = json.load(open(f'/tmp/claude-0/src_{CA_ID}.json'))
     tx = json.load(open(f'/tmp/claude-0/src_{TX_ID}.json'))
-    out = build(ca, tx)
+    kcache = f'/tmp/claude-0/src_{KS_ID}.json'
+    if os.path.exists(kcache) and '--fresh' not in sys.argv:
+        ks = json.load(open(kcache))
+    else:
+        import mcp
+        ks = json.loads(mcp.rest('GET', f'wp/v2/states/{KS_ID}?context=edit&_fields=meta')['meta']['_elementor_data'])
+        json.dump(ks, open(kcache, 'w'))
+    out = build(ca, tx, ks)
     bad, n = check(out)
     os.makedirs(os.path.join(HERE, '..', 'build'), exist_ok=True)
     json.dump(out, open(os.path.join(HERE, '..', 'build', 'ak_data.json'), 'w'), ensure_ascii=False)

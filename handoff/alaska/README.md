@@ -16,16 +16,16 @@ The client asked for a standard layout rather than a copy of every screenshot. T
 | # | Section | Source | Background |
 |---|---|---|---|
 | 1 | Hero: copy on the left, audit form on the right in a solid white box (same as Massachusetts and New York) | California d8ac86e; banner 412204 | photo |
-| 2 | The Numbers Behind Cleaner Alaska Claims (4 KPIs and intro) | California ad92569 | white |
+| 2 | The Numbers Behind Cleaner Alaska Claims (4 KPIs and intro) | California ad92569 | light grey (same as 3) |
 | 3 | Outsourced services (8 icon cards, 4 per row) | new | light grey |
 | 4 | Billing laws (6 cards) and "Get a Free Alaska Claims Review" box | Texas 1d90565 | white |
 | 5 | Alaska Medicaid without managed care (5 steps) | new | DeepSkyBlue |
-| 6 | Where revenue slips, by payer (6 pastel cards) | Texas f73fb14 | white |
+| 6 | Where revenue slips, by payer (6 numbered white cards, 3 per row) | new (the old six-step card layout) | AzureMist |
 | 7 | Tribal health and rural billing (intro, 2 stats, 3 cards) | new | LightGreenBackground |
-| 8 | Six-step takeover (numbered cards) | new | light grey |
-| 9 | Cities and regions (17 location chips) | new | white |
-| 10 | EHR carousel with intro | Texas 57e694b | DeepSkyBlue |
-| 11 | Why Alaska practices choose us (image 399656 and checklist) | new | AzureMist |
+| 8 | Six-step takeover: numbered timeline and hub diagram 412292 (`tools/make_hub.py`); step 6 icon 412293 | Kansas 1958f95 | light grey |
+| 9 | Cities and regions: 17 photo cards (placeholder photos, Kentucky/South Carolina + Anchorage thumbnail) | California/Kentucky 245b176 | blue photo |
+| 10 | EHR carousel with intro | Texas 57e694b | AzureMist |
+| 11 | Why Alaska practices choose us (checklist left, photo right) | Kansas e18fdb1 | light grey |
 | 12 | Testimonials shortcode | California 5f5a6aed | white |
 | 13 | FAQ (8 questions) | California d303d44 | white |
 | 14 | Bottom CTA bar | Texas b7c86b8 | light grey |
@@ -49,3 +49,5 @@ The client asked for a standard layout rather than a copy of every screenshot. T
   - "Kotezbue" → "Kotzebue"
   - A double space in "Denial Management  and Appeals"
 - Leaving out "Our Specialties" is deliberate: the doc does not include that section.
+
+- City photos are placeholders: swap them in the Elementor editor (or change `CITY_IMG` in `tools/build_ak.py`) once Alaska photos are uploaded.
