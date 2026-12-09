@@ -7,4 +7,4 @@
 
 The page data before the change is in `backup/`.
 
-Status: the data is saved, but the live page still served the old cached render. It needs Elementor's "Clear Files & Data" (awaiting the user's OK).
+Status: live. Elementor "Clear Files & Data" was run with the user's OK (9 Dec 2026). All 13 tabs then passed a hover test on the live page.
