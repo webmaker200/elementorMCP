@@ -2,8 +2,7 @@
 
 Sections follow the doc's screenshots (layout only; the copy is the doc's):
   hero (copy + audit form)                             <- California d8ac86e        (doc image4)
-  4 stats strip                                        new                          (image17)
-  1.5% a month strip                                   new                          (image3)
+  4 stats + 1.5% a month strip in one card             new                          (image17 + image3)
   where NH practices lose claim revenue (5 cards)      <- California 242f0fb        (image2)
   end-to-end services (9 pastel cards)                 new, Maine pastel cards      (image6)
   payers we bill (3 icon points + doctor image)        new                          (image15)
@@ -227,31 +226,29 @@ def check_dot(bg='var(--HealthGreen)', size=22):
 
 # ---------------------------------------------------------------- sections
 def stats_section():
+    """Stats and the 1.5% late-claim strip merged into one white card on light blue."""
     cells = [div([p(n, 'color: var(--DeepSkyBlue); font-size: 2.4rem; font-weight: 600; line-height: 1;', mobile='font-size: 1.9rem;'),
                   p(l, 'color: var(--DarkGray); font-size: 15px; font-weight: 500; line-height: 1.4;')],
-                 'width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 10px 12px; '
+                 'width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 8px 12px; '
                  + ('' if k == 0 else 'border-left: 1px solid var(--LightSkyBlue);'),
                  tablet='border-left: 0;')
              for k, (n, l) in enumerate(STATS)]
-    grid = div(cells, 'width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;',
-               tablet='grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px;')
-    return section([grid], 'background-color: var(--PureWhite);')
-
-
-def late_section():
+    grid = div(cells, 'width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 34px 28px 30px;',
+               tablet='grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px;', mobile='padding: 26px 14px;')
     badge = div([p('1.5%', 'color: var(--PureWhite); font-size: 1.5rem; font-weight: 700; line-height: 1;'),
                  p('a month', 'color: var(--PureWhite); font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;')],
-                'flex: 0 0 auto; width: auto; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 18px; border-radius: 14px; '
+                'flex: 0 0 auto; width: auto; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 18px; border-radius: 14px; '
                 'background: var(--HealthGreen);')
     text = p(f'<strong>{LATE_BADGE}</strong> {LATE_P}', f'flex: 1 1 0; min-width: 0; width: auto; color: var(--DarkGray); font-size: 1.05rem; line-height: 1.6; '
                                                          f'& strong {{ color: {NAVY}; font-weight: 600; }}', tablet='text-align: center;')
     b = btn('Check My Late Claim')
     add_css(b, 'align-self: center;')
-    bar = div([badge, text, b], 'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 26px; padding: 22px 28px; '
-                                'border-radius: 18px; background: var(--PureWhite); border-left: 5px solid var(--HealthGreen); '
-                                'box-shadow: 0 12px 30px rgba(15, 45, 78, 0.08); ' + HOVER,
-              tablet='flex-direction: column; text-align: center; gap: 16px;')
-    return section([bar], 'background-color: var(--AzureMist);')
+    strip = div([badge, text, b], 'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 26px; padding: 22px 28px; '
+                                  'background: var(--LightGreenBackground); border-top: 1px solid var(--PastelGreen);',
+                tablet='flex-direction: column; text-align: center; gap: 16px;')
+    card = div([grid, strip], 'width: 100%; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: var(--PureWhite); '
+                              'box-shadow: 0 16px 40px rgba(15, 45, 78, 0.08); border: 1px solid var(--LightSkyBlue);')
+    return section([card], 'background-color: var(--AzureMist);')
 
 
 def services_section():
@@ -489,7 +486,7 @@ def build(ca, tx):
     bottom['elements'].append({'id': nid(), 'elType': 'widget', 'widgetType': 'html', 'isInner': False, 'elements': [],
                                'settings': {'html': LINK_JS.replace('ma-links', 'nh-links'), '_css_classes': 'nh-links'}})
 
-    page = [CA['d8ac86e'], stats_section(), late_section(), lose, services_section(), payers_section(), deadlines_section(),
+    page = [CA['d8ac86e'], stats_section(), lose, services_section(), payers_section(), deadlines_section(),
             steps_section(), rural_section(), fit_section(), vs_section(), results_section(), switch_section(), cities_section(CA['245b176']),
             CA['5f5a6aed'], CA['d303d44'], bottom]
     out = json.loads(re.sub(r'utm_source=[a-z0-9-]+', 'utm_source=' + SLUG, json.dumps(page)))

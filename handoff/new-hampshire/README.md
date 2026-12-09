@@ -12,8 +12,7 @@ Built from the content doc "Medical Billing Services in New Hampshire". The copy
 | # | Section | Background |
 |---|---------|------------|
 | 1 | Hero: copy and audit form (California d8ac86e) | banner image |
-| 2 | 4 stats strip | white |
-| 3 | 1.5% a Month bar and the Check My Late Claim button | AzureMist |
+| 2-3 | One white card: the 4 stats on top and a green 1.5% a Month strip with the Check My Late Claim button below | AzureMist |
 | 4 | Where NH Practices Lose Claim Revenue: 5 numbered cards (California 242f0fb) | white |
 | 5 | End-to-End Services: 9 pastel cards | #f8f8f8 |
 | 6 | Payers We Bill: 3 icon rows and doctor image 412373 | AzureMist |
