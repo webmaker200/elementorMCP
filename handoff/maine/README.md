@@ -13,7 +13,7 @@ Built from the content doc "Medical Billing Services in Maine". The copy is the 
 |---|---------|--------|------------|
 | 1 | Hero: copy and audit form (white box) | California d8ac86e | banner image |
 | 2 | Results Across MedCare MSO Clients: 4 KPI cards | new | white |
-| 3 | Ready to Grow band: Request a Demo, doctor image 412384 | new | DeepSkyBlue gradient |
+| 3 | Ready to Grow: rounded blue banner card with growth icon and Request a Demo button | new | AzureMist |
 | 4 | MaineCare Has No MCOs: intro and claim-flow box, 3 cards, 4 numbered "hold up" steps | new | #f8f8f8 |
 | 5 | 2026 Primary-First Rule: 3 pastel cards | new | white |
 | 6 | Fix MaineCare Claims callback bar | Texas 48a690a | AzureMist |

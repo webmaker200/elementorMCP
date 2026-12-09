@@ -197,21 +197,36 @@ def kpi_section():
     return section([h2('Results Across <span>MedCare MSO Clients</span>'), grid], 'background-color: var(--PureWhite);')
 
 
+GROW_ICON = "<path d='M3 17l6-6 4 4 8-8'/><path d='M15 7h6v6'/><path d='M3 21h18'/>"
+
+
 def grow_section():
-    text = div([h(GROW_H, 'h2', 'color: var(--PureWhite); line-height: 120%;', gclasses=('g-0a6ebf3',),
-                  tablet_extra='font-size: 2rem;', mobile='font-size: 1.6rem;'),
-                p(GROW_P, 'line-height: 170%;', gclasses=(TEXT,)),
-                btn('Request a Demo')],
-               'width: 60%; display: flex; flex-direction: column; align-items: flex-start; gap: 20px;',
-               tablet='width: 100%; align-items: center; text-align: center;')
+    """Compact rounded banner card: growth icon, heading + line, button on the right; stacks on tablet."""
+    icon = div([], 'flex: 0 0 84px; width: 84px; height: 84px; border-radius: 50%; position: relative; z-index: 1; '
+                   'background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28); '
+                   f'&::before {{ content: ""; position: absolute; inset: 0; background: {stroke_icon(GROW_ICON)} center / 38px 38px no-repeat; }}')
+    head = h(GROW_H, 'h2', 'line-height: 125%; font-size: 2rem;', gclasses=('g-0a6ebf3',),
+             tablet_extra='font-size: 1.75rem;', mobile='font-size: 1.45rem;')
+    line = p(GROW_P, 'line-height: 170%; opacity: .92;', gclasses=(TEXT,))
     for bp in ALL_BP:
-        add_css_bp(text['elements'][0], bp, 'color: var(--PureWhite) !important;')
-        add_css_bp(text['elements'][1], bp, 'color: var(--PureWhite) !important;')
-    pic = div([image(DOCTOR_IMG, 'MedCare MSO billing specialist', ())], 'width: 34%; display: flex; justify-content: center;',
-              tablet='display: none;')
-    add_css(pic['elements'][0], 'width: 100%; max-width: 360px; height: auto;')
-    row = div([text, pic], 'width: 100%; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 40px;')
-    return section([row], 'background-color: var(--DeepSkyBlue); background-image: linear-gradient(120deg, var(--DeepSkyBlue) 55%, #13314F 100%);')
+        add_css_bp(head, bp, 'color: var(--PureWhite) !important;')
+        add_css_bp(line, bp, 'color: var(--PureWhite) !important;')
+    text = div([head, line], 'flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 1;',
+               tablet='align-items: center; text-align: center;')
+    b = btn('Request a Demo')
+    add_css(b, 'align-self: center; position: relative; z-index: 1;')
+    card = div([icon, text, b],
+               'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 32px; padding: 44px 52px; border-radius: 28px; '
+               'position: relative; overflow: hidden; background: linear-gradient(115deg, var(--DeepSkyBlue) 0%, #13314F 100%); '
+               'box-shadow: 0 22px 48px rgba(3, 103, 161, 0.25); transition: transform .3s ease, box-shadow .3s ease; '
+               '&:hover { transform: scale(1.02); box-shadow: 0 26px 56px rgba(3, 103, 161, 0.32); } '
+               '&::before { content: ""; position: absolute; width: 340px; height: 340px; right: -90px; top: -150px; border-radius: 50%; '
+               'border: 46px solid rgba(255, 255, 255, 0.06); } '
+               '&::after { content: ""; position: absolute; width: 160px; height: 160px; left: -50px; bottom: -80px; border-radius: 50%; '
+               'background: var(--HealthGreen); opacity: .18; }',
+               tablet='flex-direction: column; text-align: center; padding: 36px 28px; gap: 20px;',
+               mobile='padding: 30px 20px; border-radius: 22px;')
+    return section([card], 'background-color: var(--AzureMist);')
 
 
 def flow(label, steps, accent):
