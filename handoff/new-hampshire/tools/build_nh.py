@@ -14,7 +14,7 @@ Sections follow the doc's screenshots (layout only; the copy is the doc's):
   in-house vs MedCare MSO comparison                   new                          (image13)
   results (2 case cards)                               new                          (image1)
   switching billing companies (4 steps + illustration) new                          (image7)
-  serving practices (12 location chips)                new                          (image14)
+  serving practices (12 photo cards)                   <- California 245b176        (image14)
   testimonials, FAQ (10), bottom CTA bar               <- California 5f5a6aed, d303d44; Texas b7c86b8
 
 No new global classes. Writes ../build/nh_data.json; deploy with deploy_nh.py.
@@ -24,7 +24,7 @@ import copy, json, os, random, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 for d in ('healus', 'south-carolina', 'new-york', 'massachusetts', 'maine'):
     sys.path.insert(0, os.path.join(HERE, '..', '..', d, 'tools'))
-from build_sc import add_css, find, nid, regen_ids, set_text, walk  # noqa: E402
+from build_sc import add_css, find, nid, raw, regen_ids, set_text, walk  # noqa: E402
 from build_ny import HOVER, LABEL, NAVY, TEXT, add_css_bp, div, h, intro, p, section, stroke_icon  # noqa: E402
 from build_ma import LINK_JS, a, h2, image, x  # noqa: E402
 import build_me as me  # noqa: E402
@@ -37,6 +37,9 @@ NH_HERO = 376853          # placeholder until a New Hampshire banner is uploaded
 NH_THUMB = None
 DOCTOR_IMG = 412373       # medcare-female-doctor-blue-curve
 SWITCH_IMG = 412111       # billing technology illustration
+STEPS_IMG = 412459        # nh-medicaid-billing-steps.webp (tools/make_steps.py), 37 KB
+# placeholder city photos (existing Kentucky photos, as on Alaska) until New Hampshire city photos are uploaded
+CITY_IMG = [411415, 411416, 411417, 411418, 411419, 411420, 411421, 411422, 411423, 411424, 411379, 411380]
 
 TITLE = 'Medical Billing Services in New Hampshire | MedCare MSO'
 DESC = ('Medical billing services in New Hampshire for NH Medicaid plans, Medicare and commercial payers. '
@@ -56,7 +59,7 @@ TEXTS = {
     '8c643c4': 'Frequently Asked Questions',
     '497cf92': 'Find Out What New Hampshire Payers Owe You',
     '58b14ce': 'If you’re choosing a medical billing company in New Hampshire, begin with what your payers owe you today. You can send us 90 days of remittances. Our expert medical billing and coding team shows you which claims are near the 120-day limit, which payer’s payments are late, and what that’s worth to your practice.',
-    '249933c': 'Get My Free New Hampshire Revenue Audit',
+    '249933c': 'Get Free Revenue Audit',
 }
 
 STATS = [('96%', 'Net Collection Ratio'), ('98.5%', 'First-Pass Clean Claim Rate'), ('3-7%', 'Of Net Collections'),
@@ -313,8 +316,14 @@ def steps_section():
         ], 'width: 100%; display: flex; flex-direction: row; align-items: flex-start; gap: 22px; position: relative; '
            + ('' if last else '&::before { content: ""; position: absolute; left: 25px; top: 52px; bottom: -22px; width: 2px; background: var(--SkyBlue); }'),
            mobile='gap: 14px;'))
-    timeline = div(steps, 'width: 100%; max-width: 980px; display: flex; flex-direction: column; gap: 22px;')
-    return section([h2(STEP_H), intro(STEP_P), timeline], 'background-color: var(--PureWhite);')
+    timeline = div(steps, 'width: 58%; display: flex; flex-direction: column; gap: 22px;', tablet='width: 100%;')
+    pic = div([image(STEPS_IMG, 'Five steps of NH Medicaid care management billing', ())],
+              'width: 38%; display: flex; justify-content: center; position: sticky; top: 120px;',
+              tablet='width: 55%; position: static;', mobile_extra='display: none;')
+    add_css(pic['elements'][0], 'width: 100%; max-width: 480px; height: auto;')
+    row = div([timeline, pic], 'width: 100%; display: flex; flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 48px;',
+              tablet='flex-direction: column-reverse; align-items: center; gap: 28px;')
+    return section([h2(STEP_H), intro(STEP_P), row], 'background-color: var(--PureWhite);')
 
 
 def rural_section():
@@ -400,21 +409,37 @@ def switch_section():
     return section([row], 'background-color: var(--LightGreenBackground);')
 
 
-PIN = stroke_icon("<path d='M12 21s-6-5.3-6-11a6 6 0 0 1 12 0c0 5.7-6 11-6 11z'/><circle cx='12' cy='10' r='2.2'/>", '#0367A1')
-
-
-def area_section():
-    chips = [div([div([], f'flex: 0 0 22px; width: 22px; height: 22px; background: {PIN} center / 22px 22px no-repeat;'),
-                  p(t, f'color: {NAVY}; font-size: 15px; font-weight: 600;')],
-                 'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 10px; padding: 16px 18px; border-radius: 14px; '
-                 'background: var(--PureWhite); ' + HOVER) for t in PLACES]
-    grid = div(chips, 'width: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px;',
-               tablet_extra='grid-template-columns: repeat(4, minmax(0, 1fr));', tablet='grid-template-columns: repeat(3, minmax(0, 1fr));',
-               mobile_extra='grid-template-columns: repeat(2, minmax(0, 1fr));')
-    head = white(h2(AREA_H))
-    add_css(head, '& span { color: var(--SkyBlue) !important; }')
-    b = btn('See All States', STATES_URL)
-    return section([head, grid, b], 'background-color: var(--DeepSkyBlue);')
+def cities_section(ca_sec):
+    """California photo-card city grid (245b176), as on Alaska / Kentucky; photos are placeholders until NH photos are uploaded."""
+    sec = ca_sec
+    set_text(find(sec, '226f454'), 'Serving Practices from Nashua to the North Country')
+    sec['elements'] = [e for e in sec['elements'] if e['id'] not in ('52b0c66', '8e9b4d9')]   # no intro line in the doc; own button below
+    grid = find(sec, '1293631')
+    tpl = grid['elements'][0]
+    cards = []
+    for k, place in enumerate(PLACES):
+        card = copy.deepcopy(tpl)
+        img, label = card['elements']
+        label['settings']['paragraph']['value'] = place
+        src = img['settings']['image']['value']['src']['value']
+        src['id']['value'] = CITY_IMG[k]
+        src['alt'] = {'$$type': 'string', 'value': place}
+        add_css(card, 'flex: 0 0 auto; width: calc(16.666% - 17px); justify-content: flex-start; ' + HOVER)
+        add_css(label, 'text-align: center;')
+        sid = f"e-{img['id']}-{nid()}"
+        img['styles'] = {sid: {'id': sid, 'label': 'local', 'type': 'class', 'variants': [{'meta': {'breakpoint': 'desktop', 'state': None}, 'props': {},
+                               'custom_css': raw('width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover;')}]}}
+        img['settings']['classes'] = {'$$type': 'classes', 'value': [sid]}
+        add_css_bp(card, 'tablet_extra', 'width: calc(25% - 15px);')
+        add_css_bp(card, 'tablet', 'width: calc(33.333% - 14px);')
+        add_css_bp(card, 'mobile_extra', 'width: calc(50% - 8px);')
+        cards.append(card)
+    grid['elements'] = cards
+    add_css(grid, 'display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; width: 100%;')
+    add_css_bp(grid, 'mobile', 'gap: 16px;')
+    sec['elements'].append(btn('See All States', STATES_URL))
+    add_css(sec, 'background-color: var(--AzureMist);')
+    return sec
 
 
 # ---------------------------------------------------------------- build
@@ -465,7 +490,7 @@ def build(ca, tx):
                                'settings': {'html': LINK_JS.replace('ma-links', 'nh-links'), '_css_classes': 'nh-links'}})
 
     page = [CA['d8ac86e'], stats_section(), late_section(), lose, services_section(), payers_section(), deadlines_section(),
-            steps_section(), rural_section(), fit_section(), vs_section(), results_section(), switch_section(), area_section(),
+            steps_section(), rural_section(), fit_section(), vs_section(), results_section(), switch_section(), cities_section(CA['245b176']),
             CA['5f5a6aed'], CA['d303d44'], bottom]
     out = json.loads(re.sub(r'utm_source=[a-z0-9-]+', 'utm_source=' + SLUG, json.dumps(page)))
     seen = set()
