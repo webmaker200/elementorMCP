@@ -34,7 +34,7 @@ M = 'https://www.medcaremso.com/'
 DEMO = f'https://medcaremso.com/request-demo/?utm_source={SLUG}'
 NH_HERO = 376853          # placeholder until a New Hampshire banner is uploaded
 NH_THUMB = None
-DOCTOR_IMG = 412373       # medcare-female-doctor-blue-curve
+DOCTOR_IMG = 412474       # nh-payers-female-doctor.webp (supplied by the user, 81 KB)
 SWITCH_IMG = 412111       # billing technology illustration
 STEPS_IMG = 412459        # nh-medicaid-billing-steps.webp (tools/make_steps.py), 37 KB
 # placeholder city photos (existing Kentucky photos, as on Alaska) until New Hampshire city photos are uploaded

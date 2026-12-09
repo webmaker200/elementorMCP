@@ -15,7 +15,7 @@ Built from the content doc "Medical Billing Services in New Hampshire". The copy
 | 2-3 | One white card: the 4 stats on top and a green 1.5% a Month strip with the Check My Late Claim button below | AzureMist |
 | 4 | Where NH Practices Lose Claim Revenue: 5 numbered cards (California 242f0fb) | white |
 | 5 | End-to-End Services: 9 pastel cards | #f8f8f8 |
-| 6 | Payers We Bill: 3 icon rows and doctor image 412373 | AzureMist |
+| 6 | Payers We Bill: 3 icon rows and the doctor image 412474 (supplied by the user) | AzureMist |
 | 7 | Deadline table as 6 cards and a CTA card | DeepSkyBlue |
 | 8 | NH Medicaid Care Management: 5-step timeline and the steps illustration 412459 on the right (hidden on phones) | white |
 | 9 | Rural Health Clinic / CAH: 2 cards and a CTA bar | #f8f8f8 |
