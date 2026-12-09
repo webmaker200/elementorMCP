@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="523" height="349" viewBox="0 0 523 349" fill="none">
+<title>Telehealth billing services illustration</title>
+<g stroke="#E6F4FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- desk line -->
+  <path d="M20 330H505"/>
+  <!-- monitor -->
+  <rect x="92" y="38" width="236" height="160" rx="8"/>
+  <rect x="104" y="50" width="212" height="128" rx="3"/>
+  <path d="M196 198v32M224 198v32M168 232h84"/>
+  <!-- video call: doctor -->
+  <rect x="104" y="50" width="212" height="128" rx="3" fill="#279DD8" stroke="none" opacity=".18"/>
+  <circle cx="210" cy="100" r="20" fill="#E6F4FF"/>
+  <path d="M190 92c2-16 38-16 40 0-6-6-34-6-40 0z" fill="#13314F" stroke="#13314F"/>
+  <path d="M168 178c4-30 22-42 42-42s38 12 42 42z" fill="#E6F4FF"/>
+  <path d="M200 138l10 26 10-26" />
+  <path d="M196 140c-4 12-2 22 4 28M224 140c4 12 2 22-4 28" stroke="#13314F"/>
+  <circle cx="200" cy="170" r="3.5" stroke="#13314F"/>
+  <rect x="220" y="152" width="16" height="10" rx="2" fill="#7EB53E" stroke="none"/>
+  <!-- call controls -->
+  <circle cx="290" cy="164" r="6" fill="#7EB53E" stroke="none"/>
+  <circle cx="272" cy="164" r="6"/>
+  <rect x="266" y="62" width="40" height="28" rx="3" fill="#13314F"/>
+  <circle cx="286" cy="72" r="5" fill="#E6F4FF"/>
+  <path d="M277 88c2-7 16-7 18 0"/>
+  <!-- live dot -->
+  <circle cx="118" cy="62" r="4" fill="#7EB53E" stroke="none"/>
+  <path d="M126 62h22"/>
+  <!-- chat bubble -->
+  <path d="M30 70h48a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6H48l-10 10v-10h-8a6 6 0 0 1-6-6V76a6 6 0 0 1 6-6z"/>
+  <path d="M38 83h32M38 94h20"/>
+  <!-- wifi waves -->
+  <path d="M350 52a34 34 0 0 1 48 0M359 62a20 20 0 0 1 30 0"/>
+  <circle cx="374" cy="74" r="4" fill="#7EB53E" stroke="none"/>
+  <!-- shield with plus -->
+  <path d="M60 160l26-10 26 10v24c0 22-12 34-26 42-14-8-26-20-26-42z" fill="#E6F4FF"/>
+  <path d="M86 172v28M72 186h28" stroke="#7EB53E" stroke-width="7"/>
+  <!-- claim checklist -->
+  <rect x="44" y="240" width="96" height="88" rx="4"/>
+  <rect x="74" y="234" width="36" height="12" rx="4" fill="#279DD8" stroke="none"/>
+  <path d="M58 262l5 5 9-10" stroke="#7EB53E" stroke-width="2.4"/><path d="M80 263h46"/>
+  <path d="M58 284l5 5 9-10" stroke="#7EB53E" stroke-width="2.4"/><path d="M80 285h46"/>
+  <path d="M58 306l5 5 9-10" stroke="#7EB53E" stroke-width="2.4"/><path d="M80 307h30"/>
+  <!-- patient on the right -->
+  <circle cx="420" cy="128" r="18" fill="#E6F4FF"/>
+  <path d="M402 122c0-18 36-22 38-2-8-8-26-8-38 2z" fill="#13314F" stroke="#13314F"/>
+  <path d="M384 236c0-46 14-74 36-74s36 28 36 74z" fill="#279DD8" stroke="none"/>
+  <path d="M398 236l-12 58h-26M440 236l8 58h22" />
+  <path d="M376 236h100v14H376z" fill="#E6F4FF"/>
+  <path d="M392 250v80M460 250v80"/>
+  <!-- phone in hand -->
+  <path d="M404 186l-14 22 22 8" stroke="#E6F4FF"/>
+  <rect x="396" y="190" width="20" height="34" rx="4" transform="rotate(-18 406 207)" fill="#13314F"/>
+  <circle cx="404" cy="203" r="4" fill="#7EB53E" stroke="none"/>
+  <!-- coin -->
+  <circle cx="478" cy="74" r="22" fill="#E6F4FF"/>
+  <circle cx="478" cy="74" r="16" stroke="#7EB53E" stroke-width="2"/>
+  <path d="M484 66c-2-3-11-4-12 1s12 4 12 10-11 6-13 2M478 60v28" stroke="#13314F" stroke-width="2"/>
+  <!-- plant -->
+  <path d="M300 330v-26h22v26M311 304c0-16-10-22-16-28M311 304c2-16 12-20 18-24M311 298V276" />
+  <path d="M296 276c-6-2-10 4-6 10 6 2 10-4 6-10zM330 280c6-2 10 4 6 10-6 2-10-4-6-10z" fill="#7EB53E" stroke="none"/>
+  <!-- sparkles -->
+  <path d="M152 222l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#7EB53E" stroke="none"/>
+  <circle cx="352" cy="120" r="3" fill="#7EB53E" stroke="none"/>
+</g>
+</svg>
