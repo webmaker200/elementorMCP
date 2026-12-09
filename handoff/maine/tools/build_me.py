@@ -11,7 +11,7 @@ Sections follow the doc's screenshots:
   patient billing (3 icon cards + button)               new                            (image15)
   Maine payers (2 cards + 1 wide)                       <- California d4a5b2b          (image6)
   specialties                                           <- California ce0a3b8          (image16)
-  specialist CTA box (call button)                      <- Texas 49834db               (image9)
+  specialist call CTA (banner card, phone icon)         new, same card as the grow CTA (image9)
   practices across Maine (copy + map)                   new                            (image5)
   testimonials, FAQ (7), bottom CTA bar                 <- California 5f5a6aed, d303d44; Texas b7c86b8
 
@@ -59,10 +59,6 @@ TEXTS = {
     # payers (California d4a5b2b)
     'c86391c': 'Maine Payers We Bill',
     '29080ac': 'Any healthcare entity in Maine may bill MaineCare, Medicare, commercial plans and workers’ compensation insurers in the same week. Each has its own claim process and payment rules. We verify who should receive the claim, which billing requirements apply and what you should expect to be paid.',
-    # specialist CTA box (Texas 49834db)
-    'ed5af0a': 'Talk to a Billing Specialist About Your Specialty’s Maine Rules',
-    '03c921a': 'Behavioral health, DME, primary care or emergency medicine: we’ll walk you through the Maine rules that touch your claims, from MaineCare section billing to out-of-network payments.',
-    'ef30ad8': 'Call 800-640-6409',
     # FAQ
     '8c643c4': 'Frequently Asked Questions',
     # bottom CTA (Texas)
@@ -200,20 +196,22 @@ def kpi_section():
 GROW_ICON = "<path d='M3 17l6-6 4 4 8-8'/><path d='M15 7h6v6'/><path d='M3 21h18'/>"
 
 
-def grow_section():
-    """Compact rounded banner card: growth icon, heading + line, button on the right; stacks on tablet."""
+PHONE_ICON = "<path d='M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2'/>"
+
+
+def banner_card(title, body, b, icon_svg, bg):
+    """Compact rounded banner card: icon, heading + line, button on the right; stacks on tablet."""
     icon = div([], 'flex: 0 0 84px; width: 84px; height: 84px; border-radius: 50%; position: relative; z-index: 1; '
                    'background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28); '
-                   f'&::before {{ content: ""; position: absolute; inset: 0; background: {stroke_icon(GROW_ICON)} center / 38px 38px no-repeat; }}')
-    head = h(GROW_H, 'h2', 'line-height: 125%; font-size: 2rem;', gclasses=('g-0a6ebf3',),
+                   f'&::before {{ content: ""; position: absolute; inset: 0; background: {stroke_icon(icon_svg)} center / 38px 38px no-repeat; }}')
+    head = h(title, 'h2', 'line-height: 125%; font-size: 2rem;', gclasses=('g-0a6ebf3',),
              tablet_extra='font-size: 1.75rem;', mobile='font-size: 1.45rem;')
-    line = p(GROW_P, 'line-height: 170%; opacity: .92;', gclasses=(TEXT,))
+    line = p(body, 'line-height: 170%; opacity: .92;', gclasses=(TEXT,))
     for bp in ALL_BP:
         add_css_bp(head, bp, 'color: var(--PureWhite) !important;')
         add_css_bp(line, bp, 'color: var(--PureWhite) !important;')
     text = div([head, line], 'flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 1;',
                tablet='align-items: center; text-align: center;')
-    b = btn('Request a Demo')
     add_css(b, 'align-self: center; position: relative; z-index: 1;')
     card = div([icon, text, b],
                'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 32px; padding: 44px 52px; border-radius: 28px; '
@@ -226,7 +224,18 @@ def grow_section():
                'background: var(--HealthGreen); opacity: .18; }',
                tablet='flex-direction: column; text-align: center; padding: 36px 28px; gap: 20px;',
                mobile='padding: 30px 20px; border-radius: 22px;')
-    return section([card], 'background-color: var(--AzureMist);')
+    return section([card], f'background-color: {bg};')
+
+
+def grow_section():
+    return banner_card(GROW_H, GROW_P, btn('Request a Demo'), GROW_ICON, 'var(--AzureMist)')
+
+
+def call_section():
+    return banner_card('Talk to a Billing Specialist About Your Specialty’s Maine Rules',
+                       'Behavioral health, DME, primary care or emergency medicine: we’ll walk you through the Maine rules that touch your claims, '
+                       'from MaineCare section billing to out-of-network payments.',
+                       btn('Call 800-640-6409', TEL), PHONE_ICON, 'var(--BackGround)')
 
 
 def flow(label, steps, accent):
@@ -370,14 +379,6 @@ def build(ca, tx):
     walk(CA['ce0a3b8'], lambda e: e.get('widgetType') == 'e-heading' and e['settings'].get('title', {}).get('value') == 'Our Specialties'
          and e['settings']['title'].update({'value': 'Specialties We Bill in Maine'}))
 
-    # specialist CTA box (Texas): white box, call button
-    cta_box = find(TX['1d90565'], '49834db')
-    find(cta_box, 'ef30ad8')['settings']['link']['value']['destination']['value'] = TEL
-    add_css(cta_box, 'background-color: var(--PureWhite);')
-    add_css_bp(cta_box, 'tablet', 'width: 100%; background-image: none;')
-    add_css_bp(cta_box, 'mobile', 'width: 100%; background-image: none;')
-    cta = section([cta_box], 'background-color: var(--BackGround);')
-
     # testimonials + FAQ (7) white
     CA['5f5a6aed']['settings'].update({'background_background': 'classic', 'background_color': '#FFFFFF'})
     acc = find(CA['d303d44'], '912f39b')
@@ -396,7 +397,7 @@ def build(ca, tx):
                                'settings': {'html': LINK_JS.replace('ma-links', 'me-links'), '_css_classes': 'me-links'}})
 
     page = [CA['d8ac86e'], kpi_section(), grow_section(), mco_section(),
-            pastel_section(PF_H, PF_P, PF, PF_ICONS), callback, svc, patient_section(), pay, CA['ce0a3b8'], cta,
+            pastel_section(PF_H, PF_P, PF, PF_ICONS), callback, svc, patient_section(), pay, CA['ce0a3b8'], call_section(),
             area_section(), CA['5f5a6aed'], CA['d303d44'], bottom]
     out = json.loads(re.sub(r'utm_source=[a-z0-9-]+', 'utm_source=' + SLUG, json.dumps(page)))
     seen = set()

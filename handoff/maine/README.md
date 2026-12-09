@@ -21,7 +21,7 @@ Built from the content doc "Medical Billing Services in Maine". The copy is the 
 | 8 | Patient Billing: 3 icon cards and the Review My Self-Pay Process button | new | #f8f8f8 |
 | 9 | Maine Payers We Bill: 2 cards and 1 full-width card | California d4a5b2b | AzureMist |
 | 10 | Specialties We Bill in Maine | California ce0a3b8 | white |
-| 11 | Specialist CTA box: Call 800-640-6409 (tel link) | Texas 49834db | #f8f8f8 |
+| 11 | Talk to a Billing Specialist: banner card with phone icon, Call 800-640-6409 (tel link) | new, same card as #3 | #f8f8f8 |
 | 12 | Practices Across Maine: copy and Google Maps embed (HTML widget iframe) | new | AzureMist |
 | 13-14 | Testimonials, FAQ (7) | California 5f5a6aed, d303d44 | white |
 | 15 | Bottom CTA and hidden external-link script (`me-links`) | Texas b7c86b8 | #f8f8f8 |
