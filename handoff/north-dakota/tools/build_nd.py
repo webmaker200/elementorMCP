@@ -148,7 +148,7 @@ def who_section():
               gclasses=(G['bh-s24'], G['w-50'], G['p-0']))
     row = div([text, pic], 'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 5rem;',
               tablet='gap: 3rem;', mobile_extra='flex-direction: column;')
-    return section([h2(WHO_H), intro(WHO_P, 'width: 70%; text-align: center;'), row], 'background-color: var(--LightGreenBackground);')
+    return section([h2(WHO_H), intro(WHO_P, 'width: 70%; text-align: center;'), row], 'background-color: var(--BackGround);')
 
 
 def infographic_section():
