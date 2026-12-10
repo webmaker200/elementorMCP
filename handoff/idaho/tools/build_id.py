@@ -4,11 +4,10 @@ Layouts follow the doc's screenshots; the copy is the doc's own text.
   hero (copy + audit form)                                   <- California d8ac86e    (image1)
   numbers (3 KPIs)                                           <- California ad92569    (image13)
   Gainwell enrollment: steps, start-date timeline, behavioral health panel   new, native   (image5)
-  two Blues and an Intermountain plan (3 pastel cards)       <- Texas f73fb14         (image2)
+  two Blues and an Intermountain plan (3 cards)             new, native              (image2)
   30/45-day prompt pay: clock table, example timeline, denial steps, late pay, exclusions   new (image9)
-  365 days to file, 6 months after Medicare (copy + illustration)   <- Texas d024879  (image7)
-  CTA box                                                    <- Texas 49834db         (image4)
-  workers' comp (illustration left + copy + list)            new row                  (image11)
+  365 days to file + CTA, one section (stat tiles, two cards, CTA card)  new        (image7, image4)
+  workers' comp (infographic left + copy + list)             new row                  (image11)
   specialties ("This section will remain the same")          <- California ce0a3b8    (image6)
   Lewiston to Pocatello (3 regions + illustration)           new row                  (image8)
   EHR carousel (5 per view)                                  <- Texas 57e694b         (image3)
@@ -23,7 +22,7 @@ for d in ('healus', 'south-carolina', 'new-york', 'massachusetts', 'maine', 'new
     sys.path.insert(0, os.path.join(HERE, '..', '..', d, 'tools'))
 from build_sc import add_css, find, nid, regen_ids, set_text, walk  # noqa: E402
 from build_ny import HOVER, LABEL, NAVY, add_css_bp, div, h, p, section  # noqa: E402
-from build_ma import LINK_JS, bullets  # noqa: E402
+from build_ma import LINK_JS, bullets, h2  # noqa: E402
 import build_me as me  # noqa: E402
 import build_nh as nh  # noqa: E402
 import build_vt as vt  # noqa: E402
@@ -33,8 +32,8 @@ SLUG = 'medical-billing-idaho'
 DEMO = f'https://medcaremso.com/request-demo/?utm_source={SLUG}'
 ID_HERO = 376853          # placeholder until an Idaho banner is uploaded
 ID_THUMB = None
-WC_IMG = 412111           # billing technology illustration (nurse at laptop, as in the doc screenshot)
-REGION_IMG = 395129       # shield and care illustration
+WC_IMG = 412556           # lowest-of-three infographic (tools/make_wc.py)
+REGION_IMG = 412557       # Idaho regions map (tools/make_regions.py)
 
 TITLE = 'Medical Billing Services in Idaho'
 DESC = ("Idaho medical billing for Gainwell Medicaid, Blue Cross of Idaho, Regence, Magellan and workers' comp, "
@@ -211,7 +210,7 @@ def gw_section():
              'width: 100%; display: flex; flex-direction: row; border-radius: 18px; overflow: hidden; border: 1px solid var(--LightSkyBlue);',
              tablet='flex-direction: column;')
     wrap = div([head, track, tl, bh], 'width: 100%; max-width: 1120px; display: flex; flex-direction: column; gap: 40px;')
-    return section([wrap], 'background-color: var(--AzureMist);')
+    return section([wrap], 'background-color: var(--BackGround);')
 
 
 # ---------------------------------------------------------------- prompt pay section
@@ -251,7 +250,7 @@ def pp_section():
                'width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-top: 18px; border-top: 1px solid var(--Lightgray);',
                mobile_extra='grid-template-columns: minmax(0, 1fr); gap: 16px;')
     b2 = div([sub_h(EX_H), line, outs], 'width: 100%; display: flex; flex-direction: column; gap: 18px; padding: 32px 36px; border-radius: 18px; '
-                                         'background: var(--BackGround); border: 1px solid var(--Lightgray);', mobile='padding: 22px 18px;')
+                                         'background: var(--PureWhite); border: 1px solid var(--LightSkyBlue);', mobile='padding: 22px 18px;')
 
     # denials
     dsteps = [div([p(l, f'{LABEL} color: {c}; font-size: 11.5px;'), p(t, f'color: {NAVY}; font-size: 1.02rem; font-weight: 600;'),
@@ -285,6 +284,62 @@ def pp_section():
     close = div([check_dot('var(--HealthGreen)', 40), p(PP_CLOSE, f'flex: 1 1 0; min-width: 0; color: {NAVY}; font-size: 1.05rem; font-weight: 600; line-height: 1.55;')],
                 'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 18px; padding-top: 24px; border-top: 2px solid var(--HealthGreen);')
     wrap = div([head, b1, b2, b3, b4, b5, close], 'width: 100%; max-width: 1120px; display: flex; flex-direction: column; gap: 44px;')
+    return section([wrap], 'background-color: var(--AzureMist);')
+
+
+# ---------------------------------------------------------------- who pays (new card style)
+SHIELD = "<path d='M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z'/><path d='M9 12l2 2 4-4'/>"
+BLDG = "<rect x='5' y='3' width='14' height='18' rx='1.5'/><path d='M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2'/>"
+USERS = "<circle cx='9' cy='8' r='3.2'/><path d='M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6'/><circle cx='17' cy='9' r='2.6'/><path d='M16 14.2c2.9.3 5 2.6 5 5.8'/>"
+
+
+def who_section():
+    t = TEXTS
+    cards = []
+    for (hid, pid), icon, accent, tint in zip((('8fd3cc3', 'ac71b46'), ('9eb333c', '3923930'), ('c78d802', 'd2a6d49')), (SHIELD, BLDG, USERS),
+                                              ('var(--DeepSkyBlue)', NAVY, 'var(--HealthGreen)'), ('var(--AzureMist)', 'var(--LightSkyBlue)', 'var(--LightGreenBackground)')):
+        cards.append(div([div([me.icon_tile(icon, accent, 52), h(t[hid], 'h3', f'color: {NAVY}; font-size: 1.2rem; font-weight: 600; line-height: 1.3;')],
+                              f'display: flex; flex-direction: row; align-items: center; gap: 14px; padding: 22px 26px; background: {tint};'),
+                          small(t[pid], 'font-size: 14.5px; padding: 22px 26px 26px;')],
+                         f'width: 100%; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: var(--PureWhite); '
+                         f'border: 1px solid var(--Lightgray); border-bottom: 4px solid {accent}; box-shadow: 0 14px 34px rgba(19, 49, 79, 0.07); ' + HOVER))
+    grid = div(cards, 'width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; align-items: stretch;',
+               tablet='grid-template-columns: minmax(0, 1fr);')
+    head = div([h2(t['278105a']), small(t['5009b5e'], 'font-size: 16px; text-align: center; max-width: 760px;')],
+               'width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px;')
+    wrap = div([head, grid], 'width: 100%; max-width: 1180px; display: flex; flex-direction: column; gap: 36px;')
+    return section([wrap], 'background-color: var(--PureWhite);')
+
+
+# ---------------------------------------------------------------- 365 days + CTA (one section)
+FD_TILES = [('12 months', 'from the date of service', 'var(--DeepSkyBlue)'),
+            ('six months', 'of the date of payment or the date of the EOB of the Medicare claim', 'var(--HealthGreen)')]
+
+
+def fd_section(btn):
+    t = TEXTS
+    tiles = div([div([p(n, f'color: {c}; font-size: 1.9rem; font-weight: 700; line-height: 1.1;'), p(s, 'color: var(--DarkGray); font-size: 13.5px; line-height: 1.45;')],
+                     f'width: 100%; display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border-radius: 16px; background: var(--BackGround); border-left: 5px solid {c};')
+                 for n, s, c in FD_TILES],
+                'width: 34%; display: flex; flex-direction: column; gap: 14px;', tablet='width: 100%;')
+    head = div([div([big_h2(t['4841009']), small(t['0433e22'], 'font-size: 15.5px;')], 'width: 62%; display: flex; flex-direction: column; gap: 14px;', tablet='width: 100%;'),
+                tiles], 'width: 100%; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 40px;',
+               tablet='flex-direction: column; gap: 24px;')
+    card = 'width: 100%; display: flex; flex-direction: column; gap: 14px; padding: 30px; border-radius: 18px; background: var(--BackGround); border: 1px solid var(--Lightgray);'
+    cross = div([sub_h(CROSS_H), small(CROSS_P, 'font-size: 14.5px;'), p(f'<strong>{CROSS_LEAD}</strong>', f'color: {NAVY}; font-size: 15px; & strong {{ font-weight: 600; }}'),
+                 bullets(CROSS_LIST)], card, mobile='padding: 22px 18px;')
+    mac = div([sub_h(MAC_H), small(MAC_P, 'font-size: 14.5px;')], card, mobile='padding: 22px 18px;')
+    add_css(btn, 'align-self: flex-start;')
+    add_css_bp(btn, 'mobile', 'align-self: center;')
+    cta = div([white(h(t['ed5af0a'], 'h3', 'font-size: 1.4rem; font-weight: 600; line-height: 1.3;')),
+               p(t['03c921a'], 'color: var(--PureWhite); opacity: .9; font-size: 14.5px; line-height: 1.7;'), btn],
+              f'width: 100%; display: flex; flex-direction: column; gap: 14px; padding: 30px; border-radius: 18px; '
+              f'background: linear-gradient(135deg, var(--DeepSkyBlue), {NAVY}); box-shadow: 0 16px 36px rgba(19, 49, 79, 0.16); ' + HOVER,
+              mobile='padding: 24px 20px; align-items: center; text-align: center;')
+    grid = div([cross, div([mac, cta], 'width: 100%; display: flex; flex-direction: column; gap: 24px;')],
+               'width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch;',
+               tablet='grid-template-columns: minmax(0, 1fr);')
+    wrap = div([head, grid], 'width: 100%; max-width: 1120px; display: flex; flex-direction: column; gap: 40px;')
     return section([wrap], 'background-color: var(--PureWhite);')
 
 
@@ -313,31 +368,13 @@ def build(ca, tx):
     kpi['elements'] = [e for e in kpi['elements'] if e['id'] != '476839a']
     add_css(kpi, 'background-color: var(--PureWhite);')
 
-    who = TX['f73fb14']
-    for card in find(who, '0efbe0d')['elements']:
-        add_css(card, HOVER)
-    add_css_bp(find(who, '0efbe0d'), 'mobile_extra', 'grid-template-columns: minmax(0, 1fr); grid-template-rows: none;')
-    add_css(who, 'background-color: var(--BackGround);')
 
-    # 365 days: Texas copy + illustration, rest of the doc section as H3 blocks, no button
-    fd = TX['d024879']
-    col = find(fd, '1c2f452')
-    col['elements'] = [find(fd, '4841009'), find(fd, '0433e22'), nh.h3(CROSS_H, mobile_extra='text-align: center;'), body(CROSS_P),
-                       body(f'<strong>{CROSS_LEAD}</strong>'), bullets(CROSS_LIST), nh.h3(MAC_H, mobile_extra='text-align: center;'), body(MAC_P)]
-    add_css(col, 'display: flex; flex-direction: column; gap: 14px;')
-    add_css(fd, 'background-color: var(--BackGround);')
+    fd = fd_section(me.btn(TEXTS['ef30ad8'], DEMO))
 
-    cta_box = find(TX['1d90565'], '49834db')
-    find(cta_box, 'ef30ad8')['settings']['link']['value']['destination']['value'] = DEMO
-    add_css(cta_box, 'background-color: var(--PureWhite);')
-    add_css_bp(cta_box, 'tablet', 'width: 100%; background-image: none;')
-    add_css_bp(cta_box, 'mobile', 'width: 100%; background-image: none;')
-    cta = section([cta_box], 'background-color: var(--AzureMist);')
-
-    wc = row_with_image([body(WC_P), bullets(WC_LIST), body(WC_END)], WC_IMG, 'Workers\' comp medical billing in Idaho', 'var(--PureWhite)',
+    wc = row_with_image([body(WC_P), bullets(WC_LIST), body(WC_END)], WC_IMG, 'Workers\' comp medical billing in Idaho', 'var(--BackGround)',
                         img_left=True, h2text=WC_H)
 
-    add_css(CA['ce0a3b8'], 'background-color: var(--BackGround);')
+    add_css(CA['ce0a3b8'], 'background-color: var(--PureWhite);')
 
     rtexts = [body(RG_P)]
     for t, b in REGIONS:
@@ -364,7 +401,7 @@ def build(ca, tx):
     faq['elements'].append({'id': nid(), 'elType': 'widget', 'widgetType': 'html', 'isInner': False, 'elements': [],
                             'settings': {'html': LINK_JS.replace('ma-links', 'id-links'), '_css_classes': 'id-links'}})
 
-    page = [CA['d8ac86e'], kpi, gw_section(), who, pp_section(), fd, cta, wc, CA['ce0a3b8'], regions, ehr, CA['5f5a6aed'], faq]
+    page = [CA['d8ac86e'], kpi, gw_section(), who_section(), pp_section(), fd, wc, CA['ce0a3b8'], regions, ehr, CA['5f5a6aed'], faq]
     out = json.loads(re.sub(r'utm_source=[a-z0-9-]+', 'utm_source=' + SLUG, json.dumps(page)))
     seen = set()
     for e in out:
