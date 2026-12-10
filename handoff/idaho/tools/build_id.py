@@ -169,7 +169,7 @@ def circle(n, color):
 # ---------------------------------------------------------------- Gainwell section
 def gw_section():
     head = div([eyebrow(GW_EYEBROW), big_h2(GW_H), small(GW_P, 'font-size: 16px;')],
-               'width: 100%; display: flex; flex-direction: column; gap: 10px;')
+               'width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; & > * { text-align: center !important; }')
     steps = []
     for k, (t, s) in enumerate(GW_STEPS):
         c = 'var(--HealthGreen)' if k == 2 else 'var(--DeepSkyBlue)'
