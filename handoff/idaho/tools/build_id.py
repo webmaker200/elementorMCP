@@ -2,9 +2,9 @@
 
 Layouts follow the doc's screenshots; the copy is the doc's own text.
   hero (copy + audit form)                                   <- California d8ac86e    (image1)
-  numbers (3 KPIs)                                           <- California ad92569    (image13)
+  numbers (3 KPI cards)                                      new, native              (image13)
   Gainwell enrollment: steps, start-date timeline, behavioral health panel   new, native   (image5)
-  two Blues and an Intermountain plan (3 cards)             new, native              (image2)
+  two Blues and an Intermountain plan (3 cards)             New Hampshire services-card style (image2)
   30/45-day prompt pay: clock table, example timeline, denial steps, late pay, exclusions   new (image9)
   365 days to file + CTA, one section (stat tiles, two cards, CTA card)  new        (image7, image4)
   workers' comp (infographic left + copy + list)             new row                  (image11)
@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 for d in ('healus', 'south-carolina', 'new-york', 'massachusetts', 'maine', 'new-hampshire', 'vermont'):
     sys.path.insert(0, os.path.join(HERE, '..', '..', d, 'tools'))
 from build_sc import add_css, find, nid, regen_ids, set_text, walk  # noqa: E402
-from build_ny import HOVER, LABEL, NAVY, add_css_bp, div, h, p, section  # noqa: E402
+from build_ny import HOVER, LABEL, NAVY, add_css_bp, div, h, intro, p, section  # noqa: E402
 from build_ma import LINK_JS, bullets, h2  # noqa: E402
 import build_me as me  # noqa: E402
 import build_nh as nh  # noqa: E402
@@ -48,7 +48,7 @@ TEXTS = {
     '9e08573': 'Medical Billing Services in Idaho',
     '5813535': 'MedCare MSO offers medical billing services in Idaho staying aligned with Medicaid rules where claims go to Gainwell Technologies and behavioral health claims go to Magellan. For commercial plans, our experts handle claims with both Blue plans: Blue Cross of Idaho and Regence BlueShield of Idaho. Both have their independent portals and contracts. The state law has specific deadlines and limits for sending claims for payments.',
     # numbers (California ad92569)
-    '2cc357f': 'Numbers That Define Our Medical Billing Services in Idaho',
+    '2cc357f': 'Numbers That Define Our Medical Billing Services <span>in Idaho</span>',
     '0b058ef': '98.5%', '06b9de1': 'First-pass clean claims',
     '5d577c7': '96%', '47959d4': 'Collection ratio',
     '71cff83': '50+', '5551548': 'Specialties',
@@ -168,7 +168,7 @@ def circle(n, color):
 
 # ---------------------------------------------------------------- Gainwell section
 def gw_section():
-    head = div([eyebrow(GW_EYEBROW), big_h2(GW_H), small(GW_P, 'font-size: 16px; max-width: 760px;')],
+    head = div([eyebrow(GW_EYEBROW), big_h2(GW_H), small(GW_P, 'font-size: 16px;')],
                'width: 100%; display: flex; flex-direction: column; gap: 10px;')
     steps = []
     for k, (t, s) in enumerate(GW_STEPS):
@@ -209,13 +209,13 @@ def gw_section():
               div(rows, 'width: 72%; display: flex; flex-direction: column; background: var(--PureWhite);', tablet='width: 100%;')],
              'width: 100%; display: flex; flex-direction: row; border-radius: 18px; overflow: hidden; border: 1px solid var(--LightSkyBlue);',
              tablet='flex-direction: column;')
-    wrap = div([head, track, tl, bh], 'width: 100%; max-width: 1120px; display: flex; flex-direction: column; gap: 40px;')
+    wrap = div([head, track, tl, bh], 'width: 100%; display: flex; flex-direction: column; gap: 40px;')
     return section([wrap], 'background-color: var(--BackGround);')
 
 
 # ---------------------------------------------------------------- prompt pay section
 def pp_section():
-    head = div([eyebrow(PP_EYEBROW), big_h2(PP_H), small(PP_P, 'font-size: 16px; max-width: 760px;')],
+    head = div([eyebrow(PP_EYEBROW), big_h2(PP_H), small(PP_P, 'font-size: 16px;')],
                'width: 100%; display: flex; flex-direction: column; gap: 10px;')
 
     cols = 'width: 100%; display: grid; grid-template-columns: 1fr 1.6fr 40px 1.6fr; align-items: center; gap: 12px; padding: 16px 8px;'
@@ -283,7 +283,7 @@ def pp_section():
 
     close = div([check_dot('var(--HealthGreen)', 40), p(PP_CLOSE, f'flex: 1 1 0; min-width: 0; color: {NAVY}; font-size: 1.05rem; font-weight: 600; line-height: 1.55;')],
                 'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 18px; padding-top: 24px; border-top: 2px solid var(--HealthGreen);')
-    wrap = div([head, b1, b2, b3, b4, b5, close], 'width: 100%; max-width: 1120px; display: flex; flex-direction: column; gap: 44px;')
+    wrap = div([head, b1, b2, b3, b4, b5, close], 'width: 100%; display: flex; flex-direction: column; gap: 44px;')
     return section([wrap], 'background-color: var(--AzureMist);')
 
 
@@ -294,21 +294,37 @@ USERS = "<circle cx='9' cy='8' r='3.2'/><path d='M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6
 
 
 def who_section():
+    """New Hampshire services-card style: pastel card, coloured top border, icon tile, H3, copy."""
     t = TEXTS
     cards = []
-    for (hid, pid), icon, accent, tint in zip((('8fd3cc3', 'ac71b46'), ('9eb333c', '3923930'), ('c78d802', 'd2a6d49')), (SHIELD, BLDG, USERS),
-                                              ('var(--DeepSkyBlue)', NAVY, 'var(--HealthGreen)'), ('var(--AzureMist)', 'var(--LightSkyBlue)', 'var(--LightGreenBackground)')):
-        cards.append(div([div([me.icon_tile(icon, accent, 52), h(t[hid], 'h3', f'color: {NAVY}; font-size: 1.2rem; font-weight: 600; line-height: 1.3;')],
-                              f'display: flex; flex-direction: row; align-items: center; gap: 14px; padding: 22px 26px; background: {tint};'),
-                          small(t[pid], 'font-size: 14.5px; padding: 22px 26px 26px;')],
-                         f'width: 100%; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: var(--PureWhite); '
-                         f'border: 1px solid var(--Lightgray); border-bottom: 4px solid {accent}; box-shadow: 0 14px 34px rgba(19, 49, 79, 0.07); ' + HOVER))
-    grid = div(cards, 'width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; align-items: stretch;',
+    for k, ((hid, pid), icon) in enumerate(zip((('8fd3cc3', 'ac71b46'), ('9eb333c', '3923930'), ('c78d802', 'd2a6d49')), (SHIELD, BLDG, USERS))):
+        bgc, accent = me.PASTEL[k % 3]
+        cards.append(div([me.icon_tile(icon, accent, 48), nh.h3(t[hid]), small(t[pid])],
+                         f'width: 100%; display: flex; flex-direction: column; gap: 14px; padding: 28px 24px; border-radius: 20px; background: {bgc}; '
+                         f'border-top: 4px solid {accent}; ' + HOVER, mobile='padding: 24px 20px;'))
+    grid = div(cards, 'width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;',
+               tablet='grid-template-columns: repeat(2, minmax(0, 1fr));', mobile_extra='grid-template-columns: minmax(0, 1fr);')
+    return section([h2(t['278105a']), intro(t['5009b5e'], 'width: 80%; text-align: center;'), grid], 'background-color: var(--PureWhite);')
+
+
+# ---------------------------------------------------------------- numbers (KPI cards)
+KPIS = [('98.5%', 'First-pass clean claims', me.KPI_ICONS[0]), ('96%', 'Collection ratio', me.KPI_ICONS[2]), ('50+', 'Specialties', me.KPI_ICONS[3])]
+
+
+def kpi_section():
+    cards = []
+    for k, (num, label, icon) in enumerate(KPIS):
+        bgc, accent = me.PASTEL[k % 3]
+        cards.append(div([me.icon_tile(icon, accent, 56),
+                          div([p(num, f'color: {NAVY}; font-size: 2.6rem; font-weight: 700; line-height: 1;', mobile='font-size: 2.1rem;'),
+                               p(label, 'color: var(--DarkGray); font-size: 15.5px; font-weight: 500; line-height: 1.4;')],
+                              'flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px;')],
+                         f'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 20px; padding: 28px 28px; border-radius: 20px; '
+                         f'background: var(--PureWhite); border: 1px solid var(--LightSkyBlue); border-left: 5px solid {accent}; '
+                         f'box-shadow: 0 12px 30px rgba(15, 45, 78, 0.07); ' + HOVER, mobile='padding: 22px 20px;'))
+    grid = div(cards, 'width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;',
                tablet='grid-template-columns: minmax(0, 1fr);')
-    head = div([h2(t['278105a']), small(t['5009b5e'], 'font-size: 16px; text-align: center; max-width: 760px;')],
-               'width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px;')
-    wrap = div([head, grid], 'width: 100%; max-width: 1180px; display: flex; flex-direction: column; gap: 36px;')
-    return section([wrap], 'background-color: var(--PureWhite);')
+    return section([h2(TEXTS['2cc357f']), grid], 'background-color: var(--PureWhite);')
 
 
 # ---------------------------------------------------------------- 365 days + CTA (one section)
@@ -339,7 +355,7 @@ def fd_section(btn):
     grid = div([cross, div([mac, cta], 'width: 100%; display: flex; flex-direction: column; gap: 24px;')],
                'width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch;',
                tablet='grid-template-columns: minmax(0, 1fr);')
-    wrap = div([head, grid], 'width: 100%; max-width: 1120px; display: flex; flex-direction: column; gap: 40px;')
+    wrap = div([head, grid], 'width: 100%; display: flex; flex-direction: column; gap: 40px;')
     return section([wrap], 'background-color: var(--PureWhite);')
 
 
@@ -364,9 +380,7 @@ def build(ca, tx):
             except IndexError:
                 pass
 
-    kpi = CA['ad92569']
-    kpi['elements'] = [e for e in kpi['elements'] if e['id'] != '476839a']
-    add_css(kpi, 'background-color: var(--PureWhite);')
+    kpi = kpi_section()
 
 
     fd = fd_section(me.btn(TEXTS['ef30ad8'], DEMO))
