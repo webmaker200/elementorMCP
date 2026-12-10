@@ -18,7 +18,7 @@ Built from the content doc "Medical Billing Services in North Dakota". The copy 
 | 5 | CTA box (Texas 49834db): Request a Free Billing Review | AzureMist |
 | 6 | WSI Workers' Comp: copy, check list and umbrella illustration 390015 (Texas 0d893b1) | white |
 | 7 | Our Specialties (unchanged) | AzureMist |
-| 8 | Rural and Tribal Billing: 3 pastel cards | white |
+| 8 | Rural and Tribal Billing: Rural Care full width on top (text in 2 columns), Tribal and Border Care side by side below | white |
 | 9 | EHR carousel | DeepSkyBlue |
 | 10-11 | Testimonials, FAQ (4) with `nd-links` | white |
 

@@ -277,11 +277,20 @@ def infographic_section():
 
 
 def rural_section():
-    cards = [div([me.icon_tile(icon, accent, 48), h3(t, 'font-size: 1.25rem;'), small(b)],
-                 f'width: 100%; display: flex; flex-direction: column; gap: 14px; padding: 28px 24px; border-radius: 20px; background: {bgc}; '
-                 f'border-top: 4px solid {accent}; ' + HOVER, mobile='padding: 24px 20px;')
-             for (t, b, icon), (bgc, accent) in zip(RURAL, me.PASTEL)]
-    return section([h2(RURAL_H), intro(RURAL_P, 'width: 80%; text-align: center;'), me.card_grid(cards)], 'background-color: var(--PureWhite);')
+    """Rural Care full width on top (text in two columns), Tribal and Border Care side by side below."""
+    cards = []
+    for k, ((t, b, icon), (bgc, accent)) in enumerate(zip(RURAL, me.PASTEL)):
+        wide = k == 0
+        text = small(b, 'column-count: 2; column-gap: 40px;' if wide else '', tablet='column-count: 1;')
+        head = (div([me.icon_tile(icon, accent, 48), h3(t, 'font-size: 1.25rem;')], 'display: flex; flex-direction: row; align-items: center; gap: 14px;')
+                if wide else None)
+        kids = [head, text] if wide else [me.icon_tile(icon, accent, 48), h3(t, 'font-size: 1.25rem;'), text]
+        cards.append(div(kids, f'width: 100%; display: flex; flex-direction: column; gap: 14px; padding: 26px 26px; border-radius: 20px; background: {bgc}; '
+                               f'border-top: 4px solid {accent}; ' + HOVER + (' grid-column: 1 / -1;' if wide else ''),
+                         mobile='padding: 22px 20px;'))
+    g = div(cards, 'width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: stretch;',
+            mobile_extra='grid-template-columns: minmax(0, 1fr);')
+    return section([h2(RURAL_H), intro(RURAL_P, 'width: 80%; text-align: center;'), g], 'background-color: var(--PureWhite);')
 
 
 # ---------------------------------------------------------------- build
