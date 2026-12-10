@@ -21,49 +21,49 @@ html = f"""<!doctype html><html><head><meta charset='utf-8'>
 <link href='https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap' rel='stylesheet'>
 <style>
 html,body{{margin:0;background:transparent;font-family:Poppins,sans-serif;color:{N}}}
-#c{{position:relative;width:900px;height:860px}}
+#c{{position:relative;width:900px;height:890px}}
 svg.l{{position:absolute;inset:0}}
-.top{{position:absolute;left:250px;top:10px;width:400px;height:64px;border-radius:32px;background:{N};color:#fff;font-size:22px;font-weight:600;
+.top{{position:absolute;left:220px;top:10px;width:460px;height:64px;border-radius:32px;background:{N};color:#fff;font-size:22px;font-weight:600;
  display:flex;align-items:center;justify-content:center;gap:12px}}
-.card{{position:absolute;top:130px;width:380px;height:310px;box-sizing:border-box;background:#fff;border-radius:24px;border:3px solid;padding:26px 28px;
+.card{{position:absolute;top:130px;width:380px;height:340px;box-sizing:border-box;background:#fff;border-radius:24px;border:3px solid;padding:26px 28px;
  box-shadow:0 18px 40px rgba(19,49,79,.10)}}
 .hd{{display:flex;align-items:center;gap:14px}} .ic{{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center}}
 .nm{{font-size:30px;font-weight:700;letter-spacing:.02em}}
-.big{{font-size:64px;font-weight:700;line-height:1;margin-top:20px}} .big small{{font-size:20px;font-weight:500;color:#55657A;margin-left:8px}}
+.big{{font-size:54px;font-weight:700;line-height:1;margin-top:14px}} .big small{{font-size:20px;font-weight:500;color:#55657A;margin-left:8px}}
 .lbl{{font-size:17px;color:#55657A;margin-top:8px;line-height:1.45}}
-.tag{{display:inline-block;margin-top:16px;padding:7px 14px;border-radius:20px;font-size:14px;font-weight:600}}
-.mk{{position:absolute;left:60px;top:480px;width:780px;height:92px;box-sizing:border-box;border-radius:20px;background:#EAF5FF;border:2px dashed {B};
+.tag{{display:inline-block;margin-top:16px;padding:7px 14px;border-radius:14px;font-size:13.5px;line-height:1.45;font-weight:600}}
+.mk{{position:absolute;left:60px;top:510px;width:780px;height:92px;box-sizing:border-box;border-radius:20px;background:#EAF5FF;border:2px dashed {B};
  display:flex;align-items:center;gap:18px;padding:0 28px}}
 .mk .t{{font-size:14px;font-weight:600;letter-spacing:.12em;color:{B}}} .mk .s{{font-size:19px;font-weight:600}}
-.rb{{position:absolute;top:640px;width:300px;height:76px;border-radius:18px;color:#fff;font-size:20px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:12px}}
-.res{{position:absolute;left:250px;top:770px;width:400px;height:72px;border-radius:36px;background:#fff;border:3px solid {G};font-size:20px;font-weight:600;
+.rb{{position:absolute;top:670px;width:300px;height:76px;border-radius:18px;color:#fff;font-size:20px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:12px}}
+.res{{position:absolute;left:250px;top:800px;width:400px;height:72px;border-radius:36px;background:#fff;border:3px solid {G};font-size:20px;font-weight:600;
  display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 12px 28px rgba(19,49,79,.10)}}
-.side{{position:absolute;left:325px;top:596px;width:250px;text-align:center;font-size:14px;font-weight:600;color:#55657A;letter-spacing:.08em}}
+.side{{position:absolute;left:325px;top:626px;width:250px;text-align:center;font-size:14px;font-weight:600;color:#55657A;letter-spacing:.08em}}
 </style></head><body><div id='c'>
-<svg class='l' width='900' height='860'>
+<svg class='l' width='900' height='890'>
  <path d='M450 74 V100 H240 V130 M450 100 H660 V130' fill='none' stroke='#A9C8DE' stroke-width='3'/>
- <path d='M240 440 V480 M660 440 V480' fill='none' stroke='#A9C8DE' stroke-width='3'/>
- <path d='M210 572 V640 M690 572 V640' fill='none' stroke='#A9C8DE' stroke-width='3' stroke-dasharray='6 6'/>
- <path d='M210 716 V745 H450 V770 M690 716 V745 H450' fill='none' stroke='{G}' stroke-width='3'/>
+ <path d='M240 470 V510 M660 470 V510' fill='none' stroke='#A9C8DE' stroke-width='3'/>
+ <path d='M210 602 V670 M690 602 V670' fill='none' stroke='#A9C8DE' stroke-width='3' stroke-dasharray='6 6'/>
+ <path d='M210 746 V775 H450 V800 M690 746 V775 H450' fill='none' stroke='{G}' stroke-width='3'/>
 </svg>
-<div class='top'>{ico(USERS, '#fff')}Vermont Commercial Market</div>
+<div class='top'>{ico(USERS, '#fff')}The commercial market of Vermont</div>
 <div class='card' style='left:50px;border-color:{B}'>
  <div class='hd'><div class='ic' style='background:#EAF5FF'>{ico(SHIELD, B)}</div><div class='nm' style='color:{B}'>BCBSVT</div></div>
  <div class='big' style='color:{B}'>1/3</div>
- <div class='lbl'>About one third of all Vermonters</div>
- <div class='tag' style='background:#EAF5FF;color:{B}'>Only health insurer based in the state</div>
+ <div class='lbl'>BCBSVT covers about one third<br>of all Vermonters</div>
+ <div class='tag' style='background:#EAF5FF;color:{B}'>The only health insurer based in the state</div>
 </div>
 <div class='card' style='left:470px;border-color:{G}'>
  <div class='hd'><div class='ic' style='background:#EEF6E7'>{ico(BLDG, G)}</div><div class='nm' style='color:{G}'>MVP</div></div>
  <div class='big' style='color:{G}'>1/4</div>
- <div class='lbl'>About a quarter of the market:<br>MVP, UnitedHealthcare and Cigna</div>
- <div class='tag' style='background:#EEF6E7;color:#5C8A27'>Large employers: other plans</div>
+ <div class='lbl'>About a quarter of the market:<br>MVP, UnitedHealthcare and Cigna together</div>
+ <div class='tag' style='background:#EEF6E7;color:#5C8A27'>Large employers can use other plans like Cigna and UnitedHealthcare</div>
 </div>
 <div class='mk'><div class='ic' style='background:#fff'>{ico(STORE, B)}</div>
- <div><div class='t'>STATE MARKETPLACE</div><div class='s'>Individual &amp; small group: only BCBSVT and MVP</div></div></div>
+ <div><div class='t'>THE STATE MARKETPLACE</div><div class='s'>BCBSVT and MVP are the only two options</div></div></div>
 <div class='side'>TWO SETS OF RULES</div>
-<div class='rb' style='left:60px;background:{B}'>{ico(BOOK, '#fff')}BCBSVT rules</div>
-<div class='rb' style='left:540px;background:{G}'>{ico(BOOK, '#fff')}MVP rules</div>
-<div class='res'>{ico(CHECK, G)}Claims kept separate</div>
+<div class='rb' style='left:60px;background:{B}'>{ico(BOOK, '#fff')}Rules of BCBSVT</div>
+<div class='rb' style='left:540px;background:{G}'>{ico(BOOK, '#fff')}Rules of MVP</div>
+<div class='res'>{ico(CHECK, G)}Keep the claims separate</div>
 </div></body></html>"""
 open(sys.argv[1], 'w').write(html)

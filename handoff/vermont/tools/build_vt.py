@@ -33,7 +33,7 @@ SLUG = 'medical-billing-vermont'
 DEMO = f'https://medcaremso.com/request-demo/?utm_source={SLUG}'
 VT_HERO = 376853          # placeholder until a Vermont banner is uploaded
 VT_THUMB = None
-BCBS_IMG = 412531         # commercial market infographic (tools/make_market.py)
+BCBS_IMG = 412535         # commercial market infographic (tools/make_market.py)
 WC_IMG = 390015           # insurance umbrella / payments illustration
 MEDICARE_IMG = 387073     # billing team illustration
 RURAL_IMG = 412111        # billing technology illustration
@@ -252,28 +252,23 @@ def pp_section():
 
 
 REVIEW_ICON = "<circle cx='11' cy='11' r='7'/><path d='M20 20l-4-4'/><path d='M8 11h6M11 8v6'/>"
-CTA_CHIPS = ['Medicaid aging', 'Payer mix', 'Denial patterns']
 
 
 def pp_cta():
-    """Split CTA card: blue panel with the pitch, white panel with what we review and the button."""
+    """CTA card: doc heading and copy on the left, doc button on the right, blue gradient."""
     t = TEXTS
     left = div([me.icon_tile(REVIEW_ICON, 'var(--HealthGreen)', 56),
                 h(t['ed5af0a'], 'h3', 'color: var(--PureWhite); font-size: 1.6rem; font-weight: 600; line-height: 1.3;', mobile='font-size: 1.3rem;'),
                 p(t['03c921a'], 'color: var(--PureWhite); opacity: .9; font-size: 15px; line-height: 1.7;')],
-               f'width: 62%; display: flex; flex-direction: column; gap: 14px; padding: 36px 40px; background: linear-gradient(135deg, var(--DeepSkyBlue), {NAVY});',
-               tablet='width: 100%;', mobile='padding: 28px 22px;')
-    chips = [div([check_dot('var(--HealthGreen)', 22), p(c, f'color: {NAVY}; font-weight: 600; font-size: 15px;')],
-                 'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; '
-                 'background: var(--AzureMist);') for c in CTA_CHIPS]
+               'width: 68%; display: flex; flex-direction: column; gap: 14px; padding: 36px 0 36px 40px;',
+               tablet='width: 100%; padding: 32px 32px 0; align-items: center; text-align: center;', mobile='padding: 28px 22px 0;')
     b = me.btn(t['ef30ad8'])
-    add_css(b, 'align-self: flex-start;')
-    add_css_bp(b, 'tablet', 'align-self: center;')
-    right = div([p('We review', f'{LABEL} color: var(--DeepSkyBlue);')] + chips + [b],
-                'width: 38%; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 32px 36px; background: var(--PureWhite);',
-                tablet='width: 100%;', mobile='padding: 26px 22px;')
-    return div([left, right], 'width: 100%; display: flex; flex-direction: row; border-radius: 22px; overflow: hidden; '
-                              'border: 1px solid var(--LightSkyBlue); box-shadow: 0 18px 40px rgba(19, 49, 79, 0.10); ' + HOVER,
+    add_css(b, 'align-self: center;')
+    right = div([b],
+                'width: 32%; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 32px 36px;',
+                tablet='width: 100%; padding: 8px 32px 32px;', mobile='padding: 4px 22px 28px;')
+    return div([left, right], 'width: 100%; display: flex; flex-direction: row; align-items: center; border-radius: 22px; overflow: hidden; '
+                              f'background: linear-gradient(135deg, var(--DeepSkyBlue), {NAVY}); box-shadow: 0 18px 40px rgba(19, 49, 79, 0.10); ' + HOVER,
                tablet='flex-direction: column;')
 
 

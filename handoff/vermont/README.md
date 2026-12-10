@@ -9,8 +9,8 @@ Build: `python3 tools/build_vt.py` then `python3 tools/deploy_vt.py --public` (o
 | 1 | Hero + audit form | photo overlay |
 | 2 | Vermont Medicaid Billing: DVHA Is the Health Plan | BackGround |
 | 3 | Timely Filing infographic (rule, clock table, reconsideration steps, proof table) | PureWhite |
-| 4 | Billing BCBSVT and MVP Claims (market infographic 412531, tools/make_market.py) | LightGreenBackground |
-| 5 | Prompt pay (4 milestones + 3 notes) with split CTA card "Need Medical Billing Services for Vermont Practices?" | PureWhite |
+| 4 | Billing BCBSVT and MVP Claims (market infographic 412535, tools/make_market.py) | LightGreenBackground |
+| 5 | Prompt pay (4 milestones + 3 notes) with CTA card "Need Medical Billing Services for Vermont Practices?" | PureWhite |
 | 7 | Workers' Comp Medical Billing | BackGround |
 | 8 | Our Specialties | PureWhite |
 | 9 | Why Do Most Vermont Seniors Have Original Medicare? | AzureMist |
