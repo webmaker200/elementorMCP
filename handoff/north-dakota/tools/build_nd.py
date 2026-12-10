@@ -319,7 +319,7 @@ def build(ca, tx):
     col = find(pay, '1c2f452')
     col['elements'] = [find(pay, '4841009')] + [body(t) for t in PAYERS_PS]
     add_css(col, 'display: flex; flex-direction: column; gap: 14px;')
-    add_css(pay, 'background-color: var(--BackGround);')
+    add_css(pay, 'background-color: var(--AzureMist);')   # same light blue as the CTA below it
 
     cta_box = find(TX['1d90565'], '49834db')
     find(cta_box, 'ef30ad8')['settings']['link']['value']['destination']['value'] = DEMO
@@ -337,9 +337,10 @@ def build(ca, tx):
     pic['settings']['image']['value']['src']['value']['id']['value'] = WSI_IMG
     add_css(wsi, 'background-color: var(--PureWhite);')
 
-    add_css(CA['ce0a3b8'], 'background-color: var(--AzureMist);')
+    add_css(CA['ce0a3b8'], 'background-color: var(--BackGround);')
 
     ehr = TX['57e694b']
+    find(ehr, 'ec88f6c')['settings']['slides_to_show'] = '5'   # 5 logos per view on desktop
     add_css(ehr, 'background-color: var(--DeepSkyBlue); & .elementor-swiper-button { color: var(--PureWhite) !important; } '
                  '& .elementor-swiper-button svg { fill: var(--PureWhite) !important; }')
     add_css(find(ehr, 'a9838b4'), 'color: var(--PureWhite);')

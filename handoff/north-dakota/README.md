@@ -14,12 +14,12 @@ Built from the content doc "Medical Billing Services in North Dakota". The copy 
 | 1 | Hero: copy and audit form (California d8ac86e) | banner image |
 | 2 | Who Pays for Medicaid Expansion Patients: 2 H3s and illustration 387073 | #f8f8f8 (light grey, changed from light green at the user's request) |
 | 3 | Timely filing infographic, built from native elements (doc blocks 1-7) | white |
-| 4 | Billing Sanford and BCBSND: copy and handshake illustration (Texas d024879) | #f8f8f8 |
+| 4 | Billing Sanford and BCBSND: copy and handshake illustration (Texas d024879) | AzureMist (same as the CTA below) |
 | 5 | CTA box (Texas 49834db): Request a Free Billing Review | AzureMist |
 | 6 | WSI Workers' Comp: copy, check list and umbrella illustration 390015 (Texas 0d893b1) | white |
-| 7 | Our Specialties (unchanged) | AzureMist |
+| 7 | Our Specialties (unchanged) | #f8f8f8 |
 | 8 | Rural and Tribal Billing: Rural Care full width on top (text in 2 columns), Tribal and Border Care side by side below | white |
-| 9 | EHR carousel | DeepSkyBlue |
+| 9 | EHR carousel, 5 logos per view on desktop | DeepSkyBlue |
 | 10-11 | Testimonials, FAQ (4) with `nd-links` | white |
 
 The timely filing infographic (doc blocks 1-7) has these parts:
