@@ -5,11 +5,11 @@ Layouts follow the doc's screenshots; the copy is the doc's own text.
   "What makes us the leading..." 4 badges            new                              (no screenshot)
   Medicaid referral rules: 4 icon cards              new                              (image17)
   rule-holds-payment table: when / what / clock      new                              (image12)
-  denial review CTA                                  Maine banner card                (image16)
+  denial review CTA bar (inside the rule section)    new                              (image16)
   six-month filing deadline: 3 pastel cards          new                              (image2)
   2027 expansion changes: 3 stat chips + 2 cards     new                              (image6)
   insurance laws: 4 numbered cards                   <- California 242f0fb            (image9)
-  takebacks CTA box                                  <- Texas 49834db                 (image8)
+  takebacks CTA bar (inside the insurance laws)      new                              (image8)
   billing and coding services: 8 numbered cards + quote bar   new                     (image15)
   how our services work: 6 steps + hub diagram       new (hub: tools/make_hub.py)     (image14)
   payers we bill: 3 icon rows + doctor image         new                              (image7)
@@ -51,10 +51,6 @@ TEXTS = {
     # insurance laws (California 242f0fb)
     'ae498ae': 'South Dakota Insurance Laws That Protect Your Payments',
     'e6b3a4a': 'South Dakota law sets limits on when insurers can take back a payment, how long they have to process a clean claim and when they must pay for covered visits during credentialing. It also requires an annual review of certain prior authorization rules. We verify the patient’s plan before applying these protections because the rules can differ for self-funded employer plans, Medicare and Medicaid.',
-    # takebacks CTA (Texas 49834db)
-    'ed5af0a': 'Did a Carrier Take Back a Payment This Year?',
-    '03c921a': 'MedCare MSO checks each takeback’s service date, plan type and written notice against HB 1292 before you refund anything.',
-    'ef30ad8': 'Check My Takebacks',
     '21d1d7c': 'Specialties We Support Across South Dakota',
     '8c643c4': 'FAQs',
     '497cf92': 'Work with a Medical Billing Company in South Dakota That Checks the Referral First',
@@ -236,6 +232,25 @@ def referral_section():
 RCOLS = 'display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 0.95fr); column-gap: 24px;'
 
 
+TAKE_H = 'Did a Carrier Take Back a Payment This Year?'
+TAKE_P = 'MedCare MSO checks each takeback’s service date, plan type and written notice against HB 1292 before you refund anything.'
+DEN_ICON = "<path d='M7 3h8l4 4v14H7z'/><path d='M10 13l4 4M14 13l-4 4'/>"
+TAKE_ICON = "<path d='M20 11a8 8 0 1 1-2.3-5.7'/><path d='M20 4v5h-5'/><path d='M9 12h6'/>"
+
+
+def cta_bar(title, text, button, icon, css, icon_bg, title_color=NAVY):
+    """In-section CTA: icon, heading + line, button on the right; stacks on tablet."""
+    b = button
+    add_css(b, 'align-self: center;')
+    return div([me.icon_tile(icon, icon_bg, 56),
+                div([h(title, 'h3', f'color: {title_color}; font-size: 1.35rem; font-weight: 600; line-height: 1.35;', mobile='font-size: 1.2rem;'),
+                     small(text)], 'flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px;',
+                    tablet='align-items: center; text-align: center;'),
+                b],
+               'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 24px; padding: 26px 30px; border-radius: 18px; ' + css + ' ' + HOVER,
+               tablet='flex-direction: column; gap: 16px;', mobile='padding: 22px 20px;')
+
+
 def rules_section():
     head = div([white(p(t, f'{LABEL} opacity: .85;')) for t in ('When this happens', 'What we do', 'The clock')],
                RCOLS + ' padding: 0 24px;', mobile_extra='display: none;')
@@ -252,7 +267,8 @@ def rules_section():
             mobile_extra='grid-template-columns: minmax(0, 1fr); row-gap: 14px; padding: 20px;'))
     hd = white(h2(RULE_H))
     add_css(hd, '& span { color: var(--SkyBlue) !important; }')
-    return section([hd, head] + rows, 'background-color: var(--DeepSkyBlue); gap: 18px;')
+    cta = cta_bar(DEN_H, DEN_P, btn('Get a Denial Review'), DEN_ICON, 'background: var(--PureWhite); margin-top: 14px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);', 'var(--HealthGreen)')
+    return section([hd, head] + rows + [cta], 'background-color: var(--DeepSkyBlue); gap: 18px;')
 
 
 def filing_section():
@@ -288,6 +304,8 @@ def laws_section(sec):
     add_css(g, 'grid-template-rows: none !important; grid-auto-rows: auto !important;')
     add_css(find(sec, 'e6b3a4a'), 'width: 80%; text-align: center;')
     add_css_bp(find(sec, 'e6b3a4a'), 'tablet', 'width: 100%;')
+    sec['elements'].append(cta_bar(TAKE_H, TAKE_P, btn('Check My Takebacks'), TAKE_ICON,
+                                   'background: var(--AzureMist); border: 2px dashed var(--SkyBlue);', 'var(--DeepSkyBlue)'))
     add_css(sec, 'background-color: var(--PureWhite);')
     return sec
 
@@ -382,13 +400,6 @@ def build(ca, tx):
             except IndexError:
                 pass
 
-    denial = me.banner_card(DEN_H, DEN_P, btn('Get a Denial Review'), "<path d='M7 3h8l4 4v14H7z'/><path d='M10 13l4 4M14 13l-4 4'/>",
-                            'var(--AzureMist)')
-    takeback_box = find(TX['1d90565'], '49834db')
-    add_css(takeback_box, 'background-color: var(--PureWhite);')
-    add_css_bp(takeback_box, 'tablet', 'width: 100%; background-image: none;')
-    add_css_bp(takeback_box, 'mobile', 'width: 100%; background-image: none;')
-    takeback = section([takeback_box], 'background-color: var(--BackGround);')
 
     CA['5f5a6aed']['settings'].update({'background_background': 'classic', 'background_color': '#FFFFFF'})
     acc = find(CA['d303d44'], '912f39b')
@@ -406,8 +417,8 @@ def build(ca, tx):
     bottom['elements'].append({'id': nid(), 'elType': 'widget', 'widgetType': 'html', 'isInner': False, 'elements': [],
                                'settings': {'html': LINK_JS.replace('ma-links', 'sd-links'), '_css_classes': 'sd-links'}})
 
-    page = [CA['d8ac86e'], lead_section(), referral_section(), rules_section(), denial, filing_section(), expansion_section(),
-            laws_section(CA['242f0fb']), takeback, services_section(), work_section(), payers_section(), why_section(),
+    page = [CA['d8ac86e'], lead_section(), referral_section(), rules_section(), filing_section(), expansion_section(),
+            laws_section(CA['242f0fb']), services_section(), work_section(), payers_section(), why_section(),
             specialties_section(CA['ce0a3b8']), CA['5f5a6aed'], CA['d303d44'], bottom]
     out = json.loads(re.sub(r'utm_source=[a-z0-9-]+', 'utm_source=' + SLUG, json.dumps(page)))
     seen = set()

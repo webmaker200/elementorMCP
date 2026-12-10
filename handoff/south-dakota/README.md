@@ -15,12 +15,10 @@ Built from the content doc "Medical Billing Services in South Dakota". The copy 
 | 1 | Hero: copy and audit form (California d8ac86e) | banner image |
 | 2 | What Makes Us the Leading…: 4 icon badges | white |
 | 3 | Medicaid Pays Only When the Referral Is Right: 4 icon cards | #f8f8f8 |
-| 4 | When a Medicaid Rule Holds Up Payment: rows with when / what we do / the clock | DeepSkyBlue |
-| 5 | Referral Denials CTA (Maine banner card): Get a Denial Review | AzureMist |
+| 4 | When a Medicaid Rule Holds Up Payment: rows with when / what we do / the clock, closing with a white CTA bar (Referral Denials…, Get a Denial Review) | DeepSkyBlue |
 | 6 | Six-Month Filing Deadline: 3 pastel cards | white |
 | 7 | 2027 Expansion Changes: 3 stat chips and 2 cards | AzureMist |
-| 8 | Insurance Laws: 4 numbered cards (California 242f0fb) | white |
-| 9 | Takebacks CTA box (Texas 49834db): Check My Takebacks | #f8f8f8 |
+| 8 | Insurance Laws: 4 numbered cards (California 242f0fb), closing with a dashed light-blue CTA bar (Did a Carrier Take Back…, Check My Takebacks) | white |
 | 10 | Billing and Coding Services: 8 numbered cards and the Get a Custom Quote bar | AzureMist |
 | 11 | How Our Services Work: 6 steps and the hub diagram (hidden on phones) | white |
 | 12 | Payers We Bill: 3 icon rows, doctor image 412384 and the closing line | #f8f8f8 |
