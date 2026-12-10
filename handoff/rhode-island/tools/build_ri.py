@@ -267,7 +267,7 @@ def pa_section():
     table = div([head] + rows, 'width: 100%; display: flex; flex-direction: column; border-radius: 14px; box-shadow: 0 14px 36px rgba(15, 45, 78, 0.08); '
                                'border: 1px solid var(--LightSkyBlue);')
     top = div([eyebrow(PA_EYEBROW), h2(PA_H, 'text-align: start;'), small(PA_P, 'font-size: 16px;')],
-              'width: 100%; max-width: 820px; align-self: flex-start; display: flex; flex-direction: column; gap: 14px;')
+              'width: 100%; align-self: stretch; display: flex; flex-direction: column; gap: 14px;')
     end = div([small(PA_END, 'font-size: 15px;'), p(PA_LINK, f'color: var(--DeepSkyBlue); font-weight: 600; & a {{ color: var(--DeepSkyBlue); }}')],
               'width: 100%; display: flex; flex-direction: column; gap: 10px; padding: 18px 22px; border-radius: 12px; background: var(--PureWhite); '
               'border-left: 4px solid var(--Mustard);')
@@ -281,7 +281,9 @@ def window_section():
                  f'width: 100%; display: flex; flex-direction: column; gap: 16px; padding: 30px 28px; border-radius: 20px; background: var(--PureWhite); '
                  f'border-top: 5px solid {accent}; box-shadow: 0 12px 30px rgba(15, 45, 78, 0.08); ' + HOVER, mobile='padding: 24px 20px;')
              for (t, b, icon), accent in zip(WIN, ('var(--DeepSkyBlue)', 'var(--HealthGreen)'))]
-    return section([h2(WIN_H), intro(WIN_P, 'width: 80%; text-align: center; ' + LINKS), me.card_grid(cards, 2)], 'background-color: var(--PureWhite);')
+    take = me.banner_card(TAKE_H, TAKE_P, btn('Review My Takebacks'), "<path d='M20 11a8 8 0 1 1-2.3-5.7'/><path d='M20 4v5h-5'/><path d='M9 12h6'/>",
+                          'var(--PureWhite)')['elements'][0]   # the card itself, unchanged layout
+    return section([h2(WIN_H), intro(WIN_P, 'width: 80%; text-align: center; ' + LINKS), me.card_grid(cards, 2), take], 'background-color: var(--PureWhite);')
 
 
 def payers_section():
@@ -334,15 +336,22 @@ def area_section():
                'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 14px; padding: 16px 20px; border-radius: 14px; '
                'background: var(--LightGreenBackground);')
     head = div([eyebrow(AREA_EYEBROW), h2(AREA_H, 'text-align: start;'), small(AREA_P, 'font-size: 16px;')],
-               'width: 100%; max-width: 820px; align-self: flex-start; display: flex; flex-direction: column; gap: 12px;')
+               'width: 100%; align-self: stretch; display: flex; flex-direction: column; gap: 12px;')
     return section([head, chips, note], 'background-color: var(--BackGround);')
+
+
+def why_btn():
+    b = btn('Book a Rhode Island Billing Review', CONTACT)
+    add_css(b, 'align-self: flex-start;')
+    add_css_bp(b, 'tablet', 'align-self: center;')
+    return b
 
 
 def why_section():
     text = div([h2(WHY_H, 'text-align: start;', tablet='text-align: center;'), small(WHY_P, 'font-size: 16px;', tablet='text-align: center;'),
                 div([bullets(WHY[:4]), bullets(WHY[4:])], 'width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px;',
                     mobile_extra='grid-template-columns: minmax(0, 1fr);'),
-                btn('Book a Rhode Island Billing Review', CONTACT)],
+                why_btn()],
                'width: 58%; display: flex; flex-direction: column; align-items: flex-start; gap: 18px;', tablet='width: 100%; align-items: center;')
     pic = div([image(WHY_IMG, 'Rhode Island medical billing team illustration', ())], 'width: 38%; display: flex; justify-content: center;',
               tablet='width: 60%;', mobile='width: 90%;')
@@ -359,8 +368,8 @@ def how_section():
             div([me.icon_tile(icon, 'var(--PureWhite)', 64, '#0367A1')],
                 'width: auto; align-self: center; padding: 6px; border-radius: 50%; border: 2px solid var(--DeepSkyBlue); background: var(--PureWhite); position: relative; z-index: 1;'),
             p(f'Step {k}', f'{LABEL} color: #3F6E16; text-align: center;'),
-            sd.card('background: var(--PureWhite); border: 1px solid var(--PastelGreen);', h3(t, 'font-size: 1.2rem;'), small(b)),
-        ], 'width: 100%; display: flex; flex-direction: column; align-items: stretch; gap: 12px;'))
+            sd.card('background: var(--PureWhite); border: 1px solid var(--PastelGreen); flex: 1 1 auto;', h3(t, 'font-size: 1.2rem;'), small(b)),
+        ], 'width: 100%; height: 100%; display: flex; flex-direction: column; align-items: stretch; gap: 12px;'))
     track = div(steps, 'width: 100%; overflow: hidden; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; position: relative; '
                        '&::before { content: ""; position: absolute; left: 16.5%; width: 67%; right: auto; top: 38px; height: 2px; background: var(--HealthGreen); }',
                 tablet='grid-template-columns: minmax(0, 1fr); &::before { display: none; }')
@@ -388,8 +397,6 @@ def build(ca, tx):
             except IndexError:
                 pass
 
-    take = me.banner_card(TAKE_H, TAKE_P, btn('Review My Takebacks'), "<path d='M20 11a8 8 0 1 1-2.3-5.7'/><path d='M20 4v5h-5'/><path d='M9 12h6'/>",
-                          'var(--AzureMist)')
 
     CA['5f5a6aed']['settings'].update({'background_background': 'classic', 'background_color': '#FFFFFF'})
     acc = find(CA['d303d44'], '912f39b')
@@ -407,7 +414,7 @@ def build(ca, tx):
     bottom['elements'].append({'id': nid(), 'elType': 'widget', 'widgetType': 'html', 'isInner': False, 'elements': [],
                                'settings': {'html': LINK_JS.replace('ma-links', 'ri-links'), '_css_classes': 'ri-links'}})
 
-    page = [CA['d8ac86e'], calendar_section(), open_section(), pa_section(), window_section(), take, payers_section(), services_section(),
+    page = [CA['d8ac86e'], calendar_section(), open_section(), pa_section(), window_section(), payers_section(), services_section(),
             specialty_section(), area_section(), why_section(), how_section(), CA['5f5a6aed'], CA['d303d44'], bottom]
     out = json.loads(re.sub(r'utm_source=[a-z0-9-]+', 'utm_source=' + SLUG, json.dumps(page)))
     seen = set()
