@@ -7,7 +7,7 @@ Build: `python3 tools/build_id.py` then `python3 tools/deploy_id.py --public` (o
 | # | Section | Background |
 |---|---------|------------|
 | 1 | Hero + audit form (California d8ac86e) | photo overlay |
-| 2 | Numbers That Define Our Medical Billing Services in Idaho (native KPI cards: icon tile, number, label, coloured left border) | PureWhite |
+| 2 | Numbers That Define Our Medical Billing Services in Idaho (Maine "Results Across" KPI card layout) | PureWhite |
 | 3 | Gainwell Enrollment: steps, start-date timeline, behavioral health panel (native) | BackGround |
 | 4 | Two Blues and an Intermountain Plan (New Hampshire services-card style) | PureWhite |
 | 5 | 30/45-Day Prompt Pay: clock table, example timeline, denial steps, late pay, exclusions (native) | AzureMist |

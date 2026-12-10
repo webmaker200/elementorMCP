@@ -156,8 +156,9 @@ def eyebrow(t, color='var(--HealthGreen)'):
     return p(t, f'{LABEL} color: {color};')
 
 
-def big_h2(t):
-    return h(t, 'h2', f'color: {NAVY}; font-size: 2.1rem; font-weight: 600; line-height: 1.25;', tablet='font-size: 1.7rem;', mobile='font-size: 1.5rem;')
+def big_h2(t, align='start'):
+    """Section heading on the global specialties-heading class (site H2 size)."""
+    return h2(t, f'text-align: {align};', tablet='text-align: center;' if align == 'start' else '')
 
 
 def circle(n, color):
@@ -168,7 +169,7 @@ def circle(n, color):
 
 # ---------------------------------------------------------------- Gainwell section
 def gw_section():
-    head = div([eyebrow(GW_EYEBROW), big_h2(GW_H), small(GW_P, 'font-size: 16px;')],
+    head = div([eyebrow(GW_EYEBROW), big_h2(GW_H, 'center'), small(GW_P, 'font-size: 16px;')],
                'width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; & > * { text-align: center !important; }')
     steps = []
     for k, (t, s) in enumerate(GW_STEPS):
@@ -312,18 +313,17 @@ KPIS = [('98.5%', 'First-pass clean claims', me.KPI_ICONS[0]), ('96%', 'Collecti
 
 
 def kpi_section():
+    """Maine KPI card layout: icon tile, big blue number, label."""
     cards = []
-    for k, (num, label, icon) in enumerate(KPIS):
-        bgc, accent = me.PASTEL[k % 3]
-        cards.append(div([me.icon_tile(icon, accent, 56),
-                          div([p(num, f'color: {NAVY}; font-size: 2.6rem; font-weight: 700; line-height: 1;', mobile='font-size: 2.1rem;'),
-                               p(label, 'color: var(--DarkGray); font-size: 15.5px; font-weight: 500; line-height: 1.4;')],
-                              'flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px;')],
-                         f'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 20px; padding: 28px 28px; border-radius: 20px; '
-                         f'background: var(--PureWhite); border: 1px solid var(--LightSkyBlue); border-left: 5px solid {accent}; '
-                         f'box-shadow: 0 12px 30px rgba(15, 45, 78, 0.07); ' + HOVER, mobile='padding: 22px 20px;'))
-    grid = div(cards, 'width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;',
-               tablet='grid-template-columns: minmax(0, 1fr);')
+    for num, label, icon in KPIS:
+        cards.append(div([
+            me.icon_tile(icon, 'var(--DeepSkyBlue)', 48),
+            p(num, 'color: var(--DeepSkyBlue); font-size: 2.4rem; font-weight: 600; line-height: 1;', mobile='font-size: 2rem;'),
+            p(label, 'color: var(--DarkGray); font-size: 15px; font-weight: 500; line-height: 1.4;'),
+        ], 'width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 26px 24px; border-radius: 18px; '
+           'background: var(--PureWhite); border: 1px solid var(--LightSkyBlue); box-shadow: 0 10px 26px rgba(15, 45, 78, 0.06); ' + HOVER))
+    grid = div(cards, 'width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px;',
+               mobile_extra='grid-template-columns: minmax(0, 1fr);', mobile='gap: 14px;')
     return section([h2(TEXTS['2cc357f']), grid], 'background-color: var(--PureWhite);')
 
 
@@ -341,7 +341,7 @@ def fd_section(btn):
     head = div([div([big_h2(t['4841009']), small(t['0433e22'], 'font-size: 15.5px;')], 'width: 62%; display: flex; flex-direction: column; gap: 14px;', tablet='width: 100%;'),
                 tiles], 'width: 100%; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 40px;',
                tablet='flex-direction: column; gap: 24px;')
-    card = 'width: 100%; display: flex; flex-direction: column; gap: 14px; padding: 30px; border-radius: 18px; background: var(--BackGround); border: 1px solid var(--Lightgray);'
+    card = 'width: 100%; display: flex; flex-direction: column; gap: 14px; padding: 30px; border-radius: 18px; background: var(--BackGround); border: 1px solid var(--Lightgray); ' + HOVER
     cross = div([sub_h(CROSS_H), small(CROSS_P, 'font-size: 14.5px;'), p(f'<strong>{CROSS_LEAD}</strong>', f'color: {NAVY}; font-size: 15px; & strong {{ font-weight: 600; }}'),
                  bullets(CROSS_LIST)], card, mobile='padding: 22px 18px;')
     mac = div([sub_h(MAC_H), small(MAC_P, 'font-size: 14.5px;')], card, mobile='padding: 22px 18px;')
