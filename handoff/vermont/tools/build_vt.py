@@ -33,7 +33,7 @@ SLUG = 'medical-billing-vermont'
 DEMO = f'https://medcaremso.com/request-demo/?utm_source={SLUG}'
 VT_HERO = 376853          # placeholder until a Vermont banner is uploaded
 VT_THUMB = None
-BCBS_IMG = 395129         # shield and care illustration
+BCBS_IMG = 412531         # commercial market infographic (tools/make_market.py)
 WC_IMG = 390015           # insurance umbrella / payments illustration
 MEDICARE_IMG = 387073     # billing team illustration
 RURAL_IMG = 412111        # billing technology illustration
@@ -247,8 +247,34 @@ def pp_section():
                  p(PP_SRC, 'color: #8A97A6; font-size: 12.5px;')], 'width: 100%; display: flex; flex-direction: column; gap: 8px;')
     head = div([h(PP_H, 'h2', f'color: {NAVY}; font-size: 2.1rem; font-weight: 600; line-height: 1.25;', tablet='font-size: 1.7rem;'), small(PP_P, 'font-size: 16px;')],
                'width: 100%; display: flex; flex-direction: column; gap: 12px;')
-    wrap = div([head, track, notes, close], 'width: 100%; max-width: 1120px; display: flex; flex-direction: column; gap: 36px;')
+    wrap = div([head, track, notes, close, pp_cta()], 'width: 100%; max-width: 1120px; display: flex; flex-direction: column; gap: 36px;')
     return section([wrap], 'background-color: var(--PureWhite);')
+
+
+REVIEW_ICON = "<circle cx='11' cy='11' r='7'/><path d='M20 20l-4-4'/><path d='M8 11h6M11 8v6'/>"
+CTA_CHIPS = ['Medicaid aging', 'Payer mix', 'Denial patterns']
+
+
+def pp_cta():
+    """Split CTA card: blue panel with the pitch, white panel with what we review and the button."""
+    t = TEXTS
+    left = div([me.icon_tile(REVIEW_ICON, 'var(--HealthGreen)', 56),
+                h(t['ed5af0a'], 'h3', 'color: var(--PureWhite); font-size: 1.6rem; font-weight: 600; line-height: 1.3;', mobile='font-size: 1.3rem;'),
+                p(t['03c921a'], 'color: var(--PureWhite); opacity: .9; font-size: 15px; line-height: 1.7;')],
+               f'width: 62%; display: flex; flex-direction: column; gap: 14px; padding: 36px 40px; background: linear-gradient(135deg, var(--DeepSkyBlue), {NAVY});',
+               tablet='width: 100%;', mobile='padding: 28px 22px;')
+    chips = [div([check_dot('var(--HealthGreen)', 22), p(c, f'color: {NAVY}; font-weight: 600; font-size: 15px;')],
+                 'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; '
+                 'background: var(--AzureMist);') for c in CTA_CHIPS]
+    b = me.btn(t['ef30ad8'])
+    add_css(b, 'align-self: flex-start;')
+    add_css_bp(b, 'tablet', 'align-self: center;')
+    right = div([p('We review', f'{LABEL} color: var(--DeepSkyBlue);')] + chips + [b],
+                'width: 38%; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 32px 36px; background: var(--PureWhite);',
+                tablet='width: 100%;', mobile='padding: 26px 22px;')
+    return div([left, right], 'width: 100%; display: flex; flex-direction: row; border-radius: 22px; overflow: hidden; '
+                              'border: 1px solid var(--LightSkyBlue); box-shadow: 0 18px 40px rgba(19, 49, 79, 0.10); ' + HOVER,
+               tablet='flex-direction: column;')
 
 
 # ---------------------------------------------------------------- build
@@ -281,12 +307,6 @@ def build(ca, tx):
 
     bcbs = row_with_image([body(BCBS_P)], BCBS_IMG, 'BCBSVT and MVP commercial claims in Vermont', 'var(--LightGreenBackground)', h2text=BCBS_H)
 
-    cta_box = find(TX['1d90565'], '49834db')
-    find(cta_box, 'ef30ad8')['settings']['link']['value']['destination']['value'] = DEMO
-    add_css(cta_box, 'background-color: var(--PureWhite);')
-    add_css_bp(cta_box, 'tablet', 'width: 100%; background-image: none;')
-    add_css_bp(cta_box, 'mobile', 'width: 100%; background-image: none;')
-    cta = section([cta_box], 'background-color: var(--AzureMist);')
 
     # workers' comp: Texas copy + illustration, image on the left, no button
     wc = TX['d024879']
@@ -323,7 +343,7 @@ def build(ca, tx):
     faq['elements'].append({'id': nid(), 'elType': 'widget', 'widgetType': 'html', 'isInner': False, 'elements': [],
                             'settings': {'html': LINK_JS.replace('ma-links', 'vt-links'), '_css_classes': 'vt-links'}})
 
-    page = [CA['d8ac86e'], dvha, tf_section(), bcbs, pp_section(), cta, wc, CA['ce0a3b8'], medicare, ehr, rural, CA['5f5a6aed'], faq]
+    page = [CA['d8ac86e'], dvha, tf_section(), bcbs, pp_section(), wc, CA['ce0a3b8'], medicare, ehr, rural, CA['5f5a6aed'], faq]
     out = json.loads(re.sub(r'utm_source=[a-z0-9-]+', 'utm_source=' + SLUG, json.dumps(page)))
     seen = set()
     for e in out:
