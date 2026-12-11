@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.join(HERE, '..', '..', 'healus', 'tools'))
 import mcp  # noqa: E402
 
 ROOT = os.path.join(HERE, '..')
+WEBHOOK = 'https://hook.eu2.make.com/c31qj8pmhenhb82hbb3pahgfozyz1ws3'   # Make.com scenario that receives each submission
 ID_FILE = os.path.join(ROOT, 'POST_ID.txt')
 SRC = '/tmp/claude-0/src_386954.json'      # California page: its lead form gives the site's form styling
 random.seed(2611)
@@ -55,7 +56,8 @@ def build(categories, users):
         del s[k]
     s.update({
         'form_name': 'Publish Blog Request', 'form_fields': fields, 'button_text': 'Submit Blog for Publishing', 'button_width': '100',
-        'submit_actions': ['save-to-database', 'email'],
+        'submit_actions': ['save-to-database', 'email', 'webhook'],
+        'webhooks': WEBHOOK, 'webhooks_advanced_data': 'yes',   # advanced data: fields keyed by their IDs (post_title, category, ...)
         'email_subject': 'New Blog Publish Request: [field id="post_title"]', 'email_content': '[all-fields]',
         'email_from_name': 'MedCare MSO Blog Form', 'email_content_type': 'html',
         'success_message': 'Thanks! Your blog request has been submitted. We will publish it as requested.',
