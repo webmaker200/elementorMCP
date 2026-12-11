@@ -27,27 +27,21 @@ def field(fid, label, ftype='text', width='100', required=False, placeholder='',
     return f
 
 
-def build(categories):
+def build(categories, users):
     cats = 'Select a category|\n' + '\n'.join(c['name'] for c in categories if c['slug'] != 'uncategorized')   # empty value: required check fails until one is picked
+    authors = 'Select an author|\n' + '\n'.join(u['name'] for u in users)
     fields = [
         field('post_title', 'Post Title', required=True, placeholder='e.g. 10 Ways to Reduce Claim Denials'),
         field('post_slug', 'Post Slug (URL)', width='50', placeholder='e.g. reduce-claim-denials'),
         field('category', 'Post Category', 'select', '50', True, field_options=cats),
-        field('tags', 'Tags', width='50', placeholder='Comma separated, e.g. denials, RCM'),
-        field('focus_keyword', 'Focus Keyword', width='50', placeholder='Main SEO keyword'),
         field('meta_title', 'Meta Title', required=True, placeholder='Up to 60 characters'),
         field('meta_description', 'Meta Description', 'textarea', required=True, rows='3', placeholder='150–160 characters'),
         field('content_link', 'Content Sheet / Google Doc Link', 'url', required=True, placeholder='https://docs.google.com/document/d/...'),
         field('featured_image', 'Featured Image', 'upload', '50', file_sizes='2', file_types='jpg,jpeg,png,webp', allow_multiple_upload='', max_files=''),
         field('image_alt', 'Featured Image Alt Text', width='50', placeholder='Describe the image'),
-        field('author', 'Author', width='50', placeholder='Name shown on the post'),
+        field('author', 'Author', 'select', '50', field_options=authors),
         field('publish_option', 'Publish Option', 'select', '50', True, field_options='Publish immediately\nSchedule for a date\nSave as draft for review'),
         field('publish_date', 'Publish Date (if scheduled)', 'date', '50', use_native_date='yes'),
-        field('publish_time', 'Publish Time (if scheduled)', 'time', '50', use_native_time='yes'),
-        field('internal_links', 'Internal Links to Add', 'textarea', rows='2', placeholder='Pages on our site to link from this post (one per line)'),
-        field('notes', 'Notes for the Editor', 'textarea', rows='3', placeholder='Anything else we should know'),
-        field('submitted_by', 'Submitted By', width='50', required=True, placeholder='Your name'),
-        field('submitter_email', 'Your Email', 'email', '50', placeholder='For questions about this post'),
     ]
     ca = json.load(open(SRC))
 
@@ -95,7 +89,8 @@ def build(categories):
 def main():
     pw = sys.argv[sys.argv.index('--password') + 1]
     cats = mcp.rest('GET', 'wp/v2/categories?per_page=100&_fields=id,name,slug')
-    data = build(cats)
+    users = mcp.rest('GET', 'wp/v2/users?per_page=100&who=authors&_fields=id,name')
+    data = build(cats, users)
     body = {'title': 'Publish Blog', 'slug': 'publish-blog', 'status': 'publish', 'password': pw, 'template': 'elementor_header_footer',
             'meta': {'_elementor_data': json.dumps(data, ensure_ascii=False), '_elementor_edit_mode': 'builder',
                      '_elementor_template_type': 'wp-page', '_yoast_wpseo_meta-robots-noindex': '1', '_yoast_wpseo_meta-robots-nofollow': '1'}}
