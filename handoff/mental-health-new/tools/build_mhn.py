@@ -23,8 +23,25 @@ TITLE = 'Mental Health New'
 SLUG = 'mental-health-new'
 LINK = '#'
 INK = '#14212B'
-CARD = ('background: var(--PureWhite); border: 1px solid var(--LightSkyBlue); border-radius: 18px; '
-        'box-shadow: 0 10px 30px rgba(3, 59, 92, 0.05); ')
+CARD = ('background: rgba(255, 255, 255, 0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); '
+        'border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 16px; '
+        'box-shadow: 0 0 0 1px rgba(3, 103, 161, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 20px 48px -30px rgba(3, 59, 92, 0.22); ')
+# page background from the design: base gradient + alternating blue / yellow / green glows down the page
+GLOWS = [('L', 0, 'rgba(156, 216, 246, .55)'), ('R', 2, 'rgba(253, 240, 196, .6)'), ('R', 11, 'rgba(198, 226, 190, .55)'), ('L', 19, 'rgba(156, 216, 246, .5)'),
+         ('R', 28, 'rgba(253, 240, 196, .55)'), ('L', 37, 'rgba(198, 226, 190, .55)'), ('R', 46, 'rgba(156, 216, 246, .5)'), ('L', 55, 'rgba(253, 240, 196, .55)'),
+         ('R', 64, 'rgba(198, 226, 190, .55)'), ('L', 73, 'rgba(156, 216, 246, .5)'), ('R', 82, 'rgba(198, 226, 190, .5)')]
+PAGE_BG = ', '.join(f'radial-gradient(700px 560px at {"280px" if side == "L" else "calc(100% - 270px)"} {top + 3}%, {c}, transparent)'
+                    for side, top, c in GLOWS) + ', linear-gradient(100deg, #EEF6FC 0%, #FCFCF6 45%, #F7FAEF 75%, #EEF6FC 100%)'
+SEC = 'background: transparent;'
+HERO_BG = ('background: radial-gradient(55% 60% at 18% 38%, rgba(241, 248, 236, .95), rgba(241, 248, 236, 0) 75%), '
+           'radial-gradient(40% 45% at 4% 62%, rgba(198, 226, 190, .4), rgba(198, 226, 190, 0) 75%), '
+           'linear-gradient(180deg, rgba(247, 250, 239, .85) 0%, rgba(247, 250, 239, .45) 55%, rgba(247, 250, 239, 0) 100%); position: relative; '
+           '&::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; '
+           'background-image: radial-gradient(rgba(3, 103, 161, .10) 1px, transparent 1px); background-size: 22px 22px; '
+           '-webkit-mask-image: linear-gradient(180deg, #000, transparent 60%); mask-image: linear-gradient(180deg, #000, transparent 60%); } '
+           '& > * { position: relative; z-index: 1; }')
+PANEL = 'border-radius: 32px; border: 1px solid rgba(255, 255, 255, 0.85); box-shadow: 0 30px 80px -50px rgba(3, 59, 92, 0.3); '
+PANEL_GRAD = 'background: linear-gradient(100deg, rgba(230, 243, 252, .95) 0%, rgba(253, 252, 244, .95) 50%, rgba(240, 247, 228, .95) 100%); '
 LINKS = '& a { color: var(--DeepSkyBlue); text-decoration: underline; text-underline-offset: 3px; }'
 BODY = f'color: var(--DarkGray); font-size: 15px; line-height: 1.7; {LINKS}'
 GRAD_BLUE = f'linear-gradient(135deg, var(--DeepSkyBlue), {NAVY})'
@@ -75,16 +92,21 @@ def check(text, css='', color='green', size=18, tcss=''):
                f'width: 100%; display: flex; flex-direction: row; align-items: flex-start; gap: 10px; & img {{ margin-top: 3px; }} {css}')
 
 
+BTN_SHAPE = ('border-radius: 12px !important; height: 46px; overflow: hidden; padding: 0 8px 0 24px !important; font-size: 14px; font-weight: 500; '
+             'box-shadow: 0 10px 24px rgba(126, 176, 62, 0.28); & .btn-text { display: inline-block; overflow: hidden; vertical-align: middle; } ')
+
+
 def btn(text, kind='green', arrow=True):
     b = me.btn(text, LINK)
+    add_css(b, BTN_SHAPE + ('' if kind == 'white' else '&:hover { background: #6E9C33 !important; }'))
     a_icon = murl('mh-icon-arrow-green.webp') if kind == 'green' else murl('mh-icon-arrow-blue.webp')
     if kind == 'white':
         add_css(b, f'background: var(--PureWhite) !important; color: {INK} !important; border: 1px solid var(--LightSkyBlue) !important;')
     if kind == 'full':
-        add_css(b, 'width: 100%; justify-content: center;')
+        add_css(b, 'width: 100%; justify-content: center; padding: 0 8px !important;')
     if arrow:
         add_css(b, 'display: inline-flex; align-items: center; gap: 12px; transition: transform .3s ease, box-shadow .3s ease; '
-                   f'&::after {{ content: ""; width: 26px; height: 26px; border-radius: 8px; background: #fff url("{a_icon}") center / 15px 15px no-repeat; '
+                   f'&::after {{ content: ""; width: 30px; height: 30px; border-radius: 8px; background: #fff url("{a_icon}") center / 15px 15px no-repeat; '
                    'transition: transform .3s ease; } '
                    '&:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(126, 177, 62, 0.35); } &:hover::after { transform: translateX(3px); }')
     else:
@@ -95,7 +117,9 @@ def btn(text, kind='green', arrow=True):
 def phone_btn():
     b = me.btn('800-640-6409', LINK)
     add_css(b, f'display: inline-flex; align-items: center; gap: 10px; background: var(--PureWhite) !important; color: {INK} !important; '
-               'border: 1px solid var(--LightSkyBlue) !important; transition: transform .3s ease, box-shadow .3s ease; '
+               'border-radius: 12px !important; height: 46px; overflow: hidden; padding: 0 22px !important; font-size: 14px; font-weight: 500; '
+               '& .btn-text { display: inline-block; overflow: hidden; vertical-align: middle; } '
+               'border: 1px solid rgba(3, 103, 161, 0.08) !important; box-shadow: 0 6px 18px rgba(3, 59, 92, 0.10); transition: transform .3s ease, box-shadow .3s ease; '
                f'&::before {{ content: ""; width: 18px; height: 18px; background: url("{murl("mh-icon-phone-blue.webp")}") center / contain no-repeat; }} '
                '&:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(3, 103, 161, 0.18); }')
     return b
@@ -159,8 +183,11 @@ def hero():
     def badge(ic, color, bg, title, sub, pos):
         return div([tile(ic, color, bg, 36, 18, '10px'), div([bold(title, 'font-size: 14px;'), small(sub, 'font-size: 12.5px;')],
                                                              'display: flex; flex-direction: column; gap: 1px; width: auto;')],
-                   f'position: absolute; {pos} width: auto; display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 12px 16px; '
-                   'border-radius: 14px; background: var(--PureWhite); box-shadow: 0 18px 40px rgba(3, 59, 92, 0.14); z-index: 2; '
+                   f'position: absolute; {pos} width: auto; display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 14px 18px 14px 14px; '
+                   'border-radius: 16px; background: rgba(255, 255, 255, .84); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); '
+                   'border: 1px solid rgba(255, 255, 255, .8); box-shadow: 0 0 0 1px rgba(3, 103, 161, .08), 0 20px 40px -16px rgba(3, 59, 92, .28); z-index: 2; cursor: default; '
+                   'transition: scale .3s ease, box-shadow .3s ease, background .3s ease; '
+                   '&:hover { scale: 1.06; background: #fff; animation-play-state: paused; box-shadow: 0 0 0 1px rgba(3, 103, 161, .16), 0 26px 50px -14px rgba(3, 103, 161, .35); } '
                    'animation: mhfloat 5s ease-in-out infinite; @keyframes mhfloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }',
                    mobile_extra='display: none;')
     photo = image(mid('mh-hero-therapist-billing.webp'), 'mental health billing services for therapists', ())
@@ -168,17 +195,21 @@ def hero():
                          '& img { width: 100% !important; height: 100% !important; object-fit: cover; object-position: 50% 40%; border-radius: 18px; display: block; } '
                          'box-shadow: 0 30px 60px rgba(3, 59, 92, 0.12);')
     right = div([frame,
-                 badge('check', 'green', 'var(--LightGreenBackground)', 'Claim paid', '90837 · Optum · $148.20', 'top: -26px; left: -36px;'),
-                 badge('id', 'blue', 'var(--AzureMist)', 'Credentialing approved', 'Aetna panel · LPC', 'top: 54%; right: -30px;'),
-                 badge('clock', 'blue', 'var(--AzureMist)', 'Submitted same day', '14 sessions today', 'bottom: -22px; left: 6%;')],
-                'width: 44%; position: relative; animation-delay: 0s;', tablet='width: 80%;', mobile_extra='width: 100%;')
+                 badge('check', 'green', 'var(--LightGreenBackground)', 'Claim paid', '90837 · Optum · $148.20', 'top: 0; left: -28px;'),
+                 badge('id', 'blue', 'var(--AzureMist)', 'Credentialing approved', 'Aetna panel · LPC', 'bottom: 120px; right: -24px;'),
+                 badge('clock', 'blue', 'var(--AzureMist)', 'Submitted same day', '14 sessions today', 'bottom: 0; left: 48px;')],
+                'width: 44%; position: relative; padding: 28px 0 28px 24px;', tablet='width: 80%;', mobile_extra='width: 100%;')
 
     stats = []
     for k, (n, t) in enumerate([('98.5%', 'First-pass clean claims'), ('96%', 'Collection ratio'), ('35%', 'Average A/R reduction'),
                                 ('250+', 'Mental health practices served')]):
         stats.append(div([p(n, 'color: var(--DeepSkyBlue); font-size: 2.6rem; font-weight: 400; line-height: 1;', mobile='font-size: 2rem;'),
                           small(t, 'font-size: 14px;')],
-                         'width: 100%; display: flex; flex-direction: column; gap: 10px; padding: 4px 24px;' + ('' if k == 0 else ' border-left: 1px solid var(--LightSkyBlue);'),
+                         'width: 100%; display: flex; flex-direction: column; gap: 10px; padding: 14px 24px; border-radius: 14px; '
+                         'transition: transform .3s ease, box-shadow .3s ease, background .3s ease; '
+                         '&:hover { transform: scale(1.04); background: #fff; box-shadow: 0 16px 36px -14px rgba(3, 103, 161, .3); } '
+                         '&:hover p:first-child { color: var(--HealthGreen); } & p:first-child { transition: color .3s ease; }' +
+                         ('' if k == 0 else ' border-left: 1px solid rgba(3, 103, 161, .1);'),
                          tablet='border-left: 0; padding: 4px 8px;'))
     badges = div([div([icon(i, 'blue', 15), p(t, f'color: {INK}; font-size: 13px; font-weight: 500;')],
                       'width: auto; display: flex; flex-direction: row; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; '
@@ -189,10 +220,12 @@ def hero():
                  div([small('Based on MedCare MSO client data, 2024–2025.', 'font-size: 13px;'), badges],
                      'width: 100%; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; '
                      'border-top: 1px solid var(--LightSkyBlue);', tablet='flex-direction: column; text-align: center;')],
-                'width: 100%; display: flex; flex-direction: column; gap: 24px; padding: 34px 26px 22px; border-radius: 22px; background: var(--PureWhite); '
-                'box-shadow: 0 24px 60px rgba(3, 59, 92, 0.08); margin-top: 40px;')
+                'width: 100%; display: flex; flex-direction: column; gap: 24px; padding: 30px 34px 22px; border-radius: 24px; background: rgba(255, 255, 255, .62); '
+                'backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255, 255, 255, .85); '
+                'box-shadow: 0 0 0 1px rgba(3, 103, 161, .07), inset 0 1px 0 rgba(255, 255, 255, .9), 0 30px 60px -30px rgba(3, 59, 92, .25); margin-top: 40px;',
+                mobile='padding: 22px 14px;')
     return section([row([left, right], 64), trust],
-                   'background: linear-gradient(160deg, var(--LightGreenBackground) 0%, var(--AzureMist) 45%, var(--BackGround) 100%); gap: 30px;')
+                   HERO_BG + ' gap: 30px;')
 
 
 # ---------------------------------------------------------------- 2. pain points
@@ -217,10 +250,10 @@ def pain():
     bar = div([p('Not sure which of these is costing you the most?', f'color: {INK}; font-size: 1.1rem; font-weight: 500;'), btn('Find Out With a Free Audit')],
               'width: 100%; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 18px 18px 28px; '
               + CARD, tablet='flex-direction: column; text-align: center; padding: 22px;')
-    return section([head('Sound familiar?', 'Billing Problems That Cost Therapy Practices Every Month',
+    return section([head('Sound familiar?', 'Billing Problems That Cost<br>Therapy Practices Every Month',
                          'Billing for therapists is time-based and payer-sensitive. Most practices don\'t lose revenue because they see too few clients. '
                          'They lose it in the gap between the session and the payment.'),
-                    grid(cards, 3, 20), bar], 'background-color: var(--PureWhite); gap: 36px;')
+                    grid(cards, 3, 20), bar], SEC + ' gap: 36px;')
 
 
 # ---------------------------------------------------------------- 3. who we serve
@@ -250,10 +283,10 @@ def who():
                 other('IOP, PHP, residential or SUD programs', 'Behavioral Health Billing Services')],
                'width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: center;',
                tablet='grid-template-columns: minmax(0, 1fr);')
-    return section([head('Who we serve', 'Mental Health Billing Services for Every Type of Therapy Practice',
+    return section([head('Who we serve', 'Mental Health Billing Services for<br>Every Type of Therapy Practice',
                          'A solo telehealth counselor and a 20-clinician group practice need very different therapy billing services. '
                          'We assign a team that already knows yours.'), grid(cards, 3, 20), more],
-                   'background-color: var(--BackGround); gap: 36px;')
+                   SEC + ' gap: 36px;')
 
 
 # ---------------------------------------------------------------- 4. services
@@ -271,7 +304,8 @@ def services():
     stat = div([p('98.5%', 'color: var(--DeepSkyBlue); font-size: 2.2rem; font-weight: 400; line-height: 1; flex: 0 0 auto; width: auto;'),
                 small('of claims paid on first submission, so less of your money waits in A/R.', f'color: {INK};')],
                'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 16px; '
-               'background: linear-gradient(120deg, var(--PureWhite), var(--AzureMist)); border: 1px solid var(--LightSkyBlue);')
+               'background: linear-gradient(120deg, rgba(255, 255, 255, .7), rgba(234, 245, 255, .9)); border: 1px solid rgba(255, 255, 255, .85); '
+               'box-shadow: 0 0 0 1px rgba(3, 103, 161, .08); ' + HOVER)
     b = btn('Get a Free Billing Audit')
     add_css(b, 'align-self: flex-start;')
     add_css_bp(b, 'tablet', 'align-self: center;')
@@ -283,7 +317,7 @@ def services():
                  'width: 100%; height: 100%; display: flex; flex-direction: column; gap: 12px; padding: 22px; ' + CARD + HOVER)
              for ic, t, b_ in SERVICES]
     return section([row([left, div([grid(cards, 2, 16, 2, 1)], 'width: 58%;', tablet='width: 100%;')], 56, 'flex-start')],
-                   'background-color: var(--PureWhite);')
+                   SEC)
 
 
 # ---------------------------------------------------------------- 5. how it works
@@ -316,7 +350,9 @@ def how():
                 h('Document the Session', 'h3', f'color: {INK}; font-size: 1.6rem; font-weight: 400;'),
                 p('You record the service, with start and stop times.', BODY), note],
                'width: 50%; display: flex; flex-direction: column; gap: 14px; padding: 30px; border-radius: 22px; min-height: 420px; '
-               'background: linear-gradient(160deg, var(--LightGreenBackground), var(--PureWhite) 70%); border: 1px solid rgba(126, 177, 62, 0.3); ' + HOVER,
+               'background: radial-gradient(80% 60% at 100% 0%, rgba(198, 226, 190, .75), rgba(198, 226, 190, 0) 70%), rgba(241, 248, 236, .82); '
+               'backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255, 255, 255, .85); '
+               'box-shadow: 0 0 0 1px rgba(126, 176, 62, .2), 0 30px 60px -40px rgba(3, 59, 92, .3); ' + HOVER,
                tablet='width: 100%; min-height: 0;')
     items = []
     for n, t, s in STEPS:
@@ -348,7 +384,7 @@ def how():
              'background: var(--PureWhite); box-shadow: 0 10px 24px rgba(3, 59, 92, 0.08); text-align: center; & b { color: #4E7A1F; font-weight: 600; }')
     return section([head('The process', 'How Billing for Mental Health Services Works',
                          'Billing for mental health services follows the same six steps for every therapy session.'),
-                    row([left, right], 16, 'stretch'), foot], 'background-color: var(--AzureMist); gap: 32px;')
+                    row([left, right], 16, 'stretch'), foot], SEC + ' gap: 32px;')
 
 
 # ---------------------------------------------------------------- 6. CPT codes
@@ -389,7 +425,7 @@ def codes():
     side = col([tele, em, full], '35%', 14, tablet='width: 100%;')
     return section([head('Coding expertise', 'Mental Health CPT Codes We Bill Every Day',
                          'Therapy codes are time-based and payer-sensitive. These are the codes we bill most often, and what we check on each one.', center=False),
-                    row([table, side], 20, 'flex-start')], 'background-color: var(--PureWhite); align-items: flex-start; gap: 34px;',
+                    row([table, side], 20, 'flex-start')], SEC + ' align-items: flex-start; gap: 34px;',
                    tablet='align-items: center;')
 
 
@@ -429,9 +465,9 @@ def payers():
                        '#4E7A1F', 'var(--LightGreenBackground)',
                        'We confirm who manages each client\'s mental health benefits before the first claim. Billing Medicare? Read about '
                        '<a href="#">Medicare reimbursement for mental health</a>.')], 2, 16, 1, 1)
-    return section([head('Insurance payers', 'Insurance Payers We Bill for Mental Health Practices',
+    return section([head('Insurance payers', 'Insurance Payers We Bill<br>for Mental Health Practices',
                          'Commercial, government and behavioral health carve-out payers in all 50 states.'),
-                    grid(tiles, 6, 12, 3, 2), flows], 'background-color: var(--BackGround); gap: 32px;')
+                    grid(tiles, 6, 12, 3, 2), flows], SEC + ' gap: 32px;')
 
 
 # ---------------------------------------------------------------- 8. compliance
@@ -449,7 +485,7 @@ def compliance():
                   f'flex: 1 1 0; min-width: 0; color: {INK}; font-size: 14.5px; {LINKS}')],
                'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 16px; '
                'background: var(--AzureMist); border: 1px solid var(--LightSkyBlue);')
-    return section([head('Compliance', 'Mental Health Billing Compliance'), grid(cards, 4, 16, 2, 1), note], 'background-color: var(--PureWhite); gap: 32px;')
+    return section([head('Compliance', 'Mental Health Billing Compliance'), grid(cards, 4, 16, 2, 1), note], SEC + ' gap: 32px;')
 
 
 # ---------------------------------------------------------------- 9. switching
@@ -474,10 +510,14 @@ def switch():
                      'background: var(--PureWhite); border: 1px solid var(--LightSkyBlue);')
                  for t in ('No long-term contract', 'Cancel with 30 days\' notice', 'No change to your EHR')],
                 'width: 100%; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 10px;')
-    return section([head('Onboarding', 'Switching Your Billing Is Easier Than You Think',
-                         'Most practices worry that moving to a new mental health billing company will interrupt their cash flow. '
-                         'Our onboarding is built to prevent that.'), grid(cards, 4, 14, 2, 1), pills],
-                   'background: linear-gradient(150deg, var(--AzureMist) 0%, var(--PureWhite) 55%, var(--LightGreenBackground) 100%); gap: 32px;')
+    panel = div([head('Onboarding', 'Switching Your Billing Is Easier Than You Think',
+                      'Most practices worry that moving to a new mental health billing company will interrupt their cash flow. '
+                      'Our onboarding is built to prevent that.'), grid(cards, 4, 14, 2, 1), pills],
+                'width: 100%; display: flex; flex-direction: column; align-items: center; gap: 32px; padding: 72px 56px; overflow: hidden; ' + PANEL +
+                'background: radial-gradient(60% 80% at 0% 0%, rgba(156, 216, 246, .55), rgba(156, 216, 246, 0) 70%), '
+                'radial-gradient(55% 80% at 100% 100%, rgba(198, 226, 190, .6), rgba(198, 226, 190, 0) 70%), rgba(255, 255, 255, .55); '
+                'backdrop-filter: blur(20px) saturate(180%);', tablet='padding: 48px 28px;', mobile='padding: 36px 16px;')
+    return section([panel], SEC)
 
 
 # ---------------------------------------------------------------- 10. EHR
@@ -495,7 +535,7 @@ def ehr():
                      'There is no need to change systems. Our team works directly in your EHR and practice management software.', center=False), note],
                '48%', 22, tablet='width: 100%;')
     right = div([grid([logo_tile(f, a, 80) for f, a in EHRS], 3, 12, 3, 2)], 'width: 48%;', tablet='width: 100%;')
-    return section([row([left, right], 48)], 'background-color: var(--BackGround);')
+    return section([row([left, right], 48)], SEC)
 
 
 # ---------------------------------------------------------------- 11. pricing
@@ -521,7 +561,7 @@ def pricing():
     right = col([head('Pricing', 'Simple Pricing: You Pay Only When You Get Paid',
                       'When you outsource mental health billing to MedCare MSO, our mental health billing services cost 4–7% of what we collect for you. '
                       'One fee covers the full billing cycle.', center=False)] + feats, '50%', 12, tablet='width: 100%;')
-    return section([row([card, right], 48)], 'background-color: var(--PureWhite);')
+    return section([row([card, right], 48)], SEC)
 
 
 # ---------------------------------------------------------------- 12. comparison
@@ -557,7 +597,7 @@ def compare():
     table = div([hdr] + rows, 'width: 100%; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; ' + CARD)
     return section([head('Compare', 'In-House Billing vs. MedCare MSO',
                          'Here\'s how an in-house billing team compares with a dedicated mental health billing company.'), table],
-                   'background-color: var(--BackGround); gap: 32px;')
+                   SEC + ' gap: 32px;')
 
 
 # ---------------------------------------------------------------- 13. case study
@@ -602,7 +642,9 @@ def case():
     right = div([h3('Before vs. after 6 months')] + bars + [legend, quote],
                 'width: 46%; display: flex; flex-direction: column; gap: 16px; padding: 26px; border-radius: 22px; background: var(--PureWhite); '
                 'box-shadow: 0 30px 60px rgba(3, 59, 92, 0.12); ' + HOVER, tablet='width: 100%;')
-    return section([row([left, right], 48)], 'background: linear-gradient(150deg, var(--AzureMist) 0%, var(--PureWhite) 60%, var(--LightGreenBackground) 100%);')
+    return section([row([left, right], 48, css='padding: 64px 56px; ' + PANEL +
+                        'background: linear-gradient(100deg, rgba(230, 243, 252, .92) 0%, rgba(253, 252, 244, .9) 50%, rgba(240, 247, 228, .92) 100%);',
+                        tablet='flex-direction: column; gap: 36px; padding: 40px 24px;', mobile='padding: 28px 16px;')], SEC)
 
 
 # ---------------------------------------------------------------- 14. testimonials
@@ -623,7 +665,7 @@ def testimonials():
                       'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--LightSkyBlue);')],
                  'width: 100%; height: 100%; display: flex; flex-direction: column; gap: 14px; padding: 26px; ' + CARD + HOVER)
              for ini, n, s, q in TESTI]
-    return section([head('Client stories', 'What Mental Health Providers Say About Us'), grid(cards, 3, 18, 1, 1)], 'background-color: var(--PureWhite); gap: 32px;')
+    return section([head('Client stories', 'What Mental Health Providers Say About Us'), grid(cards, 3, 18, 1, 1)], SEC + ' gap: 32px;')
 
 
 # ---------------------------------------------------------------- 15. FAQ
@@ -671,7 +713,7 @@ def faq(CA):
     left = col([head('FAQ', 'Mental Health Billing FAQs', 'Answers to the questions therapists ask us most.', center=False), call], '34%', 22,
                'position: sticky; top: 110px;', tablet='width: 100%; position: static;')
     right = div([acc], 'width: 62%;', tablet='width: 100%;')
-    return section([row([left, right], 48, 'flex-start')], 'background-color: var(--BackGround);')
+    return section([row([left, right], 48, 'flex-start')], SEC)
 
 
 # ---------------------------------------------------------------- 16. final CTA + form
@@ -722,10 +764,9 @@ def audit(CA):
                     'width: 100%; display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 6px;')],
                'width: 46%; display: flex; flex-direction: column; gap: 6px; padding: 30px; border-radius: 22px; background: var(--PureWhite); '
                'box-shadow: 0 30px 60px rgba(3, 59, 92, 0.12);', tablet='width: 100%;', mobile='padding: 22px 18px;')
-    panel = row([left, card], 48, css='padding: 56px; border-radius: 28px; background: linear-gradient(150deg, var(--AzureMist) 0%, var(--PureWhite) 55%, '
-                                      'var(--LightGreenBackground) 100%); border: 1px solid var(--LightSkyBlue);',
+    panel = row([left, card], 48, css='padding: 64px; ' + PANEL + PANEL_GRAD,
                 mobile='padding: 26px 16px;')
-    return section([panel], 'background-color: var(--PureWhite);')
+    return section([panel], SEC)
 
 
 # ---------------------------------------------------------------- build
@@ -733,8 +774,10 @@ def build(ca):
     random.seed(5150)
     CA = {e['id']: copy.deepcopy(e) for e in ca}
     me.BTN['src'] = copy.deepcopy(find(CA['d4a5b2b'], '4f02ff5'))
-    page = [hero(), pain(), who(), services(), how(), codes(), payers(), compliance(), switch(), ehr(), pricing(), compare(), case(),
-            testimonials(), faq(CA), audit(CA)]
+    sections = [hero(), pain(), who(), services(), how(), codes(), payers(), compliance(), switch(), ehr(), pricing(), compare(), case(),
+                testimonials(), faq(CA), audit(CA)]
+    page = [div(sections, f'width: 100%; display: flex; flex-direction: column; gap: 0; padding: 0; position: relative; overflow: clip; background: {PAGE_BG};',
+                kind='e-flexbox')]
     out = json.loads(json.dumps(page))
     seen = set()
     for e in out:
