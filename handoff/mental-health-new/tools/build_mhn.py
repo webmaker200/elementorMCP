@@ -93,7 +93,7 @@ def check(text, css='', color='green', size=18, tcss=''):
 
 
 BTN_SHAPE = ('border-radius: 12px !important; height: 46px; overflow: hidden; padding: 0 8px 0 24px !important; font-size: 14px; font-weight: 500; '
-             'box-shadow: 0 10px 24px rgba(126, 176, 62, 0.28); & .btn-text { display: inline-block; overflow: hidden; vertical-align: middle; } ')
+             'box-shadow: 0 10px 24px rgba(126, 176, 62, 0.28); & .btn-text { line-height: 46px; } ')
 
 
 def btn(text, kind='green', arrow=True):
@@ -118,7 +118,7 @@ def phone_btn():
     b = me.btn('800-640-6409', LINK)
     add_css(b, f'display: inline-flex; align-items: center; gap: 10px; background: var(--PureWhite) !important; color: {INK} !important; '
                'border-radius: 12px !important; height: 46px; overflow: hidden; padding: 0 22px !important; font-size: 14px; font-weight: 500; '
-               '& .btn-text { display: inline-block; overflow: hidden; vertical-align: middle; } '
+               '& .btn-text { line-height: 46px; } '
                'border: 1px solid rgba(3, 103, 161, 0.08) !important; box-shadow: 0 6px 18px rgba(3, 59, 92, 0.10); transition: transform .3s ease, box-shadow .3s ease; '
                f'&::before {{ content: ""; width: 18px; height: 18px; background: url("{murl("mh-icon-phone-blue.webp")}") center / contain no-repeat; }} '
                '&:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(3, 103, 161, 0.18); }')
@@ -329,6 +329,9 @@ STEPS = [('01', 'Verify Eligibility', 'Coverage, copay, visit limits and authori
          ('06', 'Follow Up on Denials', 'Corrected and appealed so nothing is written off.')]
 
 
+LINE = ('&::before { content: ""; position: absolute; left: 26px; top: %dpx; bottom: -33px; width: 2px; background: rgba(255, 255, 255, 0.25); z-index: 0; } ')
+
+
 def how():
     def cell(lbl, val):
         return div([small(lbl, 'font-size: 12px;'), bold(val, 'font-size: 15px;')], 'width: 100%; display: flex; flex-direction: column; gap: 2px; padding: 12px 14px;')
@@ -358,25 +361,25 @@ def how():
     for n, t, s in STEPS:
         if s is None:
             items.append(div([p(n, 'width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%; background: var(--HealthGreen); color: #fff; font-size: 12px; '
-                                   'font-weight: 700; display: flex; align-items: center; justify-content: center;'),
+                                   'font-weight: 700; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1;'),
                               p(t, 'flex: 1 1 0; min-width: 0; color: rgba(255, 255, 255, 0.9); font-size: 15px;'),
                               p('← Your part', 'width: auto; color: #4E7A1F; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #fff;')],
                              'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 14px; padding: 12px; border-radius: 12px; '
-                             'border: 1px dashed rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.08);'))
+                             'border: 1px dashed rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.08); position: relative; ' + (LINE % 28 if n != STEPS[-1][0] else '')))
         else:
             items.append(div([p(n, 'width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%; background: #fff; color: var(--DeepSkyBlue); font-size: 12px; '
-                                   'font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2);'),
+                                   'font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2); position: relative; z-index: 1;'),
                               div([h(t, 'h3', 'color: #fff; font-size: 1.05rem; font-weight: 500;'),
                                    p(s, 'color: rgba(255, 255, 255, 0.82); font-size: 13.5px; line-height: 1.55;')],
                                   'flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 3px;')],
-                             'width: 100%; display: flex; flex-direction: row; align-items: flex-start; gap: 14px; padding: 4px 12px;'))
+                             'width: 100%; display: flex; flex-direction: row; align-items: flex-start; gap: 14px; padding: 4px 12px; position: relative; '
+                             + (LINE % 19 if n != STEPS[-1][0] else '')))
     right = div([div([p('<span></span>We handle', 'width: auto; color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; '
                                                               'padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.4); '
                                                               '& span { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #fff; margin-right: 6px; vertical-align: middle; }'),
                       p('MedCare MSO', f'width: auto; color: rgba(255, 255, 255, 0.75); {LABEL}')],
                      'width: 100%; display: flex; flex-direction: row; justify-content: space-between; align-items: center;'),
-                 div(items, 'width: 100%; display: flex; flex-direction: column; gap: 14px; position: relative; '
-                            '&::before { content: ""; position: absolute; left: 26px; top: 16px; bottom: 16px; width: 2px; background: rgba(255, 255, 255, 0.25); }')],
+                 div(items, 'width: 100%; display: flex; flex-direction: column; gap: 14px; position: relative;')],
                 'width: 50%; display: flex; flex-direction: column; gap: 20px; padding: 28px; border-radius: 22px; '
                 f'background: {GRAD_BLUE}; box-shadow: 0 30px 60px rgba(3, 59, 92, 0.2); ' + HOVER, tablet='width: 100%;')
     foot = p('With MedCare MSO, <b>you only handle step two.</b> We handle the rest.',
@@ -422,7 +425,7 @@ def codes():
     full = div([div([icon('doc', 'blue', 18), bold('Full code list')], 'display: flex; flex-direction: row; align-items: center; gap: 8px; width: 100%;'),
                 p('Read our <a href="#">complete guide to CPT codes for mental health</a>.', BODY + ' font-size: 14px;')],
                'width: 100%; display: flex; flex-direction: column; gap: 8px; padding: 20px; ' + CARD + HOVER)
-    side = col([tele, em, full], '35%', 14, tablet='width: 100%;')
+    side = col([tele, em, full], '35%', 14, 'position: sticky; top: 110px;', tablet='width: 100%; position: static;')
     return section([head('Coding expertise', 'Mental Health CPT Codes We Bill Every Day',
                          'Therapy codes are time-based and payer-sensitive. These are the codes we bill most often, and what we check on each one.', center=False),
                     row([table, side], 20, 'flex-start')], SEC + ' align-items: flex-start; gap: 34px;',
@@ -740,7 +743,7 @@ def audit(CA):
               'button_background_color': '#7EB13E', 'label_color': '#14212B',
               'button_border_radius': {'unit': 'px', 'top': '12', 'right': '12', 'bottom': '12', 'left': '12', 'isLinked': True},
               'column_gap': {'unit': 'px', 'size': 14, 'sizes': []}, 'row_gap': {'unit': 'px', 'size': 16, 'sizes': []},
-              'label_typography_font_weight': '500',
+              'label_typography_font_weight': '500', 'label_spacing': {'unit': 'px', 'size': 8, 'sizes': []},
               '_padding': {'unit': 'px', 'top': '0', 'right': '0', 'bottom': '0', 'left': '0', 'isLinked': True}})
     s.get('__globals__', {}).pop('button_background_color', None)
     s.get('__globals__', {}).pop('field_border_color', None)
