@@ -211,7 +211,7 @@ def medicaid_section():
                 mobile='padding: 20px 14px;')
     end = div([check_dot('var(--HealthGreen)', 32), p(MD_END, f'flex: 1 1 0; min-width: 0; color: {NAVY}; font-size: 1.05rem; font-weight: 600; line-height: 1.55;')],
               'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 16px; padding-top: 22px; border-top: 2px solid var(--HealthGreen);')
-    return section([head(MD_H), grid, clock, end], 'background-color: var(--PureWhite);')
+    return section([head(MD_H), grid, clock, end, cta_strip(CTA_H, CTA_P, CTA_BTN)], 'background-color: var(--PureWhite);')
 
 
 def cta_section():
@@ -246,20 +246,31 @@ def sr_section():
                tablet_extra='grid-template-columns: repeat(3, minmax(0, 1fr));', tablet='grid-template-columns: repeat(2, minmax(0, 1fr));',
                mobile_extra='grid-template-columns: minmax(0, 1fr);')
     end = div([check_dot('var(--HealthGreen)', 32), p(SR_END, f'flex: 1 1 0; min-width: 0; color: {NAVY}; font-size: 1.05rem; font-weight: 600; line-height: 1.55;')],
-              'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 16px; padding: 20px 24px; border-radius: 16px; background: var(--AzureMist);')
-    return section([top, grid, end], 'background-color: var(--PureWhite);')
+              'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 16px; padding: 20px 24px; border-radius: 16px; background: var(--PureWhite);')
+    return section([top, grid, end], 'background-color: var(--AzureMist);')
 
 
 def pehp_section():
-    cards = [div([me.icon_tile(icon, 'var(--DeepSkyBlue)', 52),
-                  div([p(badge, 'color: var(--DeepSkyBlue); font-size: 1.6rem; font-weight: 700; line-height: 1.1;'), small(t)],
-                      'flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px;')],
-                 'width: 100%; display: flex; flex-direction: row; align-items: flex-start; gap: 18px; padding: 28px; border-radius: 20px; background: var(--AzureMist); '
-                 'border-left: 5px solid var(--DeepSkyBlue); ' + HOVER, mobile_extra='flex-direction: column;', mobile='padding: 22px 18px;')
-             for badge, t, icon in PEHP]
-    grid = div(cards, 'width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch;',
-               tablet='grid-template-columns: minmax(0, 1fr);')
-    return section([head(PE_H, PE_P), grid, intro(PE_END, 'width: 80%; text-align: center;')], 'background-color: var(--PureWhite);')
+    rules = []
+    for k, (badge, t, icon) in enumerate(PEHP):
+        rules.append(div([me.icon_tile(icon, 'rgba(255, 255, 255, 0.14)', 52),
+                          div([p(badge, 'color: #A8D46F; font-size: 1.7rem; font-weight: 700; line-height: 1.1;'),
+                               p(t, 'color: rgba(255, 255, 255, 0.88); font-size: 15px; line-height: 1.65;')],
+                              'flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px;')],
+                         'width: 100%; display: flex; flex-direction: row; align-items: flex-start; gap: 18px; padding: 24px 0;'
+                         + ('' if k == 0 else ' border-top: 1px solid rgba(255, 255, 255, 0.16);'),
+                         mobile_extra='flex-direction: column; gap: 12px;'))
+    panel = div(rules, f'width: 44%; display: flex; flex-direction: column; padding: 14px 34px; border-radius: 22px; '
+                       f'background: linear-gradient(135deg, var(--DeepSkyBlue) 0%, {NAVY} 100%); box-shadow: 0 18px 40px rgba(3, 103, 161, 0.22); ' + HOVER,
+                tablet='width: 100%;', mobile='padding: 8px 22px;')
+    end = div([check_dot('var(--HealthGreen)', 32), p(PE_END, f'flex: 1 1 0; min-width: 0; color: {NAVY}; font-size: 15.5px; font-weight: 500; line-height: 1.65;')],
+              'width: 100%; display: flex; flex-direction: row; align-items: flex-start; gap: 14px; padding: 20px 22px; border-radius: 16px; '
+              'background: var(--AzureMist); border-left: 4px solid var(--HealthGreen);')
+    text = div([wy.h2(PE_H, 'text-align: start;', tablet='text-align: center;'), body(PE_P, tablet='text-align: center;'), end],
+               'width: 52%; display: flex; flex-direction: column; gap: 20px;', tablet='width: 100%;')
+    row = div([text, panel], 'width: 100%; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 48px;',
+              tablet='flex-direction: column; gap: 28px;')
+    return section([row], 'background-color: var(--PureWhite);')
 
 
 def wc_section():
@@ -274,13 +285,15 @@ def wc_section():
                          tablet='&::after { display: none; }'))
     flow = div(steps, 'width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px;',
                tablet='grid-template-columns: repeat(2, minmax(0, 1fr));', mobile_extra='grid-template-columns: minmax(0, 1fr);')
-    return section([head(WC_H, WC_P), flow], 'background-color: var(--LightGreenBackground);')
+    return section([head(WC_H), intro(WC_P, 'width: 100%; text-align: center;', tablet='width: 100%;'), flow], 'background-color: var(--LightGreenBackground);')
 
 
 def changes_section():
     cards = []
     for k, (t, b, icon, badge) in enumerate(CHANGES):
         bgc, accent = me.PASTEL[k % 3]
+        if k == 0:
+            bgc = 'var(--PureWhite)'
         cards.append(div([div([me.icon_tile(icon, accent, 50), p(badge, f'width: auto; color: {accent}; font-size: 1.3rem; font-weight: 700;')],
                               'width: 100%; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px;'),
                           h(t, 'h3', f'color: {NAVY}; font-size: 1.2rem; font-weight: 600; line-height: 1.35;'), small(b)],
@@ -331,7 +344,7 @@ def build(ca, tx):
     faq['elements'].append({'id': nid(), 'elType': 'widget', 'widgetType': 'html', 'isInner': False, 'elements': [],
                             'settings': {'html': LINK_JS.replace('ma-links', 'ut-links'), '_css_classes': 'ut-links'}})
 
-    page = [hero, kpi_section(), glance_section(), medicaid_section(), cta_section(), sr_section(), spec, pehp_section(), wc_section(), ehr,
+    page = [hero, kpi_section(), glance_section(), medicaid_section(), sr_section(), spec, pehp_section(), wc_section(), ehr,
             changes_section(), CA['5f5a6aed'], faq]
     out = json.loads(re.sub(r'utm_source=[a-z0-9-]+', 'utm_source=' + SLUG, json.dumps(page)))
     seen = set()
