@@ -22,7 +22,7 @@ import copy, json, os, random, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 for d in ('healus', 'south-carolina', 'new-york', 'massachusetts', 'maine', 'new-hampshire', 'vermont', 'idaho'):
     sys.path.insert(0, os.path.join(HERE, '..', '..', d, 'tools'))
-from build_sc import add_css, find, nid, regen_ids, set_text, walk  # noqa: E402
+from build_sc import add_css, find, nid, raw, regen_ids, set_text, walk  # noqa: E402
 from build_ny import HOVER, LABEL, NAVY, TEXT, add_css_bp, div, h, intro, p, section, stroke_icon  # noqa: E402
 from build_ma import LINK_JS, h2  # noqa: E402
 import build_me as me  # noqa: E402
@@ -340,10 +340,10 @@ def cta_strip(title, text, label, dark=True):
                f'border-radius: 20px; {bg} ' + HOVER, tablet='flex-direction: column; gap: 18px; text-align: center;', mobile='padding: 24px 20px;')
 
 
-def head(title, text=None, align='center'):
+def head(title, text=None, align='center', wide=False):
     kids = [h2(title, f'text-align: {align};', tablet='text-align: center;')]
     if text:
-        kids.append(intro(text, f'width: {"80%" if align == "center" else "100%"}; text-align: {align}; ' + LINKS))
+        kids.append(intro(text, f'width: {"80%" if align == "center" and not wide else "100%"}; text-align: {align}; ' + LINKS))
     return div(kids, f'width: 100%; display: flex; flex-direction: column; align-items: {"center" if align == "center" else "flex-start"}; gap: 14px;',
                tablet='align-items: center;')
 
@@ -387,24 +387,33 @@ def reval_section():
     return section([head(RV_H, RV_P), tbl, npi, cta_strip(*CTA2, dark=False)], 'background-color: var(--PureWhite);')
 
 
+D60_COLORS = ['#3D8FC4', '#0367A1', '#13314F', '#7EB13E']
+D60_ICONS = ['id', 'shield', 'send', 'doc']
+
+
 def days_section():
-    steps = []
+    cols = []
+    n = len(D60)
     for k, (d, t, b) in enumerate(D60):
-        last = k == len(D60) - 1
-        c = 'var(--HealthGreen)' if last else 'var(--DeepSkyBlue)'
-        steps.append(div([
-            div([p(str(k + 1), 'color: var(--PureWhite); font-size: 1.05rem; font-weight: 700;')],
-                f'width: 48px; height: 48px; border-radius: 50%; background: {c}; display: flex; align-items: center; justify-content: center; '
-                'box-shadow: 0 0 0 6px var(--AzureMist); position: relative; z-index: 1;'),
-            div([pill(d, 'var(--PureWhite)', c), sub_h(t), small(b, 'font-size: 14.5px;')],
-                'width: 100%; flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px; padding: 24px 22px; border-radius: 18px; background: var(--PureWhite); '
-                f'border-top: 4px solid {c}; box-shadow: 0 10px 26px rgba(15, 45, 78, 0.06); ' + HOVER),
-        ], 'width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 18px;'))
-    track = div(steps, 'width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; position: relative; align-items: stretch; '
-                       '&::before { content: ""; position: absolute; left: 24px; right: calc(25% - 40px); top: 23px; height: 2px; background: var(--SkyBlue); }',
-                tablet='grid-template-columns: repeat(2, minmax(0, 1fr)); &::before { display: none; }',
-                mobile_extra='grid-template-columns: minmax(0, 1fr);')
-    return section([head(D60_H, D60_P), track], 'background-color: var(--AzureMist);')
+        c = D60_COLORS[k]
+        clip = (f'polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%)' if k == 0 else
+                f'polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%, 18px 50%)') if k < n - 1 else \
+               'polygon(0 0, 100% 0, 100% 100%, 0 100%, 18px 50%)'
+        chev = div([p(f'0{k + 1}', 'width: auto; color: rgba(255, 255, 255, 0.7); font-size: 12px; font-weight: 700; letter-spacing: .08em;'),
+                    p(d, 'width: auto; color: var(--PureWhite); font-size: 1.15rem; font-weight: 700; white-space: nowrap;')],
+                   f'width: {"100%" if k == n - 1 else "calc(100% + 14px)"}; height: 64px; display: flex; flex-direction: row; align-items: center; '
+                   f'justify-content: center; gap: 10px; background: {c}; clip-path: {clip}; position: relative; z-index: {n - k};',
+                   tablet='width: 100%; margin-right: 0; clip-path: none; border-radius: 14px;')
+        card = div([div([me.icon_tile(IC[D60_ICONS[k]], c, 46), sub_h(t)], 'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 14px;'),
+                    small(b, 'font-size: 14.5px;')],
+                   'width: 100%; flex: 1 1 auto; display: flex; flex-direction: column; gap: 14px; padding: 26px 22px; border-radius: 18px; background: var(--PureWhite); '
+                   f'box-shadow: 0 12px 30px rgba(15, 45, 78, 0.07); position: relative; '
+                   f'&::before {{ content: ""; position: absolute; top: -8px; left: 50%; width: 16px; height: 16px; background: var(--PureWhite); '
+                   f'transform: translateX(-50%) rotate(45deg); border-radius: 3px; }} ' + HOVER)
+        cols.append(div([chev, card], 'width: 100%; display: flex; flex-direction: column; gap: 22px;'))
+    strip = div(cols, 'width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 14px; row-gap: 32px; align-items: stretch;',
+                tablet='grid-template-columns: repeat(2, minmax(0, 1fr));', mobile_extra='grid-template-columns: minmax(0, 1fr);')
+    return section([head(D60_H, D60_P, wide=True), strip], 'background-color: var(--AzureMist);')
 
 
 def wc_section():
@@ -451,7 +460,7 @@ def gold_section():
     bc = div([me.icon_tile(IC['shield'], 'var(--DeepSkyBlue)', 52), sub_h(BC_H), small(BC_P1), small(BC_P2)], card, mobile='padding: 24px 20px;')
     grid = div([earn, bc], 'width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch;',
                tablet='grid-template-columns: minmax(0, 1fr);')
-    top = div([head(GC_H, GC_P1), intro(GC_P2, 'width: 80%; text-align: center;')], 'width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px;')
+    top = div([head(GC_H, GC_P1, wide=True), intro(GC_P2, 'width: 100%; text-align: center;')], 'width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px;')
     return section([top, tiles, grid, cta_strip(*CTA3)], 'background-color: var(--LightGreenBackground);')
 
 
@@ -512,18 +521,43 @@ def rural_section():
               'background: var(--AzureMist); border: 1px dashed var(--SkyBlue); ' + HOVER)
     grid = div(cards + [ask], 'width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch;',
                tablet='grid-template-columns: repeat(2, minmax(0, 1fr));', mobile_extra='grid-template-columns: minmax(0, 1fr);')
-    return section([head(RU_H, RU_P), grid], 'background-color: var(--PureWhite);')
+    return section([head(RU_H, RU_P, wide=True), grid], 'background-color: var(--PureWhite);')
 
 
-def counties_section():
-    pin = stroke_icon(IC['pin'], '#0367A1')
-    chips = [p(c, f'width: auto; color: {NAVY}; font-size: 14.5px; font-weight: 500; padding: 10px 18px 10px 38px; border-radius: 999px; background: var(--PureWhite); '
-                  f'border: 1px solid var(--PastelGreen); position: relative; transition: transform .3s ease, box-shadow .3s ease, background .3s ease; '
-                  f'&::before {{ content: ""; position: absolute; left: 14px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); '
-                  f'background: {pin} center / contain no-repeat; }} '
-                  '&:hover { transform: scale(1.04); box-shadow: 0 10px 24px rgba(3, 103, 161, 0.14); }') for c in COUNTIES]
-    wrap = div(chips, 'width: 100%; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 12px;')
-    return section([head(CO_H, CO_P), wrap], 'background-color: var(--LightGreenBackground);')
+# placeholder photos (existing Kentucky / South Carolina city photos, as on Alaska / New Hampshire) until Wyoming county photos are uploaded
+CITY_IMG = [411415, 411416, 411417, 411418, 411419, 411420, 411421, 411422, 411423, 411424, 411379, 411380, 411381, 411382, 411383, 411384]
+
+
+def counties_section(ca_sec):
+    """California photo-card city grid (245b176), as on New Hampshire / Alaska / Kentucky."""
+    sec = ca_sec
+    set_text(find(sec, '226f454'), re.sub(r'</?span>', '', CO_H))
+    set_text(find(sec, '52b0c66'), CO_P)
+    grid = find(sec, '1293631')
+    tpl = grid['elements'][0]
+    cards = []
+    for k, place in enumerate(COUNTIES):
+        card = copy.deepcopy(tpl)
+        img, label = card['elements']
+        label['settings']['paragraph']['value'] = place
+        src = img['settings']['image']['value']['src']['value']
+        src['id']['value'] = CITY_IMG[k % len(CITY_IMG)]
+        src['alt'] = {'$$type': 'string', 'value': f'{place} County, Wyoming'}
+        add_css(card, 'flex: 0 0 auto; width: calc(16.666% - 17px); justify-content: flex-start; ' + HOVER)
+        add_css(label, 'text-align: center;')
+        sid = f"e-{img['id']}-{nid()}"
+        img['styles'] = {sid: {'id': sid, 'label': 'local', 'type': 'class', 'variants': [{'meta': {'breakpoint': 'desktop', 'state': None}, 'props': {},
+                               'custom_css': raw('width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover;')}]}}
+        img['settings']['classes'] = {'$$type': 'classes', 'value': [sid]}
+        add_css_bp(card, 'tablet_extra', 'width: calc(25% - 15px);')
+        add_css_bp(card, 'tablet', 'width: calc(33.333% - 14px);')
+        add_css_bp(card, 'mobile_extra', 'width: calc(50% - 8px);')
+        cards.append(card)
+    grid['elements'] = cards
+    add_css(grid, 'display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; width: 100%;')
+    add_css_bp(grid, 'mobile', 'gap: 16px;')
+    add_css(sec, 'background-color: var(--LightGreenBackground);')
+    return sec
 
 
 def end_section():
@@ -555,9 +589,7 @@ def build(ca, tx):
     ehr = TX['57e694b']
     find(ehr, 'ec88f6c')['settings']['slides_to_show'] = '5'
     set_text(find(ehr, 'a9838b4'), f'EHR Flexible Billing Solutions in {STATE}')
-    add_css(ehr, 'background-color: var(--DeepSkyBlue); & .elementor-swiper-button { color: var(--PureWhite) !important; } '
-                 '& .elementor-swiper-button svg { fill: var(--PureWhite) !important; }')
-    add_css(find(ehr, 'a9838b4'), 'color: var(--PureWhite);')
+    add_css(ehr, 'background-color: var(--AzureMist);')   # light blue: the photo county section above is blue
 
     CA['5f5a6aed']['settings'].update({'background_background': 'classic', 'background_color': '#FFFFFF'})
     faq = CA['d303d44']
@@ -575,7 +607,7 @@ def build(ca, tx):
                             'settings': {'html': LINK_JS.replace('ma-links', 'wy-links'), '_css_classes': 'wy-links'}})
 
     page = [hero, portals_section(), reval_section(), days_section(), wc_section(), gold_section(), report_section(), payers_section(),
-            services_section(), rural_section(), counties_section(), ehr, CA['5f5a6aed'], faq, end_section()]
+            services_section(), rural_section(), counties_section(CA['245b176']), ehr, CA['5f5a6aed'], faq, end_section()]
     out = json.loads(re.sub(r'utm_source=[a-z0-9-]+', 'utm_source=' + SLUG, json.dumps(page)))
     seen = set()
     for e in out:
