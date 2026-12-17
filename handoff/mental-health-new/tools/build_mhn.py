@@ -162,7 +162,7 @@ def h3(text, css='', **bp):
 
 
 # ---------------------------------------------------------------- 1. hero + trust bar
-def hero():
+def hero(CA):
     left = col([
         pill('Mental Health Billing Services', dot=True, center=False),
         h('Mental Health Billing Services for <span>Therapists, Psychologists &amp; Group Practices</span>', 'h1',
@@ -180,25 +180,11 @@ def hero():
         small('Free review of your last 90 days of claims · No commitment', 'font-size: 13px;', ),
     ], '50%', gap=20, tablet='width: 100%; align-items: center;')
 
-    def badge(ic, color, bg, title, sub, pos):
-        return div([tile(ic, color, bg, 36, 18, '10px'), div([bold(title, 'font-size: 14px;'), small(sub, 'font-size: 12.5px;')],
-                                                             'display: flex; flex-direction: column; gap: 1px; width: auto;')],
-                   f'position: absolute; {pos} width: auto; display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 14px 18px 14px 14px; '
-                   'border-radius: 16px; background: rgba(255, 255, 255, .84); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); '
-                   'border: 1px solid rgba(255, 255, 255, .8); box-shadow: 0 0 0 1px rgba(3, 103, 161, .08), 0 20px 40px -16px rgba(3, 59, 92, .28); z-index: 2; cursor: default; '
-                   'transition: scale .3s ease, box-shadow .3s ease, background .3s ease; '
-                   '&:hover { scale: 1.06; background: #fff; animation-play-state: paused; box-shadow: 0 0 0 1px rgba(3, 103, 161, .16), 0 26px 50px -14px rgba(3, 103, 161, .35); } '
-                   'animation: mhfloat 5s ease-in-out infinite; @keyframes mhfloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }',
-                   mobile_extra='display: none;')
-    photo = image(mid('mh-hero-therapist-billing.webp'), 'mental health billing services for therapists', ())
-    frame = div([photo], 'width: 100%; aspect-ratio: 1.1 / 1; padding: 10px; border-radius: 26px; background: var(--PureWhite); '
-                         '& img { width: 100% !important; height: 100% !important; object-fit: cover; object-position: 50% 40%; border-radius: 18px; display: block; } '
-                         'box-shadow: 0 30px 60px rgba(3, 59, 92, 0.12);')
-    right = div([frame,
-                 badge('check', 'green', 'var(--LightGreenBackground)', 'Claim paid', '90837 · Optum · $148.20', 'top: 0; left: -28px;'),
-                 badge('id', 'blue', 'var(--AzureMist)', 'Credentialing approved', 'Aetna panel · LPC', 'bottom: 120px; right: -24px;'),
-                 badge('clock', 'blue', 'var(--AzureMist)', 'Submitted same day', '14 sessions today', 'bottom: 0; left: 48px;')],
-                'width: 44%; position: relative; padding: 28px 0 28px 24px;', tablet='width: 80%;', mobile_extra='width: 100%;')
+    form = audit_form(CA, 'hero_', 'Mental Health Hero Audit', 'Mental Health New - Hero Free Audit Request')
+    right = form_card(form, 'Get your free billing audit',
+                      'width: 44%; background: rgba(255, 255, 255, .9); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); '
+                      'border: 1px solid rgba(255, 255, 255, .85); box-shadow: 0 0 0 1px rgba(3, 103, 161, .07), 0 30px 60px -24px rgba(3, 59, 92, .28);',
+                      tablet='width: 80%;', mobile_extra='width: 100%;')
 
     stats = []
     for k, (n, t) in enumerate([('98.5%', 'First-pass clean claims'), ('96%', 'Collection ratio'), ('35%', 'Average A/R reduction'),
@@ -720,14 +706,14 @@ def faq(CA):
 
 
 # ---------------------------------------------------------------- 16. final CTA + form
-def audit(CA):
+def audit_form(CA, prefix='', form_name='Mental Health Free Audit', subject='Mental Health New - Free Audit Request'):
     form = copy.deepcopy(find(CA['d8ac86e'], '91506d6'))
     s = form['settings']
     tpl = s['form_fields'][0]
 
     def fld(fid, label, ftype='text', width='50', req=True, ph='', **extra):
         f = copy.deepcopy(tpl)
-        f.update({'_id': nid(), 'custom_id': fid, 'field_type': ftype, 'field_label': label, 'width': width, 'required': 'true' if req else '',
+        f.update({'_id': nid(), 'custom_id': prefix + fid, 'field_type': ftype, 'field_label': label, 'width': width, 'required': 'true' if req else '',
                   'placeholder': ph, 'dynamic': {'active': False}})
         f.update(extra)
         return f
@@ -736,7 +722,7 @@ def audit(CA):
                             field_options='Select your practice type|\nPsychologist\nLPC / LMHC\nLCSW\nLMFT\nGroup practice\nOther'),
                         fld('phone', 'Phone', 'tel', ph='(555) 000-0000'), fld('email', 'Email', 'email', ph='you@practice.com'),
                         fld('message', 'Message (optional)', 'textarea', '100', False, 'Tell us about your biggest billing challenge', rows='3')]
-    s.update({'button_text': 'Request My Free Audit', 'button_width': '100', 'form_name': 'Mental Health Free Audit',
+    s.update({'button_text': 'Request My Free Audit', 'button_width': '100', 'form_name': form_name,
               'field_background_color': '#F4F8FB', 'field_border_color': '#E8EFF4',
               'field_border_width': {'unit': 'px', 'top': '1', 'right': '1', 'bottom': '1', 'left': '1', 'isLinked': True},
               'field_border_radius': {'unit': 'px', 'top': '10', 'right': '10', 'bottom': '10', 'left': '10', 'isLinked': True},
@@ -747,7 +733,21 @@ def audit(CA):
               '_padding': {'unit': 'px', 'top': '0', 'right': '0', 'bottom': '0', 'left': '0', 'isLinked': True}})
     s.get('__globals__', {}).pop('button_background_color', None)
     s.get('__globals__', {}).pop('field_border_color', None)
-    s['email_subject'] = 'Mental Health New - Free Audit Request'
+    s['email_subject'] = subject
+    return form
+
+
+def form_card(form, title='Request your free audit', css='', **bp):
+    return div([h(title, 'h3', f'color: {INK}; font-size: 1.4rem; font-weight: 500;'),
+                small('A billing specialist will contact you within 1 business day.', 'margin-bottom: 8px;'), form,
+                div([icon('lock', 'blue', 13), small('HIPAA-secure. We never share your information.', 'width: auto; font-size: 12.5px;')],
+                    'width: 100%; display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 6px;')],
+               'display: flex; flex-direction: column; gap: 6px; padding: 30px; border-radius: 22px; background: var(--PureWhite); '
+               'box-shadow: 0 30px 60px rgba(3, 59, 92, 0.12); ' + css, mobile='padding: 22px 18px;', **bp)
+
+
+def audit(CA):
+    form = audit_form(CA)
     left = col([pill('Free billing audit', center=False),
                 h2('Get a Free Mental Health Billing Audit', 'text-align: start;', tablet='text-align: center;'),
                 p('We\'ll review your last 90 days of claims, denials and collections and show you exactly where revenue is being lost, and how our mental health '
@@ -761,12 +761,7 @@ def audit(CA):
                          'width: auto; display: flex; flex-direction: column; gap: 0;')],
                     'width: auto; display: flex; flex-direction: row; align-items: center; gap: 12px; & > div:first-child { box-shadow: 0 0 0 6px rgba(126, 177, 62, 0.18); }')],
                '48%', 20, tablet='width: 100%; align-items: center;')
-    card = div([h('Request your free audit', 'h3', f'color: {INK}; font-size: 1.4rem; font-weight: 500;'),
-                small('A billing specialist will contact you within 1 business day.', 'margin-bottom: 8px;'), form,
-                div([icon('lock', 'blue', 13), small('HIPAA-secure. We never share your information.', 'width: auto; font-size: 12.5px;')],
-                    'width: 100%; display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 6px;')],
-               'width: 46%; display: flex; flex-direction: column; gap: 6px; padding: 30px; border-radius: 22px; background: var(--PureWhite); '
-               'box-shadow: 0 30px 60px rgba(3, 59, 92, 0.12);', tablet='width: 100%;', mobile='padding: 22px 18px;')
+    card = form_card(form, css='width: 46%;', tablet='width: 100%;')
     panel = row([left, card], 48, css='padding: 64px; ' + PANEL + PANEL_GRAD,
                 mobile='padding: 26px 16px;')
     return section([panel], SEC)
@@ -777,7 +772,7 @@ def build(ca):
     random.seed(5150)
     CA = {e['id']: copy.deepcopy(e) for e in ca}
     me.BTN['src'] = copy.deepcopy(find(CA['d4a5b2b'], '4f02ff5'))
-    sections = [hero(), pain(), who(), services(), how(), codes(), payers(), compliance(), switch(), ehr(), pricing(), compare(), case(),
+    sections = [hero(CA), pain(), who(), services(), how(), codes(), payers(), compliance(), switch(), ehr(), pricing(), compare(), case(),
                 testimonials(), faq(CA), audit(CA)]
     page = [div(sections, f'width: 100%; display: flex; flex-direction: column; gap: 0; padding: 0; position: relative; overflow: clip; background: {PAGE_BG};',
                 kind='e-flexbox')]
