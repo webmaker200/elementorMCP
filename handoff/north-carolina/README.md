@@ -8,7 +8,7 @@ Changes doc: "Medical Billing Services in North Carolina - Changes" (Google Doc 
 
 | # | Section | Background |
 |---|---------|------------|
-| 1 | Hero: California d8ac86e layout with NC copy (H1 + 5 points with their own icons) and NC form card copy; form button "Submit Now" | photo overlay |
+| 1 | Hero: California d8ac86e layout with NC copy (H1 + 5 points with plain green checks) and NC form card copy; form button "Submit Now" | photo overlay |
 | 2 | What Makes Us the Top Medical Billing Company in North Carolina? (6 KPI cards + "Ready to Grow Revenue" CTA, Request a Demo) | PureWhite |
 | 3 | Why North Carolina Providers Must Outsource Their Billing? (copy + Key Problems cards, illustration 399943) | AzureMist |
 | 4 | How MedCare MSO Actually Helps North Carolina Providers? (illustration 399944, copy + 4 solution checks) | PureWhite |
@@ -18,7 +18,7 @@ Changes doc: "Medical Billing Services in North Carolina - Changes" (Google Doc 
 | 8 | Our Specialties (California ce0a3b8; same 10 specialties and links as live) | PureWhite |
 | 9 | Why North Carolina Providers Choose Us? (copy + 4 feature cards, icons 399945-399948) | LightGreenBackground |
 | 10 | EHR-Compatible Billing Solutions for North Carolina Providers (Texas 57e694b) | DeepSkyBlue |
-| 11 | We Cover Every Specialty with 1200+ Certified Experts (copy, photo 412388 bottom-aligned, no bottom padding) | AzureMist |
+| 11 | We Cover Every Specialty with 1200+ Certified Experts (copy, photo 412388 bottom-aligned, no bottom padding) | PureWhite |
 | 12 | A Medical Billing Company in North Carolina From the Mountains to the Coast (California city grid 245b176; 8 region cards with pin + cities, no photos yet) | photo overlay (blue) |
 | 13 | Switching to Our Medical Billing Services North Carolina Practices Trust (live Maryland layout, illustration 412752, 3 steps) | AzureMist |
 | 14 | Testimonials | PureWhite |

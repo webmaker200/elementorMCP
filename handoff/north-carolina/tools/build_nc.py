@@ -38,6 +38,7 @@ LINKS, ALL_BP = wy.LINKS, wy.ALL_BP
 small, white, check_dot = nh.small, nh.white, nh.check_dot
 body, sub_h, head, IC = wy.body, wy.sub_h, wy.head, wy.IC
 RED = '#C0392B'
+CHECK = wy.stroke_icon("<path d='M4 12.5l5 5L20 6.5'/>", '#7EB13E')     # plain green check for the hero list
 
 
 def a(href, t):
@@ -49,7 +50,6 @@ HERO_H = 'Medical Billing Services North Carolina'
 HERO_LIST = ['NC Medicaid, Medicare, and commercial payer billing expertise', 'NC-compliant CPT, ICD-10, HCPCS coding with audit-ready accuracy',
              'Clean-claim submission aligned with North Carolina payer rules', 'Proactive denial management and A/R follow-ups for NC practices',
              'Seamless EHR/PM integration with NC-focused reporting and analytics']
-HERO_ICONS = ['medicaid', 'code', 'send', 'shield', 'id']     # payers, coding, clean claims, denial follow-up, EHR/PM integration
 FORM_H = 'Ready To Maximize Your Reimbursements?'
 FORM_P1 = 'A member of our team will get back to you within 15 minutes.'
 FORM_P2 = 'For immediate service, give us a call at <a target="_self" href="tel:8006406409">(800)-640-6409</a>'
@@ -249,13 +249,12 @@ def hero_section(CA):
     set_text(find(hero, '9e08573'), HERO_H)
     left = find(hero, '0c15298')
     items = []
-    for t, ic in zip(HERO_LIST, HERO_ICONS):
+    for t in HERO_LIST:
         txt = p(t, 'flex: 1 1 0; min-width: 0; font-size: 16.5px; font-weight: 500; line-height: 1.5;')
         for bp in ALL_BP:
             add_css_bp(txt, bp, 'color: var(--PureWhite) !important;')
-        items.append(div([me.icon_tile(IC[ic], 'var(--HealthGreen)', 36), txt],
-                         'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 14px; '
-                         '& > div:first-child { border-radius: 10px; box-shadow: 0 0 0 4px rgba(126, 177, 62, 0.22); }'))
+        mark = div([], f'flex: 0 0 22px; width: 22px; height: 22px; margin-top: 2px; background: {CHECK} center / contain no-repeat;')
+        items.append(div([mark, txt], 'width: 100%; display: flex; flex-direction: row; align-items: flex-start; gap: 12px;'))
     lst = div(items, 'width: 100%; display: flex; flex-direction: column; gap: 14px;')
     left['elements'] = [e if e['id'] != '5813535' else lst for e in left['elements']]
     add_css(find(hero, '8202ebb'), 'background-color: var(--PureWhite);')
@@ -337,7 +336,7 @@ def experts_section():
     r = div([text, photo], 'width: 100%; display: flex; flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 48px;',
             tablet='flex-direction: column; align-items: center; gap: 28px;')
     bp = {k: 'padding-bottom: 0 !important; padding-block-end: 0 !important;' for k in ('tablet', 'mobile_extra', 'mobile')}
-    return section([r], 'background-color: var(--AzureMist); padding-bottom: 0 !important; padding-block-end: 0 !important;', **bp)
+    return section([r], 'background-color: var(--PureWhite); padding-bottom: 0 !important; padding-block-end: 0 !important;', **bp)
 
 
 def end_section(CA):
