@@ -23,7 +23,7 @@ for d in ('healus', 'south-carolina', 'new-york', 'massachusetts', 'maine', 'new
     sys.path.insert(0, os.path.join(HERE, '..', '..', d, 'tools'))
 from build_sc import add_css, find, nid, regen_ids, set_text, walk  # noqa: E402
 from build_ny import HOVER, LABEL, NAVY, add_css_bp, div, h, intro, p, section  # noqa: E402
-from build_ma import LINK_JS  # noqa: E402
+from build_ma import LINK_JS, image  # noqa: E402
 import build_me as me  # noqa: E402
 import build_nh as nh  # noqa: E402
 import build_wy as wy  # noqa: E402
@@ -34,6 +34,8 @@ STATE = 'Arkansas'
 SLUG = 'medical-billing-arkansas'
 HERO_IMG = 376853          # shared placeholder until an Arkansas banner is uploaded
 THUMB = None
+KS_ID = 412021            # Kansas state page: "Why ... Practices Choose MedCare MSO" layout (e18fdb1)
+TM_IMG, TF_IMG = 412743, 412742   # infographics (tools/make_infographics.py)
 
 TITLE = 'Medical billing services in Arkansas | MedCare MSO'
 DESC = ("Medical billing services in Arkansas for traditional Medicaid, ARHOME plans, PASSE claims, Arkansas Blue Cross and AWCC workers' comp fee "
@@ -218,6 +220,11 @@ def rings(shares, label, width='40%'):
                'border: 1px solid var(--LightSkyBlue); box-shadow: 0 14px 34px rgba(15, 45, 78, 0.08); ' + HOVER, tablet='width: 100%;', mobile='padding: 24px 16px;')
 
 
+def pic(att, alt, width='42%'):
+    return div([image(att, alt, ())], f'width: {width}; display: flex; justify-content: center; & img {{ width: 100% !important; height: auto !important; }}',
+               tablet='width: 70%;', mobile='width: 100%;')
+
+
 def text_row(title, txt, side, text_w='56%'):
     text = div([wy.h2(title, 'text-align: start;', tablet='text-align: center;'), body(txt)], f'width: {text_w}; display: flex; flex-direction: column; gap: 16px;',
                tablet='width: 100%;')
@@ -239,13 +246,7 @@ def who_section():
 
 
 def trad_section():
-    tiles = [div([me.icon_tile(icon, 'var(--DeepSkyBlue)', 44), p(n, 'color: var(--DeepSkyBlue); font-size: 1.5rem; font-weight: 700; line-height: 1.1;'),
-                  p(t, 'color: var(--DarkGray); font-size: 13.5px; line-height: 1.5;')],
-                 'width: 100%; display: flex; flex-direction: column; gap: 10px; padding: 22px 20px; border-radius: 18px; background: var(--PureWhite); '
-                 'box-shadow: 0 10px 26px rgba(15, 45, 78, 0.06); ' + HOVER) for n, t, icon in TM_TILES]
-    grid = div(tiles, 'width: 42%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;', tablet='width: 100%;',
-               mobile_extra='grid-template-columns: minmax(0, 1fr);')
-    return section([text_row(TM_H, TM_P, grid)], 'background-color: var(--AzureMist);')
+    return section([text_row(TM_H, TM_P, pic(TM_IMG, 'Traditional Arkansas Medicaid claim rules'))], 'background-color: var(--AzureMist);')
 
 
 def arhome_section():
@@ -298,63 +299,83 @@ def passe_section():
 
 
 def tf_section():
-    tiles = [div([p(n, f'color: {c}; font-size: 1.4rem; font-weight: 700; line-height: 1.15;'), p(t, 'color: var(--DarkGray); font-size: 14px; line-height: 1.5;')],
-                 f'width: 100%; display: flex; flex-direction: column; gap: 6px; padding: 22px 20px; border-radius: 16px; background: var(--PureWhite); '
-                 f'border-top: 4px solid {c}; box-shadow: 0 10px 24px rgba(15, 45, 78, 0.06); ' + HOVER) for n, t, c in TF_TILES]
-    grid = div(tiles, 'width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-items: stretch;',
-               tablet='grid-template-columns: repeat(2, minmax(0, 1fr));', mobile_extra='grid-template-columns: minmax(0, 1fr);')
-    return section([head(TF_H, TF_P, wide=True), grid, cta_strip(*CTA)], 'background-color: var(--AzureMist);')
+    t, txt, label = CTA
+    b = wy.btn(label)
+    add_css(b, 'align-self: flex-start;')
+    add_css_bp(b, 'tablet', 'align-self: center;')
+    cta = div([h(t, 'h2', 'color: var(--PureWhite); font-size: 1.4rem; font-weight: 600; line-height: 1.3;'),
+               p(txt, 'color: rgba(255, 255, 255, 0.9); font-size: 15px; line-height: 1.65;'), b],
+              f'width: 100%; display: flex; flex-direction: column; gap: 12px; padding: 26px 28px; border-radius: 20px; '
+              f'background: linear-gradient(135deg, var(--DeepSkyBlue) 0%, {NAVY} 100%); box-shadow: 0 16px 36px rgba(3, 103, 161, 0.2); ' + HOVER,
+              tablet='align-items: center; text-align: center;', mobile='padding: 22px 18px;')
+    text = div([wy.h2(TF_H, 'text-align: start;', tablet='text-align: center;'), body(TF_P), cta],
+               'width: 54%; display: flex; flex-direction: column; gap: 18px;', tablet='width: 100%;')
+    row = div([pic(TF_IMG, 'Arkansas Medicaid 12-month timely filing rule'), text],
+              'width: 100%; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 44px;',
+              tablet='flex-direction: column-reverse; gap: 28px;')
+    return section([row], 'background-color: var(--AzureMist);')
 
 
 def bc_section():
     return section([text_row(BC_H, BC_P, rings(BC_SHARES, BC_LBL))], 'background-color: var(--PureWhite);')
 
 
+WC_VALS = [('usual charge', IC['cash']), ('AWCC fee schedule', IC['doc']), ('MCO/PPO contract price', IC['bldg'])]
+WC_INFO = [('Relative value units × Arkansas-specific conversion factors', 'This fee schedule is based on the rules of Medicare.', IC['code']),
+           ('AWCC Inpatient Hospital Fee Schedule', 'In case of hospitals, inpatient care has its own schedule.', IC['hospital']),
+           ('Official Disability Guidelines (ODG)', 'The treatments follow the ODG under Arkansas workers\' comp.', IC['shield'])]
+
+
 def wc_section():
-    three = []
-    for k, t in enumerate(WC_THREE):
-        three.append(p(t, f'width: 100%; color: {NAVY}; background: var(--PureWhite); font-size: 15px; font-weight: 600; text-align: center; padding: 16px 12px; '
-                          'border-radius: 14px; border: 1px solid var(--LightSkyBlue); transition: transform .3s ease; &:hover { transform: scale(1.03); }'))
-    low = div([p('↓', 'color: var(--HealthGreen); font-size: 26px; font-weight: 700; text-align: center; line-height: 1;'),
-               p(WC_LOW, 'color: var(--PureWhite); background: var(--HealthGreen); font-size: 1.05rem; font-weight: 700; text-align: center; padding: 14px 18px; '
-                         'border-radius: 14px;')], 'width: 100%; display: flex; flex-direction: column; gap: 10px;')
-    chips = div([div([me.icon_tile(icon, 'var(--DeepSkyBlue)', 34), p(t, f'flex: 1 1 0; color: {NAVY}; font-size: 14px; font-weight: 600; line-height: 1.4;')],
-                     'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--AzureMist);')
-                 for t, icon in WC_CHIPS], 'width: 100%; display: flex; flex-direction: column; gap: 10px; padding-top: 6px;')
-    card = div([div(three, 'width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;', mobile_extra='grid-template-columns: minmax(0, 1fr);'),
-                low, chips],
-               'width: 42%; display: flex; flex-direction: column; gap: 16px; padding: 28px; border-radius: 22px; background: var(--PureWhite); '
-               'box-shadow: 0 14px 34px rgba(15, 45, 78, 0.08); ' + HOVER, tablet='width: 100%;', mobile='padding: 20px 16px;')
-    return section([text_row(WC_H, WC_P, card)], 'background-color: var(--LightGreenBackground);')
-
-
-def how_section():
-    items = [div([me.icon_tile(IC[ic], 'var(--DeepSkyBlue)', 46), p(t, f'flex: 1 1 0; min-width: 0; color: {NAVY}; font-size: 15px; font-weight: 500; line-height: 1.6;')],
-                 'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 16px; padding: 22px 24px; border-radius: 16px; background: var(--PureWhite); '
-                 'box-shadow: 0 8px 22px rgba(15, 45, 78, 0.05); ' + HOVER) for t, ic in HW]
-    grid = div(items, 'width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch;',
+    vals = []
+    for k, (t, icon) in enumerate(WC_VALS):
+        vals.append(div([me.icon_tile(icon, 'var(--DeepSkyBlue)', 50), p(t, f'color: {NAVY}; font-size: 1.05rem; font-weight: 600; text-align: center; line-height: 1.35;')],
+                        'width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 16px; border-radius: 18px; '
+                        'background: var(--PureWhite); border: 1px solid var(--LightSkyBlue); ' + HOVER))
+    eq = div(vals, 'width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;', mobile_extra='grid-template-columns: minmax(0, 1fr);')
+    result = div([p('↓', 'color: var(--PureWhite); font-size: 26px; font-weight: 700; line-height: 1;', tablet='display: none;'),
+                  p(WC_LOW, 'color: var(--PureWhite); font-size: 1.2rem; font-weight: 700; text-align: center; line-height: 1.35;')],
+                 'width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px; border-radius: 18px; background: var(--HealthGreen); '
+                 'box-shadow: 0 14px 30px rgba(126, 177, 62, 0.3);')
+    panel = div([eq, result], 'width: 100%; display: flex; flex-direction: column; gap: 18px; padding: 28px; border-radius: 24px; background: var(--AzureMist); '
+                              'border: 1px dashed var(--SkyBlue);', mobile='padding: 18px;')
+    info = div([div([me.icon_tile(icon, 'var(--HealthGreen)', 46), p(t, f'color: {NAVY}; font-size: 1.05rem; font-weight: 600; line-height: 1.4;'), small(s_, 'font-size: 14.5px;')],
+                    'width: 100%; display: flex; flex-direction: column; gap: 12px; padding: 26px 24px; border-radius: 18px; background: var(--PureWhite); '
+                    'border-top: 4px solid var(--HealthGreen); box-shadow: 0 10px 26px rgba(15, 45, 78, 0.06); ' + HOVER)
+                for t, s_, icon in WC_INFO],
+               'width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch;',
                tablet='grid-template-columns: minmax(0, 1fr);')
-    return section([head(HW_H), grid], 'background-color: var(--AzureMist);')
+    return section([head(WC_H, WC_P, wide=True), panel, info], 'background-color: var(--LightGreenBackground);')
 
 
-def end_section():
-    b = wy.btn(END_BTN)
-    card = div([h(END_H, 'h2', 'color: var(--PureWhite); font-size: 2rem; font-weight: 600; line-height: 1.3; text-align: center;',
-                  tablet='font-size: 1.7rem;', mobile='font-size: 1.4rem;'),
-                p(END_P, 'width: 80%; color: rgba(255, 255, 255, 0.9); font-size: 16px; line-height: 1.7; text-align: center;', tablet='width: 100%;'), b],
-               f'width: 100%; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 56px 48px; border-radius: 24px; '
-               f'background: radial-gradient(60% 90% at 100% 0%, rgba(126, 177, 62, 0.35), rgba(126, 177, 62, 0) 70%), '
-               f'linear-gradient(135deg, var(--DeepSkyBlue) 0%, {NAVY} 100%); box-shadow: 0 20px 44px rgba(3, 103, 161, 0.22);',
-               mobile='padding: 36px 20px;')
-    return section([card], 'background-color: var(--AzureMist);')
+def how_section(ks_sec):
+    """Kansas "Why Kansas Practices Choose MedCare MSO" (e18fdb1), as on Alaska: heading + check list left, photo right."""
+    sec = ks_sec
+    set_text(find(sec, '18265c0'), re.sub(r'</?span>', '', HW_H))
+    col = find(sec, '83bf197')
+    col['elements'] = [e for e in col['elements'] if e['id'] != '2bb7ff9']      # the doc has no intro line here
+    lst = find(sec, 'b844adb')['settings']
+    old = lst['icon_list']
+    lst['icon_list'] = [{'text': t, '_id': old[k]['_id'] if k < len(old) else nid()} for k, (t, _) in enumerate(HW)]
+    return sec
+
+
+def end_section(ca_sec):
+    """The standard bottom CTA band used on the state and specialty pages (California df3702f): heading + line left, button right."""
+    sec = ca_sec
+    set_text(find(sec, '4391013'), END_H)
+    set_text(find(sec, '4335f5a'), END_P)
+    set_text(find(sec, '8a33c98'), END_BTN)
+    return sec
 
 
 # ================================================================ build
-def build(ca, tx):
+def build(ca, tx, ks):
     random.seed(4151)
     CA = {e['id']: copy.deepcopy(e) for e in ca}
     TX = {e['id']: copy.deepcopy(e) for e in tx}
     me.BTN['src'] = copy.deepcopy(find(CA['d4a5b2b'], '4f02ff5'))
+    KS = {e['id']: copy.deepcopy(e) for e in ks}
 
     hero = json.loads(json.dumps(CA['d8ac86e']).replace('"image-attachment-id", "value": 376853}', f'"image-attachment-id", "value": {HERO_IMG}}}')
                       .replace('Medical Billing California', f'Medical Billing {STATE}'))
@@ -389,8 +410,8 @@ def build(ca, tx):
     faq['elements'].append({'id': nid(), 'elType': 'widget', 'widgetType': 'html', 'isInner': False, 'elements': [],
                             'settings': {'html': LINK_JS.replace('ma-links', 'ar-links'), '_css_classes': 'ar-links'}})
 
-    page = [hero, who_section(), trad_section(), arhome_section(), passe_section(), tf_section(), bc_section(), spec, wc_section(), ehr, how_section(),
-            CA['5f5a6aed'], faq, end_section()]
+    page = [hero, who_section(), trad_section(), arhome_section(), passe_section(), tf_section(), bc_section(), spec, wc_section(), ehr, how_section(KS['e18fdb1']),
+            CA['5f5a6aed'], faq, end_section(CA['df3702f'])]
     out = json.loads(re.sub(r'utm_source=[a-z0-9-]+', 'utm_source=' + SLUG, json.dumps(page)))
     seen = set()
     for e in out:
@@ -400,7 +421,7 @@ def build(ca, tx):
 
 def check(out):
     t = json.dumps(out, ensure_ascii=False)
-    words = ['California', 'Medi-Cal', 'Texas', 'Kentucky', 'Alabama', 'Missouri', 'Maine', 'Hampshire', 'Vermont', 'Idaho', 'Wyoming', 'Utah', 'Iowa',
+    words = ['California', 'Medi-Cal', 'Texas', 'Kentucky', 'Alabama', 'Missouri', 'Maine', 'Hampshire', 'Vermont', 'Idaho', 'Wyoming', 'Utah', 'Iowa', 'Kansas', 'KanCare',
              'IPA ', 'CMIA', 'Ops:']
     ids = []
     for e in out:
@@ -412,7 +433,8 @@ def check(out):
 if __name__ == '__main__':
     ca = json.load(open(f'/tmp/claude-0/src_{CA_ID}.json'))
     tx = json.load(open(f'/tmp/claude-0/src_{TX_ID}.json'))
-    out = build(ca, tx)
+    ks = json.load(open(f'/tmp/claude-0/src_{KS_ID}.json'))
+    out = build(ca, tx, ks)
     bad, n = check(out)
     os.makedirs(os.path.join(HERE, '..', 'build'), exist_ok=True)
     json.dump(out, open(os.path.join(HERE, '..', 'build', 'ar_data.json'), 'w'), ensure_ascii=False)
