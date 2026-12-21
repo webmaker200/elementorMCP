@@ -382,13 +382,29 @@ def payers_section():
     return section([r], 'background-color: var(--BackGround);')
 
 
+RULE_FIG = ['30 days', '18%', '180 days · 2 years', '3 business days']     # the figure each rule's heading is about
+RULE_COL = ['var(--DeepSkyBlue)', 'var(--HealthGreen)', 'var(--DeepSkyBlue)', 'var(--HealthGreen)']
+
+
+def rule_card(k):
+    t, b, ic = RULES[k]
+    c = RULE_COL[k]
+    top = div([me.icon_tile(IC[ic], 'rgba(255, 255, 255, 0.18)', 48),
+               div([p(RULE_FIG[k], 'color: var(--PureWhite); font-size: 1.5rem; font-weight: 700; line-height: 1.15;'),
+                    h(t, 'h3', 'color: rgba(255, 255, 255, 0.92); font-size: 1.02rem; font-weight: 600; line-height: 1.35;')],
+                   'flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px;')],
+              f'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 16px; padding: 22px 26px; background: {c};')
+    return div([top, small(b, 'font-size: 15px; padding: 22px 26px 26px;')],
+               'width: 100%; flex: 1 1 auto; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: var(--PureWhite); '
+               'border: 1px solid var(--LightSkyBlue); box-shadow: 0 12px 30px rgba(15, 45, 78, 0.07); ' + HOVER)
+
+
 def rules_section():
-    cards = [div([me.icon_tile(IC[ic], 'var(--PureWhite)', 56, '#13314F'),
-                  h(t, 'h3', f'color: {NAVY}; font-size: 1.25rem; font-weight: 700; line-height: 1.3;'), small(b, 'font-size: 14.5px;')],
-                 'width: 100%; display: flex; flex-direction: column; gap: 14px; padding: 30px 26px; border-radius: 22px; background: #E8EEF4; ' + HOVER,
-                 mobile='padding: 24px 20px;') for t, b, ic in RULES]
-    grid = div(cards, 'width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; align-items: stretch;',
-               tablet_extra='grid-template-columns: repeat(2, minmax(0, 1fr));', mobile_extra='grid-template-columns: minmax(0, 1fr);')
+    """Two balanced columns (long + short rule each); cards stretch to the column height, so no card ends in empty space."""
+    colcss = 'width: 100%; display: flex; flex-direction: column; gap: 22px;'
+    grid = div([div([rule_card(0), rule_card(1)], colcss), div([rule_card(2), rule_card(3)], colcss)],
+               'width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: stretch;',
+               tablet='grid-template-columns: minmax(0, 1fr);')
     return section([head(RULE_H, RULE_P, wide=True), grid, wy.cta_strip(*RULE_CTA)], 'background-color: var(--PureWhite);')
 
 
