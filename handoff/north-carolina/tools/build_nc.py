@@ -383,17 +383,18 @@ def payers_section():
 
 
 RULE_FIG = ['30 days', '18%', '180 days · 2 years', '3 business days']     # the figure each rule's heading is about
-RULE_COL = ['var(--DeepSkyBlue)', 'var(--HealthGreen)', 'var(--DeepSkyBlue)', 'var(--HealthGreen)']
+RULE_COL = [('var(--DeepSkyBlue)', 'var(--AzureMist)'), ('var(--HealthGreen)', 'var(--LightGreenBackground)'),
+            ('var(--DeepSkyBlue)', 'var(--AzureMist)'), ('var(--HealthGreen)', 'var(--LightGreenBackground)')]   # (accent, light header tint)
 
 
 def rule_card(k):
     t, b, ic = RULES[k]
-    c = RULE_COL[k]
-    top = div([me.icon_tile(IC[ic], 'rgba(255, 255, 255, 0.18)', 48),
-               div([p(RULE_FIG[k], 'color: var(--PureWhite); font-size: 1.5rem; font-weight: 700; line-height: 1.15;'),
-                    h(t, 'h3', 'color: rgba(255, 255, 255, 0.92); font-size: 1.02rem; font-weight: 600; line-height: 1.35;')],
+    c, tint = RULE_COL[k]
+    top = div([me.icon_tile(IC[ic], c, 48),
+               div([p(RULE_FIG[k], f'color: {c}; font-size: 1.5rem; font-weight: 700; line-height: 1.15;'),
+                    h(t, 'h3', f'color: {NAVY}; font-size: 1.02rem; font-weight: 600; line-height: 1.35;')],
                    'flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px;')],
-              f'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 16px; padding: 22px 26px; background: {c};')
+              f'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 16px; padding: 22px 26px; background: {tint};')
     return div([top, small(b, 'font-size: 15px; padding: 22px 26px 26px;')],
                'width: 100%; flex: 1 1 auto; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: var(--PureWhite); '
                'border: 1px solid var(--LightSkyBlue); box-shadow: 0 12px 30px rgba(15, 45, 78, 0.07); ' + HOVER)
