@@ -32,7 +32,7 @@ POST = 399918
 SLUG = 'medical-billing-north-carolina'
 M = 'https://medcaremso.com/'
 DEMO = f'{M}request-demo/?utm_source={SLUG}'
-OUTSOURCE_IMG, HELPS_IMG, EXPERTS_IMG = 399943, 399944, 387142        # images already on the page
+OUTSOURCE_IMG, HELPS_IMG, EXPERTS_IMG = 399943, 399944, 412388        # images already on the page
 FEATURE_ICONS = [399945, 399946, 399947, 399948]
 LINKS, ALL_BP = wy.LINKS, wy.ALL_BP
 small, white, check_dot = nh.small, nh.white, nh.check_dot
@@ -49,6 +49,7 @@ HERO_H = 'Medical Billing Services North Carolina'
 HERO_LIST = ['NC Medicaid, Medicare, and commercial payer billing expertise', 'NC-compliant CPT, ICD-10, HCPCS coding with audit-ready accuracy',
              'Clean-claim submission aligned with North Carolina payer rules', 'Proactive denial management and A/R follow-ups for NC practices',
              'Seamless EHR/PM integration with NC-focused reporting and analytics']
+HERO_ICONS = ['medicaid', 'code', 'send', 'shield', 'id']     # payers, coding, clean claims, denial follow-up, EHR/PM integration
 FORM_H = 'Ready To Maximize Your Reimbursements?'
 FORM_P1 = 'A member of our team will get back to you within 15 minutes.'
 FORM_P2 = 'For immediate service, give us a call at <a target="_self" href="tel:8006406409">(800)-640-6409</a>'
@@ -247,11 +248,16 @@ def hero_section(CA):
     hero = json.loads(json.dumps(CA['d8ac86e']))
     set_text(find(hero, '9e08573'), HERO_H)
     left = find(hero, '0c15298')
-    lst = bullets(HERO_LIST, color='var(--PureWhite)', css='gap: 14px; & p { font-size: 16.5px; font-weight: 500; }')
-    left['elements'] = [e if e['id'] != '5813535' else lst for e in left['elements']]
-    for item in lst['elements']:
+    items = []
+    for t, ic in zip(HERO_LIST, HERO_ICONS):
+        txt = p(t, 'flex: 1 1 0; min-width: 0; font-size: 16.5px; font-weight: 500; line-height: 1.5;')
         for bp in ALL_BP:
-            add_css_bp(item, bp, 'color: var(--PureWhite) !important;')
+            add_css_bp(txt, bp, 'color: var(--PureWhite) !important;')
+        items.append(div([me.icon_tile(IC[ic], 'var(--HealthGreen)', 36), txt],
+                         'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 14px; '
+                         '& > div:first-child { border-radius: 10px; box-shadow: 0 0 0 4px rgba(126, 177, 62, 0.22); }'))
+    lst = div(items, 'width: 100%; display: flex; flex-direction: column; gap: 14px;')
+    left['elements'] = [e if e['id'] != '5813535' else lst for e in left['elements']]
     add_css(find(hero, '8202ebb'), 'background-color: var(--PureWhite);')
     set_text(find(hero, 'b8aaf19'), FORM_H)
     set_text(find(hero, 'b3461d5'), FORM_P1)
@@ -321,9 +327,17 @@ def why_section():
 
 
 def experts_section():
-    text = col([h2l(EXP_H), body(EXP_P)], '52%')
-    return section([row([text, pic(EXPERTS_IMG, 'MedCare MSO certified medical billing experts for North Carolina practices', '44%')])],
-                   'background-color: var(--AzureMist);')
+    """Photo sits on the section's bottom edge: no bottom padding, row aligned to the bottom, text centred against the photo."""
+    text = div([h2l(EXP_H), body(EXP_P)], 'width: 52%; display: flex; flex-direction: column; gap: 16px; align-self: center; padding-bottom: 40px;',
+               tablet='width: 100%; padding-bottom: 0;')
+    photo = div([image(EXPERTS_IMG, 'MedCare MSO certified medical billing expert', ())],
+                'width: 40%; display: flex; justify-content: center; align-items: flex-end; line-height: 0; '
+                '& img { display: block; width: 100% !important; height: auto !important; max-width: 520px; margin: 0 !important; }',
+                tablet='width: 70%;', mobile='width: 100%;')
+    r = div([text, photo], 'width: 100%; display: flex; flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 48px;',
+            tablet='flex-direction: column; align-items: center; gap: 28px;')
+    bp = {k: 'padding-bottom: 0 !important; padding-block-end: 0 !important;' for k in ('tablet', 'mobile_extra', 'mobile')}
+    return section([r], 'background-color: var(--AzureMist); padding-bottom: 0 !important; padding-block-end: 0 !important;', **bp)
 
 
 def end_section(CA):
@@ -439,7 +453,7 @@ def build(ca, tx):
     me.BTN['src'] = copy.deepcopy(find(CA['d4a5b2b'], '4f02ff5'))
 
     spec = CA['ce0a3b8']
-    add_css(spec, 'background-color: var(--BackGround);')
+    add_css(spec, 'background-color: var(--PureWhite);')
 
     ehr = TX['57e694b']
     find(ehr, 'ec88f6c')['settings']['slides_to_show'] = '5'
