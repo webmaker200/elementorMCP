@@ -118,6 +118,104 @@ FAQ = [
 END_H = 'Stop Losing North Carolina Revenue to Billing Mistakes with Expert NC Medicaid Billing'
 END_BTN, END_URL = 'Schedule a Free Demo', M + 'contact/'
 
+# ================================================================ new sections (doc "Medical Billing Services in North Carolina - Changes")
+SWITCH_IMG = 412752                     # nc-switching-billing-partner.webp (illustration from the live Maryland page)
+NUM_ICONS = [404840, 404841, 404842, 404843, 404844, 408016]   # icon-number01..06 (same set as the California laws section)
+NUM_URL = 'https://medcaredemo.online/medcare/wp-content/uploads/2026/{}/icon-number0{}.svg'
+META_TITLE = 'Medical Billing Services North Carolina | MedCare MSO'
+META_DESC = ('Looking for a medical billing company in North Carolina? MedCare MSO offers medical billing services with a 98.5% clean claim rate and '
+             'faster payments.')
+
+PAY_H = 'How Our Medical Billing Services in North Carolina Handle Every Payer'
+PAY_P = ('In the same week, your practice might bill a Medicaid Standard Plan, submit fee-for-service claims through NCTracks and follow up on payments from '
+         'Medicare, the State Health Plan and commercial insurers. MedCare MSO verifies coverage, checks authorization requirements and sends each claim to the '
+         'payer responsible for the date of service.')
+PAYERS = [
+    ('NC Medicaid Standard Plans', 'North Carolina has four Standard Plans following the April 1, 2026 merger of WellCare of North Carolina and Carolina Complete '
+     'Health. They are AmeriHealth Caritas North Carolina, Carolina Complete Health, Healthy Blue and UnitedHealthcare Community Plan. Before each visit, we '
+     'confirm the member’s plan, check its prior authorization requirements and route the claim to that plan.'),
+    ('Specialty Plans for Behavioral Health and Developmental Disabilities', 'Tailored Plans serve eligible members with serious mental illness, severe '
+     'substance use disorders, intellectual or developmental disabilities or traumatic brain injury. Alliance Health, Trillium Health Resources and Vaya '
+     'Partners serve different counties. Vaya Partners formed when Vaya Health and Partners Health Management merged on October 1, 2026. We verify the '
+     'member’s plan and your practice’s network status before the visit.'),
+    ('NC Medicaid Direct', 'For services billed through NC Medicaid Direct, our team uses NCTracks to submit, track and correct fee-for-service claims. We also '
+     'use NCTracks for applicable physical health prior approval requests.'),
+    ('North Carolina State Health Plan', 'Aetna has administered the State Health Plan’s commercial coverage since January 1, 2025. Blue Cross NC is scheduled '
+     'to take over on January 1, 2028. We route claims based on the date of service and track network and authorization changes through the transition.'),
+    ('Commercial Insurance', 'For Blue Cross NC, Aetna, Cigna, UnitedHealthcare and other commercial plans, we verify benefits and prior authorization '
+     'requirements before the visit. After submission, we track payment deadlines and follow up on overdue claims.'),
+    ('Medicare and TRICARE', 'Original Medicare Part A and B claims go to Palmetto GBA, the Jurisdiction M contractor. Most TRICARE claims for North Carolina '
+     'military families go through Humana Military, the East Region contractor. When a patient has more than one plan, we verify which pays first and submit '
+     'the secondary claim as needed.'),
+]
+
+RULE_H = 'North Carolina Payment Rules <span>We Hold Payers To</span>'
+RULE_P = ('North Carolina sets deadlines for insurers covered by its prompt-pay and utilization review laws. We confirm which rules apply before following up, '
+          'since NC Medicaid and federal programs have their own requirements, and federal law limits how state rules apply to self-funded employer plans.')
+RULES = [
+    ('Thirty Days to Pay or Respond', 'Covered insurers have 30 calendar days from receipt to pay, deny or notify you that a claim needs more information. '
+     'Electronic claims count as received on the transmission date, and mailed claims are presumed received five business days after mailing. We log those '
+     'dates, respond to information requests and track the insurer’s 30-day deadline after it receives our response. If the claim is denied because the '
+     'requested information didn\'t arrive within 90 days, we can send that information within one year of the denial notice to reopen the claim.', 'clock'),
+    ('18% Annual Interest on Late Payments', 'Interest on qualifying late payments starts the day after payment was due. If the insurer requested more '
+     'information, interest starts on day 31 after it receives that information. We check the remittance and request any interest the insurer owes.', 'cash'),
+    ('A 180-Day Floor and a Two-Year Limit', 'Covered insurers must allow at least 180 days to file, measured from the date of care or, for facility claims, '
+     'discharge. Insurers have two years from the original payment to recover or offset an overpayment and must give at least 30 calendar days’ written '
+     'notice. We check the payment date, notice and reason for recovery, including whether an exception applies for suspected fraud, intentional misconduct '
+     'or payment for the same service by a government payer.', 'doc'),
+    ('3 Business Days for Review Decisions', 'For prospective reviews, including prior authorization, covered insurers must notify the provider of their '
+     'decision within three business days of receiving all necessary information. For expedited appeals, the insurer must communicate its decision within four '
+     'days of receiving the information that justifies expedited review. We submit the required documentation, track when the insurer receives it and follow '
+     'up when a decision is overdue.', 'shield'),
+]
+RULE_CTA = ('Find Out What North Carolina Payers Still Owe You', 'We check recent claims against the 30-day deadline and the interest owed.',
+            'Get a Free Billing Audit')
+
+CHG_H = 'What’s Changing for North Carolina Practices <span>From 2026 to 2028</span>'
+CHG_P = ('Four changes affect where we send your claims, which authorizations we verify and how far back a new patient’s Medicaid coverage can reach.')
+CHANGES = [
+    ('April 1, 2026 – Carolina Complete Health Expands Statewide', 'WellCare of North Carolina merged into Carolina Complete Health. We verify the member’s '
+     'plan ID and any open authorizations before routing claims to the combined plan.'),
+    ('October 1, 2026 – Vaya Partners Launches', 'Vaya Health and Partners Health Management merged, and members kept their existing providers. We update payer '
+     'records and confirm how the transition affects your contract and active authorizations.'),
+    ('January 1, 2027 – Medicaid Expansion Rules Change', 'Expansion adults move to six-month renewals, and retroactive coverage for expansion applicants drops '
+     'to one month before the application month. Current members who otherwise qualify won’t lose coverage solely for missing the new work requirement through '
+     'June 30, 2027. We recheck eligibility before each visit and confirm whether earlier services fall within the patient’s covered dates before billing.'),
+    ('January 1, 2028 – Blue Cross Takes Over State Health Plan Administration', 'The initial contract runs through December 31, 2031. We route claims by date '
+     'of service and track network and authorization changes ahead of the switch from Aetna.'),
+]
+
+REG_H = 'A Medical Billing Company in North Carolina From the Mountains to the Coast'
+REG_P = ('MedCare MSO works as a medical billing company in North Carolina for practices in every region of the state. The payer mix shifts by region: '
+         'Tailored Plan coverage depends on the patient’s county, and practices near military installations see more TRICARE patients. We set up each account '
+         'around the payers your region actually bills.')
+REG_HEAD = ('Region', 'Cities we serve')
+REGIONS = [('Charlotte Metro', 'Charlotte, Concord, Gastonia'), ('Research Triangle', 'Raleigh, Durham, Chapel Hill, Cary'),
+           ('Piedmont Triad', 'Greensboro, Winston-Salem, High Point'), ('Sandhills', 'Fayetteville, Southern Pines, Pinehurst'),
+           ('Southeastern Coast', 'Wilmington, Jacksonville'), ('Eastern North Carolina', 'Greenville, Rocky Mount, New Bern'),
+           ('Foothills', 'Hickory, Morganton'), ('Western Mountains', 'Asheville, Hendersonville, Boone')]
+
+SW_H = 'Switching to Our Medical Billing Services North Carolina Practices Trust'
+SW_P = ('Changing billing partners shouldn\'t stop your claims. Practices can go live with MedCare MSO in as little as 14 days, with no setup fees and '
+        'month-to-month contracts available.')
+SW_STEPS = [
+    ('Connect.', 'We link to your EHR and clearinghouse, confirm your NCTracks enrollment and health plan contracts and fix any gaps before claims move.'),
+    ('Take over open claims.', 'Your outstanding A/R comes with the account, sorted so claims closest to their filing limits are worked first. State-regulated '
+     'insurers must allow at least 180 days to file, while Medicaid health plans and Medicare set their own limits.'),
+    ('Track results.', 'A dedicated billing manager reviews claims, denials and payments with you, and a real-time dashboard shows the same numbers between calls.'),
+]
+
+FAQ_NEW = [
+    ('Do you work with practices that are new to North Carolina?', 'Yes. We enroll your providers through NCTracks, contract and credential them with each '
+     'health plan you plan to accept, and handle Medicare enrollment through PECOS and commercial credentialing in parallel. Billing starts payer by payer as '
+     'each approval comes through, so you aren\'t waiting on the slowest one.'),
+    ('Can you take over billing in the middle of a plan transition?', 'Yes. We bill each claim to the payer in place on its date of service, carry open '
+     'authorizations forward and update payer records as plans merge or change administrators. Claims from before a transition are worked to completion with '
+     'the original payer.'),
+    ('How do you keep up with North Carolina payer changes?', 'We follow NC Medicaid bulletins, health plan notices and state law changes, and update payer '
+     'rules in our claim edits when they change. Your dedicated billing manager tells you when a change affects your claims and what we\'re doing about it.'),
+]
+
 
 # ================================================================ helpers
 def pic(att, alt, width='42%', **bp):
@@ -239,6 +337,90 @@ def end_section(CA):
     return sec
 
 
+def payers_section(ca_sec):
+    """California "Billing Laws and Compliance" layout (242f0fb): numbered icon-box cards in a two-column grid."""
+    sec = ca_sec
+    set_text(find(sec, 'ae498ae'), PAY_H)
+    set_text(find(sec, 'e6b3a4a'), PAY_P)
+    grid = find(sec, '2264b96')
+    tpl = grid['elements'][0]
+    cards = []
+    for k, (t, b) in enumerate(PAYERS):
+        card = copy.deepcopy(tpl)
+        ib, para = card['elements']
+        ib['settings']['title_text'] = t
+        month = '08' if k == 5 else '07'
+        ib['settings']['selected_icon'] = {'value': {'url': NUM_URL.format(month, k + 1), 'id': NUM_ICONS[k]}, 'library': 'svg'}
+        para['settings']['paragraph']['value'] = b
+        add_css(card, HOVER)
+        cards.append(card)
+    grid['elements'] = cards
+    add_css(sec, 'background-color: var(--BackGround);')
+    return sec
+
+
+def rules_section():
+    cards = [div([me.icon_tile(IC[ic], 'var(--PureWhite)', 56, '#13314F'),
+                  h(t, 'h3', f'color: {NAVY}; font-size: 1.25rem; font-weight: 700; line-height: 1.3;'), small(b, 'font-size: 14.5px;')],
+                 'width: 100%; display: flex; flex-direction: column; gap: 14px; padding: 30px 26px; border-radius: 22px; background: #E8EEF4; ' + HOVER,
+                 mobile='padding: 24px 20px;') for t, b, ic in RULES]
+    grid = div(cards, 'width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; align-items: stretch;',
+               tablet_extra='grid-template-columns: repeat(2, minmax(0, 1fr));', mobile_extra='grid-template-columns: minmax(0, 1fr);')
+    return section([head(RULE_H, RULE_P, wide=True), grid, wy.cta_strip(*RULE_CTA)], 'background-color: var(--PureWhite);')
+
+
+def changes_section():
+    cards = []
+    for k, (t, b) in enumerate(CHANGES):
+        c = 'var(--DeepSkyBlue)' if k % 2 == 0 else 'var(--HealthGreen)'
+        cards.append(div([div([p(str(k + 1), f'flex: 0 0 38px; width: 38px; height: 38px; border-radius: 50%; border: 2px solid {c}; color: {c}; font-size: 17px; '
+                                             'font-weight: 500; display: flex; align-items: center; justify-content: center; line-height: 1;'),
+                               h(t, 'h3', f'flex: 1 1 0; min-width: 0; color: {NAVY}; font-size: 1.08rem; font-weight: 600; line-height: 1.35;')],
+                              'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 14px;'),
+                          small(b, 'font-size: 14.5px;')],
+                         'width: 100%; display: flex; flex-direction: column; gap: 16px; padding: 26px; border-radius: 18px; background: var(--PureWhite); '
+                         'border: 1px solid var(--LightSkyBlue); box-shadow: 0 8px 22px rgba(15, 45, 78, 0.04); ' + HOVER, mobile='padding: 20px 18px;'))
+    grid = div(cards, 'width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: stretch;',
+               tablet='grid-template-columns: minmax(0, 1fr);')
+    return section([head(CHG_H, CHG_P, wide=True), grid], 'background-color: var(--AzureMist);')
+
+
+def regions_section(ca_sec):
+    """California city-card grid (245b176). No North Carolina city photos exist yet, so each card shows a pin, the region and its cities."""
+    sec = ca_sec
+    set_text(find(sec, '226f454'), REG_H)
+    set_text(find(sec, '52b0c66'), REG_P)
+    grid = find(sec, '1293631')
+    tpl = grid['elements'][0]
+    pin = wy.stroke_icon(IC['pin'], '#FFFFFF')
+    cards = []
+    for name, cities in REGIONS:
+        card = copy.deepcopy(tpl)
+        card['elements'] = [me.icon_tile(IC['pin'], 'var(--DeepSkyBlue)', 48),
+                            h(name, 'h3', f'color: {NAVY}; font-size: 1.1rem; font-weight: 600; text-align: center; line-height: 1.3;'),
+                            p(cities, 'color: var(--DarkGray); font-size: 14.5px; line-height: 1.55; text-align: center;')]
+        add_css(card, 'flex: 0 0 auto; width: calc(25% - 15px); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; '
+                      'gap: 10px; padding: 26px 18px; ' + HOVER)
+        add_css_bp(card, 'tablet', 'width: calc(50% - 10px);')
+        add_css_bp(card, 'mobile_extra', 'width: 100%;')
+        cards.append(card)
+    grid['elements'] = cards
+    add_css(grid, 'display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; width: 100%;')
+    return sec
+
+
+def switch_section():
+    steps = [div([p(str(k + 1), 'flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; background: var(--HealthGreen); color: var(--PureWhite); '
+                                 'font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; line-height: 1;'),
+                  p(f'<strong>{lead}</strong> {t}', f'flex: 1 1 0; min-width: 0; color: var(--DarkGray); font-size: 15px; line-height: 1.7; '
+                                                    f'& strong {{ color: {NAVY}; font-weight: 600; }}')],
+                 'width: 100%; display: flex; flex-direction: row; align-items: flex-start; gap: 14px; padding: 16px 18px; border-radius: 14px; '
+                 'background: var(--PureWhite); ' + HOVER) for k, (lead, t) in enumerate(SW_STEPS)]
+    text = col([h2l(SW_H), body(SW_P)] + steps, '52%', 14)
+    return section([row([pic(SWITCH_IMG, 'Switching medical billing companies in North Carolina', '44%'), text], reverse_tablet=True)],
+                   'background-color: var(--AzureMist);')
+
+
 # ================================================================ build
 def build(ca, tx):
     random.seed(399918)
@@ -260,19 +442,20 @@ def build(ca, tx):
     faq = CA['d303d44']
     set_text(find(faq, '8c643c4'), 'Frequently Asked Questions')
     acc = find(faq, '912f39b')
-    conts = acc['elements'] + [copy.deepcopy(acc['elements'][-1]) for _ in range(len(FAQ) - len(acc['elements']))]
+    faqs = FAQ + FAQ_NEW
+    conts = acc['elements'] + [copy.deepcopy(acc['elements'][-1]) for _ in range(len(faqs) - len(acc['elements']))]
     acc['settings']['items'] = [{'item_title': q, '_id': acc['settings']['items'][k]['_id'] if k < len(acc['settings']['items']) else nid()}
-                                for k, (q, _) in enumerate(FAQ)]
-    for cont, (_, ans) in zip(conts, FAQ):
+                                for k, (q, _) in enumerate(faqs)]
+    for cont, (_, ans) in zip(conts, faqs):
         cont['elements'][0]['settings']['paragraph']['value'] = ans
         add_css(cont['elements'][0], LINKS)
-    acc['elements'] = conts[:len(FAQ)]
+    acc['elements'] = conts[:len(faqs)]
     add_css(faq, 'background-color: var(--PureWhite);')
     faq['elements'].append({'id': nid(), 'elType': 'widget', 'widgetType': 'html', 'isInner': False, 'elements': [],
                             'settings': {'html': LINK_JS.replace('ma-links', 'nc-links'), '_css_classes': 'nc-links'}})
 
-    page = [hero_section(CA), top_section(), outsource_section(), helps_section(), spec, why_section(), ehr, experts_section(),
-            CA['5f5a6aed'], faq, end_section(CA)]
+    page = [hero_section(CA), top_section(), outsource_section(), helps_section(), payers_section(CA['242f0fb']), rules_section(), changes_section(),
+            spec, why_section(), ehr, experts_section(), regions_section(CA['245b176']), switch_section(), CA['5f5a6aed'], faq, end_section(CA)]
     out = json.loads(re.sub(r'utm_source=[a-z0-9-]+', 'utm_source=' + SLUG, json.dumps(page)))
     seen = set()
     for e in out:
@@ -282,7 +465,7 @@ def build(ca, tx):
 
 def check(out):
     t = json.dumps(out, ensure_ascii=False)
-    words = ['California', 'Medi-Cal', 'Texas', ' CA ', ' IPA', 'Dental', 'dental', 'Leaking', 'one business day']
+    words = ['California', 'Medi-Cal', 'Texas', ' CA ', ' IPA', 'Dental', 'dental', 'Leaking', 'one business day', 'AB 3275', 'CMIA', 'Los Angeles']
     ids = []
     for e in out:
         walk(e, lambda x_: ids.append(x_['id']))
