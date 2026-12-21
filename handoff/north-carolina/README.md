@@ -12,7 +12,7 @@ Changes doc: "Medical Billing Services in North Carolina - Changes" (Google Doc 
 | 2 | What Makes Us the Top Medical Billing Company in North Carolina? (6 KPI cards + "Ready to Grow Revenue" CTA, Request a Demo) | PureWhite |
 | 3 | Why North Carolina Providers Must Outsource Their Billing? (copy + Key Problems cards, illustration 399943) | AzureMist |
 | 4 | How MedCare MSO Actually Helps North Carolina Providers? (illustration 399944, copy + 4 solution checks) | PureWhite |
-| 5 | How Our Medical Billing Services in North Carolina Handle Every Payer (California laws layout 242f0fb, 6 numbered cards) | BackGround |
+| 5 | How Our Medical Billing Services in North Carolina Handle Every Payer (sticky heading card left, 6 payers as a numbered route list right) | BackGround |
 | 6 | North Carolina Payment Rules We Hold Payers To (4 cards, live Why-Choose card style) + "Find Out What North Carolina Payers Still Owe You" CTA | PureWhite |
 | 7 | What's Changing for North Carolina Practices From 2026 to 2028 (live Alabama "How it works" layout, 4 numbered cards) | AzureMist |
 | 8 | Our Specialties (California ce0a3b8; same 10 specialties and links as live) | BackGround |

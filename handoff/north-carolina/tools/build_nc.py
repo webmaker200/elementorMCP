@@ -337,26 +337,36 @@ def end_section(CA):
     return sec
 
 
-def payers_section(ca_sec):
-    """California "Billing Laws and Compliance" layout (242f0fb): numbered icon-box cards in a two-column grid."""
-    sec = ca_sec
-    set_text(find(sec, 'ae498ae'), PAY_H)
-    set_text(find(sec, 'e6b3a4a'), PAY_P)
-    grid = find(sec, '2264b96')
-    tpl = grid['elements'][0]
-    cards = []
-    for k, (t, b) in enumerate(PAYERS):
-        card = copy.deepcopy(tpl)
-        ib, para = card['elements']
-        ib['settings']['title_text'] = t
-        month = '08' if k == 5 else '07'
-        ib['settings']['selected_icon'] = {'value': {'url': NUM_URL.format(month, k + 1), 'id': NUM_ICONS[k]}, 'library': 'svg'}
-        para['settings']['paragraph']['value'] = b
-        add_css(card, HOVER)
-        cards.append(card)
-    grid['elements'] = cards
-    add_css(sec, 'background-color: var(--BackGround);')
-    return sec
+PAYER_STYLE = [(IC['medicaid'], 'var(--DeepSkyBlue)', 'var(--AzureMist)'), (IC['mind'], 'var(--HealthGreen)', 'var(--LightGreenBackground)'),
+               (IC['send'], 'var(--DeepSkyBlue)', 'var(--AzureMist)'), (IC['bldg'], 'var(--Mustard)', 'var(--LightYellowBG)'),
+               (IC['bc'], 'var(--DeepSkyBlue)', 'var(--AzureMist)'), (IC['medicare'], 'var(--HealthGreen)', 'var(--LightGreenBackground)')]
+
+
+def payers_section():
+    """Split layout: sticky heading + intro on the left, the six payers as a stacked route list on the right."""
+    rows = []
+    for k, ((t, b), (icon, c, bg)) in enumerate(zip(PAYERS, PAYER_STYLE)):
+        last = k == len(PAYERS) - 1
+        rows.append(div([
+            div([me.icon_tile(icon, c, 52)], 'flex: 0 0 52px; display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1;'),
+            div([div([p(f'{k + 1:02d}', f'width: auto; color: {c}; font-size: 13px; font-weight: 700; letter-spacing: .08em; padding: 3px 10px; border-radius: 999px; '
+                                        f'background: {bg};'),
+                      h(t, 'h3', f'flex: 1 1 0; min-width: 0; color: {NAVY}; font-size: 1.15rem; font-weight: 600; line-height: 1.35;')],
+                     'width: 100%; display: flex; flex-direction: row; align-items: center; gap: 12px; flex-wrap: wrap;'),
+                 small(b, 'font-size: 14.5px;')],
+                'flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 22px 24px; border-radius: 18px; background: var(--PureWhite); '
+                f'border-left: 4px solid {c}; box-shadow: 0 10px 26px rgba(15, 45, 78, 0.06); ' + HOVER, mobile='padding: 18px;'),
+        ], 'width: 100%; display: flex; flex-direction: row; align-items: flex-start; gap: 18px; position: relative; '
+           + ('' if last else '&::before { content: ""; position: absolute; left: 25px; top: 56px; bottom: -22px; width: 2px; background: var(--LightSkyBlue); }'),
+           mobile_extra='gap: 12px;'))
+    lst = div(rows, 'width: 58%; display: flex; flex-direction: column; gap: 22px;', tablet='width: 100%;')
+    left = div([h2l(PAY_H), body(PAY_P)],
+               'width: 38%; display: flex; flex-direction: column; gap: 18px; position: sticky; top: 120px; padding: 32px; border-radius: 22px; '
+               f'background: linear-gradient(160deg, var(--PureWhite) 0%, var(--AzureMist) 100%); border: 1px solid var(--LightSkyBlue);',
+               tablet='width: 100%; position: static; padding: 0; background: none; border: 0;')
+    r = div([left, lst], 'width: 100%; display: flex; flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 44px;',
+            tablet='flex-direction: column; gap: 28px;')
+    return section([r], 'background-color: var(--BackGround);')
 
 
 def rules_section():
@@ -454,7 +464,7 @@ def build(ca, tx):
     faq['elements'].append({'id': nid(), 'elType': 'widget', 'widgetType': 'html', 'isInner': False, 'elements': [],
                             'settings': {'html': LINK_JS.replace('ma-links', 'nc-links'), '_css_classes': 'nc-links'}})
 
-    page = [hero_section(CA), top_section(), outsource_section(), helps_section(), payers_section(CA['242f0fb']), rules_section(), changes_section(),
+    page = [hero_section(CA), top_section(), outsource_section(), helps_section(), payers_section(), rules_section(), changes_section(),
             spec, why_section(), ehr, experts_section(), regions_section(CA['245b176']), switch_section(), CA['5f5a6aed'], faq, end_section(CA)]
     out = json.loads(re.sub(r'utm_source=[a-z0-9-]+', 'utm_source=' + SLUG, json.dumps(page)))
     seen = set()
