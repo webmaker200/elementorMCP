@@ -772,20 +772,24 @@ def audit(CA):
 
 
 def unnest_links(e):
-    """Elementor refuses a link on an element whose content already holds an <a> ("Nested links").
-    Move every inline paragraph link onto the paragraph's own Link setting so it can be edited in the panel."""
+    """A paragraph that is one link (the phone numbers, "... Billing Services ->") gets the link on its own Link setting, so
+    Elementor never reports "Nested links" for it. Paragraphs with a linked phrase keep inline <a> tags (links are added on the
+    words in the editor) and get a rule that styles every inline link blue + underlined."""
     if e.get('widgetType') == 'e-paragraph':
         val = e['settings'].get('paragraph', {}).get('value', '')
         m = re.findall(r'<a href="([^"]*)">(.*?)</a>', val)
-        if m and all(href == '#' for href, _ in m):
-            whole = re.fullmatch(r'\s*<a href="[^"]*">.*?</a>\s*', val) is not None
-            new = re.sub(r'<a href="[^"]*">(.*?)</a>', r'\1' if whole else r'<span>\1</span>', val)
-            e['settings']['paragraph']['value'] = new
-            e['settings']['link'] = {'$$type': 'link', 'value': {'destination': {'$$type': 'url', 'value': m[0][0]}, 'isTargetBlank': None}}
-            add_css(e, '& > a { color: inherit !important; text-decoration: none !important; transition: opacity .3s ease; } & > a:hover { opacity: .8; } '
-                    + ('color: var(--DeepSkyBlue);' if whole else '& span { color: var(--DeepSkyBlue); text-decoration: underline; }'))
+        whole = bool(m) and re.fullmatch(r'\s*<a href="[^"]*">.*?</a>\s*', val) is not None
+        if whole and m[0][0] == '#':
+            e['settings']['paragraph']['value'] = re.sub(r'<a href="[^"]*">(.*?)</a>', r'\1', val)
+            e['settings']['link'] = {'$$type': 'link', 'value': {'destination': {'$$type': 'url', 'value': '#'}, 'isTargetBlank': None}}
+            add_css(e, 'color: var(--DeepSkyBlue); & > a { color: inherit !important; text-decoration: none !important; transition: opacity .3s ease; } '
+                       '& > a:hover { opacity: .8; }')
+        elif m:
+            add_css(e, '& a { color: var(--DeepSkyBlue) !important; text-decoration: underline !important; text-underline-offset: 3px; } '
+                       '& a:hover { text-decoration: none !important; }')
     for c in e.get('elements', []):
         unnest_links(c)
+
 
 # ---------------------------------------------------------------- build
 def build(ca):
