@@ -767,6 +767,23 @@ def audit(CA):
     return section([panel], SEC)
 
 
+
+def unnest_links(e):
+    """Elementor refuses a link on an element whose content already holds an <a> ("Nested links").
+    Move every inline paragraph link onto the paragraph's own Link setting so it can be edited in the panel."""
+    if e.get('widgetType') == 'e-paragraph':
+        val = e['settings'].get('paragraph', {}).get('value', '')
+        m = re.findall(r'<a href="([^"]*)">(.*?)</a>', val)
+        if m:
+            whole = re.fullmatch(r'\s*<a href="[^"]*">.*?</a>\s*', val) is not None
+            new = re.sub(r'<a href="[^"]*">(.*?)</a>', r'\1' if whole else r'<span>\1</span>', val)
+            e['settings']['paragraph']['value'] = new
+            e['settings']['link'] = {'$$type': 'link', 'value': {'destination': {'$$type': 'url', 'value': m[0][0]}, 'isTargetBlank': None}}
+            add_css(e, '& > a { color: inherit !important; text-decoration: none !important; transition: opacity .3s ease; } & > a:hover { opacity: .8; } '
+                    + ('color: var(--DeepSkyBlue);' if whole else '& span { color: var(--DeepSkyBlue); text-decoration: underline; }'))
+    for c in e.get('elements', []):
+        unnest_links(c)
+
 # ---------------------------------------------------------------- build
 def build(ca):
     random.seed(5150)
@@ -777,6 +794,8 @@ def build(ca):
     page = [div(sections, f'width: 100%; display: flex; flex-direction: column; gap: 0; padding: 0; position: relative; overflow: clip; background: {PAGE_BG};',
                 kind='e-flexbox')]
     out = json.loads(json.dumps(page))
+    for e in out:
+        unnest_links(e)
     seen = set()
     for e in out:
         regen_ids(e, seen)
