@@ -516,8 +516,11 @@ EHRS = [('mh-ehr-simplepractice.webp', 'SimplePractice'), ('mh-ehr-therapynotes.
 
 def ehr():
     note = div([tile('spark', 'white', GRAD_BLUE, 34, 16, '9px'),
-                p('Want more automation? HealUs EHR, Salus AI Scribe, Sophus AI Coder and Maximus PMS support documentation and coding accuracy. '
-                  '<a href="#">Explore our AI Ecosystem</a> or read how an <a href="#">AI scribe helps mental health providers</a>.',
+                p('Want more automation? <a href="https://medcaremso.com/ai-eco-system/ehr/">HealUs EHR</a>, '
+                  '<a href="https://medcaremso.com/ai-eco-system/ai-medical-scribe/">Salus AI Scribe</a>, '
+                  '<a href="https://medcaremso.com/ai-eco-system/ai-medical-coding/">Sophus AI Coder</a> and '
+                  '<a href="https://medcaremso.com/product/medical-billing-software/">Maximus PMS</a> support documentation and coding accuracy. '
+                  '<a href="https://medcaremso.com/ai-eco-system/">Explore our AI Ecosystem</a> or read how an <a href="#">AI scribe helps mental health providers</a>.',
                   f'flex: 1 1 0; min-width: 0; color: {INK}; font-size: 14px; line-height: 1.65; {LINKS}')],
                'width: 100%; display: flex; flex-direction: row; align-items: flex-start; gap: 14px; padding: 20px; ' + CARD)
     left = col([head('Integrations', 'Works With the EHR You Already Use',
@@ -774,7 +777,7 @@ def unnest_links(e):
     if e.get('widgetType') == 'e-paragraph':
         val = e['settings'].get('paragraph', {}).get('value', '')
         m = re.findall(r'<a href="([^"]*)">(.*?)</a>', val)
-        if m:
+        if m and all(href == '#' for href, _ in m):
             whole = re.fullmatch(r'\s*<a href="[^"]*">.*?</a>\s*', val) is not None
             new = re.sub(r'<a href="[^"]*">(.*?)</a>', r'\1' if whole else r'<span>\1</span>', val)
             e['settings']['paragraph']['value'] = new
