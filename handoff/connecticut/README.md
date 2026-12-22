@@ -11,7 +11,7 @@ Build: `python3 tools/build_ct.py` then `python3 tools/deploy_ct.py --public` (o
 | 3 | One Claims System, Five Places to Send Prior Authorizations (copy, 5 authorization routes, example, 4 steps, "Not Sure Where a Prior Authorization Goes?" CTA) | AzureMist |
 | 4 | Connecticut's 2027 Coverage Changes for Adults Without Children (copy + key-figure panel) | PureWhite |
 | 5 | How We Handle Connecticut Billing Laws for Your Practice (8 numbered cards, California laws style) | BackGround |
-| 6 | Medical Billing Experts for Connecticut Practices (3 specialist cards) | PureWhite |
+| 6 | Medical Billing Experts for Connecticut Practices (3 specialist cards on light blue / yellow / green tints) | PureWhite |
 | 7 | Medical Billing and Coding Services in Connecticut (7 cards + "See What Full-Service Billing Would Cost" quote card) | AzureMist |
 | 8 | Connecticut Denials We Prevent (table) | LightGreenBackground |
 | 9 | Specialties We Bill in Connecticut (California ce0a3b8 + doc intro) | PureWhite |

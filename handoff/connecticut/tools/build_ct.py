@@ -317,9 +317,11 @@ def laws_section():
 
 
 def experts_section():
-    cards = [card([me.icon_tile(icon, 'var(--HealthGreen)', 50), h(t, 'h3', f'color: {NAVY}; font-size: 1.2rem; font-weight: 600; line-height: 1.35;'),
-                   small(b)], 'gap: 14px; padding: 30px 26px; border: 1px solid var(--Lightgray); border-top: 4px solid var(--HealthGreen);')
-             for t, b, icon in EXPERTS]
+    cards = []
+    for k, (t, b, icon) in enumerate(EXPERTS):
+        bgc, accent = me.PASTEL[k % 3]        # AzureMist / LightYellowBG / LightGreenBackground with matching accents
+        cards.append(card([me.icon_tile(icon, accent, 50), h(t, 'h3', f'color: {NAVY}; font-size: 1.2rem; font-weight: 600; line-height: 1.35;'), small(b)],
+                          f'gap: 14px; padding: 30px 26px; background: {bgc}; border-top: 4px solid {accent}; box-shadow: none;'))
     return section([head(EX_H, EX_P, wide=True), grid(cards, 3, tablet=1)], 'background-color: var(--PureWhite);')
 
 
