@@ -348,8 +348,10 @@ def how_section(ks_sec):
     set_text(find(sec, '2bb7ff9'), HW_P)
     col = find(sec, '83bf197')
     col['elements'] = [e for e in col['elements'] if e['id'] != 'b844adb']
-    add_css(find(sec, 'eccfe21'), '& img { max-height: 460px !important; width: auto !important; margin: 0 auto; display: block; }')
+    add_css(find(sec, 'eccfe21'), '& img { max-height: 620px !important; width: auto !important; margin: 0 auto; display: block; }')
     add_css(sec, 'align-items: center;')
+    add_css(col, 'align-self: center; justify-content: center;')
+    add_css(find(sec, 'eccfe21'), 'align-self: flex-end;')
     return sec
 
 
