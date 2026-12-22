@@ -430,6 +430,8 @@ def regions_section(ca_sec):
     sec = ca_sec
     set_text(find(sec, '226f454'), REG_H)
     set_text(find(sec, '52b0c66'), REG_P)
+    for bp in ALL_BP:
+        add_css_bp(find(sec, '52b0c66'), bp, 'color: var(--PureWhite) !important; & a { color: var(--PureWhite) !important; }')
     grid = find(sec, '1293631')
     tpl = grid['elements'][0]
     pin = wy.stroke_icon(IC['pin'], '#FFFFFF')
