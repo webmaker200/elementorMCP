@@ -38,6 +38,7 @@ SLUG = 'medical-billing-nebraska'
 DEMO = f'https://medcaremso.com/request-demo/?utm_source={SLUG}'
 HERO_IMG = 376853          # shared placeholder until a Nebraska banner is uploaded
 THUMB = None
+WHY_IMG = 412795        # why-choose-medcare-billing-specialist-navy.webp (supplied by the client)
 
 TITLE = 'Medical Billing Services in Nebraska | MedCare MSO'
 DESC = ("Medical billing services in Nebraska for Medicaid's filing limit, Heritage Health plans, BCBS of Nebraska claims, prompt pay rules and workers' comp "
@@ -351,6 +352,11 @@ def how_section(ks_sec):
     add_css(find(sec, 'eccfe21'), '& img { max-height: 620px !important; width: auto !important; margin: 0 auto; display: block; }')
     add_css(sec, 'align-items: center;')
     add_css(col, 'align-self: center; justify-content: center;')
+    img = find(sec, 'e2c0929')
+    src = img['settings']['image']['value']['src']['value']
+    src['id']['value'] = WHY_IMG
+    src['url'] = None
+    src['alt'] = {'$$type': 'string', 'value': 'MedCare MSO billing specialist with a headset ready to support Nebraska practices'}
     add_css(find(sec, 'eccfe21'), 'align-self: flex-end;')
     return sec
 
