@@ -126,7 +126,7 @@ def hero():
     lead = p('h-lead', 'A practical framework for decision authority, exception review, and responsible automation in U.S. revenue cycle operations.',
              cls=['global-text'], css=t(20, 1.6, SLATE, 400, None, 'max-width: 540px; @media(--tablet_extra){font-size: 18px;} @media(--mobile){font-size: 17px;}'))
     btns = box('h-btns', btn('hb1', 'Download the paper', '#download', 'solid', DOWN, '@media(--mobile){width: 100%;}')
-               + btn('hb2', 'See what’s inside', '#summary', 'line', ARROW, '@media(--mobile){width: 100%;}'),
+               + btn('hb2', 'Request a Demo', 'https://medcaremso.com/request-demo/', 'line', ARROW, '@media(--mobile){width: 100%;}'),
                css='display: flex; flex-direction: row; flex-wrap: wrap; gap: 14px;')
     facts = ''.join(box(f'hf{i}', p(f'hf{i}a', a, css=t(14, 1.5, MUTE)) + p(f'hf{i}b', v, css=t(14, 1.5, INK, 500)), css='display: block; width: max-content;')
                     for i, (a, v) in enumerate((('Published', 'December 2026'), ('Length', '25 pages'), ('Evidence', '12 cited sources'))))
