@@ -10,8 +10,11 @@ Built in Elementor V4 from *MedCare MSO White Paper Design - White Paper Inner P
 - **Icons:** base64 SVG in pseudo-elements; the Media Library refuses SVG uploads.
 - **Media:** cover 412827, page 10 412828, page 20 412829, thumbnail / featured image 412830 (cropped from the cover).
 
+- **Download:** the form's redirect action opens media 412847 (`PDF_URL` in `tools/whp.py`). Checked in a browser with the submission answered locally, so nothing was sent.
+
 ## Open items
-- The 25-page PDF was not in the design file. Once uploaded, set `PDF_URL` in `tools/whp.py` and rebuild (adds the redirect action), or add Redirect in the form's "Actions after submit".
+- The cover image and "Published" line on the page say October 2026; the PDF cover says December 2026.
+- The PDF's last page links to medcaremso.com/demo, which returns 404.
 - ACF fields for the archive card (`thumbnail_image` = 412830, `thumbnail_text`, `download_link`) can only be set in the WordPress editor: they are not in REST and XML-RPC silently drops them.
 - The form has not been test-submitted: it emails the same three recipients as the other white papers.
 

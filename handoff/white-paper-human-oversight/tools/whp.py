@@ -14,7 +14,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 M = json.load(open(os.path.join(HERE, '..', 'media.json')))
 SITE = 'https://medcaredemo.online/medcare/'
-PDF_URL = ''
+PDF_URL = 'https://medcaredemo.online/medcare/wp-content/uploads/2026/12/MedCare-MSO-Human-Oversight-White-Paper-December-2026.pdf'
 W = 'white-paper-human-oversight-rcm-'
 
 INK, SLATE, MUTE, BLUE, BLUE_H, NAVY, WASH = '#14212B', '#4A5966', '#566470', '#0367A1', '#034D77', '#023B5C', '#F3F8FC'
