@@ -9,6 +9,8 @@ ALT = {W + 'cover': 'Cover of the white paper: a clinician reviewing performance
        W + 'page-10': 'White paper page 10: a three-level decision authority model',
        W + 'page-20': 'White paper page 20: the oversight scorecard',
        W + 'thumbnail': 'A clinician reviewing performance data with a colleague'}
+for k in ('cover', 'thumbnail'):  # December 2026 edition
+    ALT[W + k + '-december-2026'] = ALT[W + k]
 TYPES = {'.webp': 'image/webp'}
 reg = json.load(open(REG)) if os.path.exists(REG) else {}
 for f in sorted(os.listdir(A)):

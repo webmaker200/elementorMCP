@@ -129,7 +129,7 @@ def hero():
                + btn('hb2', 'See what’s inside', '#summary', 'line', ARROW, '@media(--mobile){width: 100%;}'),
                css='display: flex; flex-direction: row; flex-wrap: wrap; gap: 14px;')
     facts = ''.join(box(f'hf{i}', p(f'hf{i}a', a, css=t(14, 1.5, MUTE)) + p(f'hf{i}b', v, css=t(14, 1.5, INK, 500)), css='display: block; width: max-content;')
-                    for i, (a, v) in enumerate((('Published', 'October 2026'), ('Length', '25 pages'), ('Evidence', '12 cited sources'))))
+                    for i, (a, v) in enumerate((('Published', 'December 2026'), ('Length', '25 pages'), ('Evidence', '12 cited sources'))))
     facts = box('hf', facts, css=('display: flex; flex-direction: row; flex-wrap: wrap; column-gap: 44px; row-gap: 16px; margin-top: 12px; padding-block-start: 24px; '
                                   'border-top: 1px solid rgba(3,103,161,0.16);'))
     left = box('h-l', crumbs + h1 + lead + btns + facts,
@@ -139,7 +139,7 @@ def hero():
     ring = '0px 0px 0px 1px rgba(3,103,161,0.12), '
     stack = box('h-r', img('hi3', 'page-20', page + f'right: 0px; top: 11%; width: 60%; box-shadow: {ring}0px 24px 60px 0px rgba(2,40,66,0.12);')
                 + img('hi2', 'page-10', page + f'right: 12%; top: 5.5%; width: 67%; box-shadow: {ring}0px 24px 60px 0px rgba(2,40,66,0.16);')
-                + img('hi1', 'cover', page + f'left: 0px; top: 0px; width: 76%; box-shadow: {ring}0px 36px 80px -10px rgba(2,40,66,0.38);',
+                + img('hi1', 'cover-december-2026', page + f'left: 0px; top: 0px; width: 76%; box-shadow: {ring}0px 36px 80px -10px rgba(2,40,66,0.38);',
                       'Cover of the white paper: a clinician reviewing performance data with a colleague'),
                 css='display: block; position: relative; width: 42%; max-width: 540px; aspect-ratio: 540 / 560; '
                     '@media(--mobile_extra){width: 100%; margin-inline: auto;}')

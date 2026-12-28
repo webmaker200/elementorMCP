@@ -28,7 +28,7 @@ def data(pid):
 if not os.path.exists(IDF):
     r = mcp.rest('POST', 'wp/v2/whitepaper?_fields=id,status,link,template', {
         'title': TITLE, 'slug': SLUG, 'status': 'draft', 'excerpt': DESC, 'template': 'elementor_header_footer',
-        'featured_media': whp.M[whp.W + 'thumbnail']['id'],
+        'featured_media': whp.M[whp.W + 'thumbnail-december-2026']['id'],
         'meta': {'_elementor_edit_mode': 'builder', '_elementor_template_type': 'wp-post',
                  '_yoast_wpseo_title': TITLE + ' | MedCare MSO', '_yoast_wpseo_metadesc': DESC}})
     print(r); open(IDF, 'w').write(str(r['id']))
