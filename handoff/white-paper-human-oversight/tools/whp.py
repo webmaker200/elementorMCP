@@ -14,6 +14,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 M = json.load(open(os.path.join(HERE, '..', 'media.json')))
 SITE = 'https://medcaredemo.online/medcare/'
+DEMO_URL = 'https://medcaremso.com/request-demo/'  # live site, on request
 PDF_URL = 'https://medcaredemo.online/medcare/wp-content/uploads/2026/12/MedCare-MSO-Human-Oversight-White-Paper-December-2026.pdf'
 W = 'white-paper-human-oversight-rcm-'
 
@@ -126,7 +127,7 @@ def hero():
     lead = p('h-lead', 'A practical framework for decision authority, exception review, and responsible automation in U.S. revenue cycle operations.',
              cls=['global-text'], css=t(20, 1.6, SLATE, 400, None, 'max-width: 540px; @media(--tablet_extra){font-size: 18px;} @media(--mobile){font-size: 17px;}'))
     btns = box('h-btns', btn('hb1', 'Download the paper', '#download', 'solid', DOWN, '@media(--mobile){width: 100%;}')
-               + btn('hb2', 'Request a Demo', 'https://medcaremso.com/request-demo/', 'line', ARROW, '@media(--mobile){width: 100%;}'),
+               + btn('hb2', 'Request a Demo', DEMO_URL, 'line', ARROW, '@media(--mobile){width: 100%;}'),
                css='display: flex; flex-direction: row; flex-wrap: wrap; gap: 14px;')
     facts = ''.join(box(f'hf{i}', p(f'hf{i}a', a, css=t(14, 1.5, MUTE)) + p(f'hf{i}b', v, css=t(14, 1.5, INK, 500)), css='display: block; width: max-content;')
                     for i, (a, v) in enumerate((('Published', 'December 2026'), ('Length', '25 pages'), ('Evidence', '12 cited sources'))))
@@ -188,7 +189,7 @@ def form():
                     'background-position: center center; background-repeat: no-repeat; background-size: 20px 20px;}'))
                + h('ok-h', 'h2', 'Thank you, your paper is ready', css=t(24, 1.25, INK, 500, '-0.03em'))
                + p('ok-p', 'Want to see how named ownership, exception review, and audit trails work in everyday billing?', css=t(15, 1.65, SLATE))
-               + btn('ok-b', 'Book a demo', SITE + 'request-demo/', 'line'),
+               + btn('ok-b', 'Book a demo', DEMO_URL, 'line'),
                css='display: flex; flex-direction: column; align-items: flex-start; gap: 16px; text-align: left;')
     kids += b.el('e-form-success-message', 'f-ok', done, css='padding: 0px; background-color: transparent; text-align: left;')
     kids += b.el('e-form-error-message', 'f-err', p('f-errt', 'Something went wrong. Please check the fields and try again.', css=t(14, 1.5, '#B3261E')),
@@ -241,7 +242,7 @@ def demo():
     call = box('d-c', p('d-cl', 'Call us at', css=t(13, 1.5, '#9CD8F6'))
                + box('d-ca', p('d-cn', '800-640-6409', css=t(24, 1.3, '#FFFFFF', 400, '-0.02em', 'white-space: nowrap;')), link='tel:+18006406409',
                      css=f'display: block; width: max-content; text-decoration: none; {FOCUS}'), css='display: flex; flex-direction: column; gap: 2px; width: max-content;')
-    right = box('d-r', call + btn('d-b', 'Request demo', SITE + 'request-demo/', 'white'),
+    right = box('d-r', call + btn('d-b', 'Request demo', DEMO_URL, 'white'),
                 css='display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 40px; row-gap: 24px; width: auto; max-width: 100%;')
     band = box('d', left + right, css=(f'display: flex; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 48px; row-gap: 28px; '
                                        f'width: 100%; padding: 48px; border-radius: 24px; background-color: {NAVY}; @media(--tablet){{padding: 38px;}} @media(--mobile){{padding: 28px;}}'))
