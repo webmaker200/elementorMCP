@@ -4,7 +4,7 @@
     "title": "Case study: archive card",
     "fields": [
       {
-        "key": "field_csl_client",
+        "key": "field_cslclient",
         "label": "Client name",
         "name": "case_study_client",
         "type": "text",
@@ -23,7 +23,7 @@
         "maxlength": ""
       },
       {
-        "key": "field_csl_tag",
+        "key": "field_csltag",
         "label": "Tag",
         "name": "case_study_tag",
         "type": "text",
@@ -42,7 +42,7 @@
         "maxlength": ""
       },
       {
-        "key": "field_csl_category",
+        "key": "field_cslcategory",
         "label": "Filter tab",
         "name": "case_study_category",
         "type": "text",
@@ -61,7 +61,7 @@
         "maxlength": ""
       },
       {
-        "key": "field_csl_from",
+        "key": "field_cslfrom",
         "label": "Starting value (optional)",
         "name": "case_study_from",
         "type": "text",
@@ -80,7 +80,7 @@
         "maxlength": ""
       },
       {
-        "key": "field_csl_stat",
+        "key": "field_cslstat",
         "label": "Main figure",
         "name": "case_study_stat",
         "type": "text",
@@ -99,7 +99,7 @@
         "maxlength": ""
       },
       {
-        "key": "field_csl_stat_label",
+        "key": "field_cslstatlabel",
         "label": "Main figure label",
         "name": "case_study_stat_label",
         "type": "text",
@@ -118,7 +118,7 @@
         "maxlength": ""
       },
       {
-        "key": "field_csl_stat_note",
+        "key": "field_cslstatnote",
         "label": "Extra note (optional)",
         "name": "case_study_stat_note",
         "type": "text",
@@ -137,7 +137,7 @@
         "maxlength": ""
       },
       {
-        "key": "field_csl_period",
+        "key": "field_cslperiod",
         "label": "Period (optional)",
         "name": "case_study_period",
         "type": "text",
@@ -156,7 +156,7 @@
         "maxlength": ""
       },
       {
-        "key": "field_csl_stat_2",
+        "key": "field_cslstat2",
         "label": "Second figure (optional)",
         "name": "case_study_stat_2",
         "type": "text",
@@ -175,7 +175,7 @@
         "maxlength": ""
       },
       {
-        "key": "field_csl_stat_2_label",
+        "key": "field_cslstat2label",
         "label": "Second figure label",
         "name": "case_study_stat_2_label",
         "type": "text",
@@ -194,7 +194,7 @@
         "maxlength": ""
       },
       {
-        "key": "field_csl_stat_3",
+        "key": "field_cslstat3",
         "label": "Third figure (optional)",
         "name": "case_study_stat_3",
         "type": "text",
@@ -213,7 +213,7 @@
         "maxlength": ""
       },
       {
-        "key": "field_csl_stat_3_label",
+        "key": "field_cslstat3label",
         "label": "Third figure label",
         "name": "case_study_stat_3_label",
         "type": "text",
@@ -232,7 +232,7 @@
         "maxlength": ""
       },
       {
-        "key": "field_csl_summary",
+        "key": "field_cslsummary",
         "label": "Short summary",
         "name": "case_study_summary",
         "type": "textarea",
