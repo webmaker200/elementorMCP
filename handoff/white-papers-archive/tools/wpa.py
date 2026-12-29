@@ -157,6 +157,23 @@ def section(cid, kids, css, anchor=None):
     return el('e-flexbox', cid, kids, cfg, 'display: flex; flex-direction: column; align-items: stretch; width: 100%; position: relative; ' + css, cls=['parent-container'])
 
 
+def callback():
+    row = lambda cid, a, v, url: box(cid, p(cid + 'a', a, t(15, 1.5, '#FFFFFF') + 'opacity: 0.75;') + p(cid + 'b', v, t(15, 1.5, '#FFFFFF')), (
+        f'display: flex; flex-direction: row; justify-content: space-between; gap: 12px; width: 100%; padding: 14px 0px; border-top: 1px solid rgba(255,255,255,0.2); text-decoration: none; {FOCUS}'), link=url)
+    return section('s-call', box('call', box('call-l', p('call-e', 'Your growth, our promise', t(12, 1.4, '#9CD8F6', 500, '0.12em', 'text-transform: uppercase;'))
+                                             + h('call-t', 'h2', 'Schedule a free demo', t('clamp(32px,4vw,52px)', 1.08, '#FFFFFF', 300, '-0.045em') + at(BPS, 'font-size: clamp(32px,4vw,52px); line-height: 1.08;'))
+                                             + p('call-p', 'A member of our team will get in touch with you in 12 hours. If you’d like to talk to someone now, give us a call at <span>800-640-6409</span>.', t(16, 1.7, '#FFFFFF', 400, None, 'max-width: 520px;') + 'opacity: 0.92;'),
+                                             'display: flex; flex-direction: column; gap: 20px; width: 48%; ' + at(('tablet', 'mobile_extra', 'mobile'), 'width: 100%;'))
+                                 + box('call-r', p('call-k', 'Talk to a billing expert', t(12, 1.4, '#9CD8F6', 500, '0.12em', 'text-transform: uppercase;'))
+                                       + pill('call-b', 'Request demo', DEMO_URL, '#FFFFFF', css='width: 100%; margin: 18px 0px;', hover='rgba(255,255,255,0.2)', bg='rgba(255,255,255,0.1)')
+                                       + row('r1', 'Phone', '800-640-6409', 'tel:+18006406409') + row('r2', 'Email', 'info@medcaremso.com', 'mailto:info@medcaremso.com'),
+                                       'display: flex; flex-direction: column; gap: 0px; width: 46%; box-sizing: border-box; padding: 28px 28px 14px; border-radius: 16px; background-color: rgba(255,255,255,0.1); box-shadow: inset 0px 0px 0px 1px rgba(255,255,255,0.25); '
+                                       + at(('tablet', 'mobile_extra', 'mobile'), 'width: 100%;') + '@media(--mobile){padding: 20px 20px 8px;}'),
+                                 'display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 48px; width: 100%; box-sizing: border-box; padding: clamp(28px,5vw,64px); border-radius: 24px; '
+                                 + BAND + 'box-shadow: 0px 40px 90px -40px rgba(2,40,66,0.5); ' + at(('tablet', 'mobile_extra', 'mobile'), 'flex-direction: column; align-items: stretch; gap: 32px;')),
+                   'padding-top: 56px; padding-bottom: 80px;', anchor='callback')
+
+
 def archive():
     h1 = 'clamp(56px,8vw,112px)'
     crumbs = box('crumb', p('c1', 'Resources', t(13, 1.5, MUTE)) + p('c2', '/', t(13, 1.5, MUTE)) + p('c3', 'White papers', t(13, 1.5, INK)),
@@ -185,21 +202,7 @@ def archive():
                    t(16, 1.7, SLATE) + 'width: 47%; ' + at(('tablet', 'mobile_extra', 'mobile'), 'width: 100%;')),
                'display: flex; flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 24px; width: 100%; ' + at(('tablet', 'mobile_extra', 'mobile'), 'flex-direction: column; align-items: flex-start;'))
     library = section('s-lib', head + box('slot-grid', '', 'width: 100%; display: flex; flex-direction: column; gap: 24px;', wpl='slot-grid'), 'gap: 24px; padding-top: 56px; padding-bottom: 56px;', anchor='library')
-    row = lambda cid, a, v, url: box(cid, p(cid + 'a', a, t(15, 1.5, '#FFFFFF') + 'opacity: 0.75;') + p(cid + 'b', v, t(15, 1.5, '#FFFFFF')), (
-        f'display: flex; flex-direction: row; justify-content: space-between; gap: 12px; width: 100%; padding: 14px 0px; border-top: 1px solid rgba(255,255,255,0.2); text-decoration: none; {FOCUS}'), link=url)
-    call = section('s-call', box('call', box('call-l', p('call-e', 'Your growth, our promise', t(12, 1.4, '#9CD8F6', 500, '0.12em', 'text-transform: uppercase;'))
-                                             + h('call-t', 'h2', 'Schedule a free demo', t('clamp(32px,4vw,52px)', 1.08, '#FFFFFF', 300, '-0.045em') + at(BPS, 'font-size: clamp(32px,4vw,52px); line-height: 1.08;'))
-                                             + p('call-p', 'A member of our team will get in touch with you in 12 hours. If you’d like to talk to someone now, give us a call at <span>800-640-6409</span>.', t(16, 1.7, '#FFFFFF', 400, None, 'max-width: 520px;') + 'opacity: 0.92;'),
-                                             'display: flex; flex-direction: column; gap: 20px; width: 48%; ' + at(('tablet', 'mobile_extra', 'mobile'), 'width: 100%;'))
-                                 + box('call-r', p('call-k', 'Talk to a billing expert', t(12, 1.4, '#9CD8F6', 500, '0.12em', 'text-transform: uppercase;'))
-                                       + pill('call-b', 'Request demo', DEMO_URL, '#FFFFFF', css='width: 100%; margin: 18px 0px;', hover='rgba(255,255,255,0.2)', bg='rgba(255,255,255,0.1)')
-                                       + row('r1', 'Phone', '800-640-6409', 'tel:+18006406409') + row('r2', 'Email', 'info@medcaremso.com', 'mailto:info@medcaremso.com'),
-                                       'display: flex; flex-direction: column; gap: 0px; width: 46%; box-sizing: border-box; padding: 28px 28px 14px; border-radius: 16px; background-color: rgba(255,255,255,0.1); box-shadow: inset 0px 0px 0px 1px rgba(255,255,255,0.25); '
-                                       + at(('tablet', 'mobile_extra', 'mobile'), 'width: 100%;') + '@media(--mobile){padding: 20px 20px 8px;}'),
-                                 'display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 48px; width: 100%; box-sizing: border-box; padding: clamp(28px,5vw,64px); border-radius: 24px; '
-                                 + BAND + 'box-shadow: 0px 40px 90px -40px rgba(2,40,66,0.5); ' + at(('tablet', 'mobile_extra', 'mobile'), 'flex-direction: column; align-items: stretch; gap: 32px;')),
-                   'padding-top: 56px; padding-bottom: 80px;', anchor='callback')
-    return el('e-flexbox', 'page', hero + featured + library + call, {}, (
+    return el('e-flexbox', 'page', hero + featured + library + callback(), {}, (
         f'display: flex; flex-direction: column; align-items: stretch; gap: 0px; width: 100%; padding: 0px; background-color: {WASH}; '
         'background-image: radial-gradient(60% 900px at 85% 0px, rgba(156,216,246,0.18), transparent 70%), radial-gradient(50% 900px at 0% 0px, rgba(156,216,246,0.28), transparent 70%);'), wpl='page')
 

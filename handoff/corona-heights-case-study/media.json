@@ -1,0 +1,18 @@
+{
+ "hero": {
+  "id": 412942,
+  "url": "https://medcaredemo.online/medcare/wp-content/uploads/2026/12/corona-heights-surgeon-reviewing-tablet.webp"
+ },
+ "setup": {
+  "id": 412943,
+  "url": "https://medcaredemo.online/medcare/wp-content/uploads/2026/12/corona-heights-icon-infrastructure-setup.png"
+ },
+ "rcm": {
+  "id": 412944,
+  "url": "https://medcaredemo.online/medcare/wp-content/uploads/2026/12/corona-heights-icon-revenue-cycle-management.png"
+ },
+ "prevention": {
+  "id": 412945,
+  "url": "https://medcaredemo.online/medcare/wp-content/uploads/2026/12/corona-heights-icon-prevention-follow-up.png"
+ }
+}

@@ -1,0 +1,22 @@
+<style>
+/* Corona Heights case study: what Elementor's local styles can't hold */
+html{scroll-behavior:smooth}
+/* "Monthly collections" card on the banner photo: floats all the time, no hover needed */
+@keyframes chs-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+[data-chs=float]{animation:chs-float 5s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
+/* gradient text */
+[data-chs=h] span,[data-chs=num]{background:linear-gradient(95deg,#2F7D6B 0%,#3E8F6A 40%,#0367A1 100%);-webkit-background-clip:text;background-clip:text;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:transparent!important}
+[data-chs=h] span{font-weight:400;padding-bottom:.08em}
+/* hovers that reach into a card */
+[data-chs=photo]:hover img{transform:scale(1.04)}
+[data-chs=card3]:hover [data-chs=badge]{transform:scale(1.12) rotate(-6deg);background-color:#D6EDFB}
+[data-chs=card3]:hover [data-chs=dot]{transform:scale(1.4);box-shadow:0 0 0 7px rgba(3,103,161,.14)}
+@keyframes chs-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+[data-chs=fill]{transform-origin:left center}
+[data-chs=panel]:hover [data-chs=fill]{animation:chs-grow .9s cubic-bezier(.2,0,0,1)}
+/* dividers and leftover grid cells */
+@media (min-width:1025px){[data-chs=cell]+[data-chs=cell]{box-shadow:-1px 0 0 rgba(3,103,161,.1)}}
+@media (min-width:768px) and (max-width:1024px){[data-chs=card3]:nth-child(3){grid-column:1/-1}[data-chs=kpi]{grid-column:span 2}[data-chs=kpi]:nth-child(n+4){grid-column:span 3}}
+@media (max-width:767px){[data-chs=kpi]:nth-child(5){grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-chs=page] *{animation:none!important;transition:none!important}}
+</style>

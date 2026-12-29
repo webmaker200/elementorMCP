@@ -1,0 +1,273 @@
+[
+  {
+    "key": "group_case_study_archive_card",
+    "title": "Case study: archive card",
+    "fields": [
+      {
+        "key": "field_csl_client",
+        "label": "Client name",
+        "name": "case_study_client",
+        "type": "text",
+        "instructions": "Small line above the card title, e.g. Corona Heights Surgery Center",
+        "required": 0,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "50",
+          "class": "",
+          "id": ""
+        },
+        "default_value": "",
+        "placeholder": "",
+        "prepend": "",
+        "append": "",
+        "maxlength": ""
+      },
+      {
+        "key": "field_csl_tag",
+        "label": "Tag",
+        "name": "case_study_tag",
+        "type": "text",
+        "instructions": "Chip on the photo, e.g. Revenue cycle",
+        "required": 0,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "50",
+          "class": "",
+          "id": ""
+        },
+        "default_value": "",
+        "placeholder": "",
+        "prepend": "",
+        "append": "",
+        "maxlength": ""
+      },
+      {
+        "key": "field_csl_category",
+        "label": "Filter tab",
+        "name": "case_study_category",
+        "type": "text",
+        "instructions": "Which tab it is listed under. Use the same wording as the other studies, e.g. Billing & collections",
+        "required": 0,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "50",
+          "class": "",
+          "id": ""
+        },
+        "default_value": "",
+        "placeholder": "",
+        "prepend": "",
+        "append": "",
+        "maxlength": ""
+      },
+      {
+        "key": "field_csl_from",
+        "label": "Starting value (optional)",
+        "name": "case_study_from",
+        "type": "text",
+        "instructions": "Shown crossed out before the main figure, e.g. $9K",
+        "required": 0,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "50",
+          "class": "",
+          "id": ""
+        },
+        "default_value": "",
+        "placeholder": "",
+        "prepend": "",
+        "append": "",
+        "maxlength": ""
+      },
+      {
+        "key": "field_csl_stat",
+        "label": "Main figure",
+        "name": "case_study_stat",
+        "type": "text",
+        "instructions": "e.g. ~$500K",
+        "required": 0,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "50",
+          "class": "",
+          "id": ""
+        },
+        "default_value": "",
+        "placeholder": "",
+        "prepend": "",
+        "append": "",
+        "maxlength": ""
+      },
+      {
+        "key": "field_csl_stat_label",
+        "label": "Main figure label",
+        "name": "case_study_stat_label",
+        "type": "text",
+        "instructions": "e.g. Monthly collections",
+        "required": 0,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "50",
+          "class": "",
+          "id": ""
+        },
+        "default_value": "",
+        "placeholder": "",
+        "prepend": "",
+        "append": "",
+        "maxlength": ""
+      },
+      {
+        "key": "field_csl_stat_note",
+        "label": "Extra note (optional)",
+        "name": "case_study_stat_note",
+        "type": "text",
+        "instructions": "Added after the label on the card, e.g. 19 days in A/R",
+        "required": 0,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "50",
+          "class": "",
+          "id": ""
+        },
+        "default_value": "",
+        "placeholder": "",
+        "prepend": "",
+        "append": "",
+        "maxlength": ""
+      },
+      {
+        "key": "field_csl_period",
+        "label": "Period (optional)",
+        "name": "case_study_period",
+        "type": "text",
+        "instructions": "Featured banner chip, e.g. 12 months",
+        "required": 0,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "50",
+          "class": "",
+          "id": ""
+        },
+        "default_value": "",
+        "placeholder": "",
+        "prepend": "",
+        "append": "",
+        "maxlength": ""
+      },
+      {
+        "key": "field_csl_stat_2",
+        "label": "Second figure (optional)",
+        "name": "case_study_stat_2",
+        "type": "text",
+        "instructions": "Featured banner only, e.g. 99.47%",
+        "required": 0,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "50",
+          "class": "",
+          "id": ""
+        },
+        "default_value": "",
+        "placeholder": "",
+        "prepend": "",
+        "append": "",
+        "maxlength": ""
+      },
+      {
+        "key": "field_csl_stat_2_label",
+        "label": "Second figure label",
+        "name": "case_study_stat_2_label",
+        "type": "text",
+        "instructions": "e.g. Clean claim ratio",
+        "required": 0,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "50",
+          "class": "",
+          "id": ""
+        },
+        "default_value": "",
+        "placeholder": "",
+        "prepend": "",
+        "append": "",
+        "maxlength": ""
+      },
+      {
+        "key": "field_csl_stat_3",
+        "label": "Third figure (optional)",
+        "name": "case_study_stat_3",
+        "type": "text",
+        "instructions": "Featured banner only, e.g. 19",
+        "required": 0,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "50",
+          "class": "",
+          "id": ""
+        },
+        "default_value": "",
+        "placeholder": "",
+        "prepend": "",
+        "append": "",
+        "maxlength": ""
+      },
+      {
+        "key": "field_csl_stat_3_label",
+        "label": "Third figure label",
+        "name": "case_study_stat_3_label",
+        "type": "text",
+        "instructions": "e.g. Days in A/R",
+        "required": 0,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "50",
+          "class": "",
+          "id": ""
+        },
+        "default_value": "",
+        "placeholder": "",
+        "prepend": "",
+        "append": "",
+        "maxlength": ""
+      },
+      {
+        "key": "field_csl_summary",
+        "label": "Short summary",
+        "name": "case_study_summary",
+        "type": "textarea",
+        "instructions": "Text in the featured banner. Also used on the card when Thumbnail Text is empty.",
+        "required": 0,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        },
+        "default_value": "",
+        "placeholder": "",
+        "rows": 3,
+        "new_lines": "",
+        "maxlength": ""
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "case-study"
+        }
+      ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Read by the case studies archive (/case-studies/).",
+    "show_in_rest": 0
+  }
+]

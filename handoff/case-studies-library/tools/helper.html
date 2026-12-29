@@ -1,0 +1,81 @@
+<style>
+html{scroll-behavior:smooth}
+[data-csl=page] :is(p,h1,h2,h3){text-wrap:pretty}
+[data-csl=page] #library{scroll-margin-top:90px}
+/* empty dynamic fields leave no gap; text and image fall back to the second source */
+[data-csl=cat],[data-csl=date],[data-csl=new]:not(.is-new),
+:is([data-csl=tag],[data-csl=chip],[data-csl=client],[data-csl=from],[data-csl=num],[data-csl=num-label],[data-csl=num-note],[data-csl=text]):empty,
+[data-csl=from]:empty~[data-csl=arrow],:is([data-csl=tile],[data-csl=stat]):has([data-csl=num]:empty),
+[data-csl=client]:not(:empty)~[data-csl=client-fallback],[data-csl=text]:not(:empty)~[data-csl=text-fallback],
+[data-csl=thumb][src]:not([src=""]):not([src*=placeholder])~[data-csl=thumb-fallback],[data-csl=thumb]:is(:not([src]),[src=""],[src*=placeholder]){display:none!important}
+[data-csl=num-note]::before{content:"\00a0\00b7\00a0";position:static;display:inline}
+[data-csl=text],[data-csl=text-fallback]{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+[data-csl=banner] :is([data-csl=text],[data-csl=text-fallback]){-webkit-line-clamp:6}
+/* the glass card on the banner photo moves all the time; photo zoom and button fill on card hover */
+@keyframes csl-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+[data-csl=float]{animation:csl-float 5s cubic-bezier(.45,0,.55,1) infinite}
+:is([data-csl=thumb],[data-csl=thumb-fallback]){transition:transform .6s cubic-bezier(.2,0,0,1)}
+:is([data-csl=card],[data-csl=banner]):is(:hover,:focus-visible) :is([data-csl=thumb],[data-csl=thumb-fallback]){transform:scale(1.05)}
+[data-csl=foot]::after{transition:transform .25s cubic-bezier(.2,0,0,1),background-color .25s cubic-bezier(.2,0,0,1)}
+[data-csl=card]:is(:hover,:focus-visible) [data-csl=foot]::after{transform:translateX(3px);background-color:#EAF5FF}
+[data-csl=banner]:is(:hover,:focus-visible) [data-csl=b-btn]{background-color:rgba(255,255,255,.25)}
+[data-csl=page] h1[data-csl=h1] span{display:block;width:max-content;font-weight:400;padding-bottom:.06em}
+[data-csl=page] h2[data-csl=h2] span{font-weight:400}
+[data-csl=num]{background:linear-gradient(95deg,#486323 0%,#5E8A2C 50%,#6E9E36 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;width:max-content;max-width:100%;white-space:nowrap}
+[data-csl=h1] span,[data-csl=h2] span{background:linear-gradient(95deg,#023B5C 0%,#0367A1 45%,#3A96CC 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+[data-csl=hero-photo]{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 34%),linear-gradient(0deg,transparent 0%,#000 22%),linear-gradient(180deg,transparent 0%,#000 14%);mask-image:linear-gradient(90deg,transparent 0%,#000 34%),linear-gradient(0deg,transparent 0%,#000 22%),linear-gradient(180deg,transparent 0%,#000 14%);-webkit-mask-composite:source-in;mask-composite:intersect}
+@media (max-width:1024px){[data-csl=hero-photo]{-webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 35%),linear-gradient(90deg,transparent 0%,#000 25%,#000 75%,transparent 100%);mask-image:linear-gradient(0deg,transparent 0%,#000 35%),linear-gradient(90deg,transparent 0%,#000 25%,#000 75%,transparent 100%)}}
+[data-csl=page] #callback p span{white-space:nowrap}
+/* filter bar and "Show all" button (built by the script below) */
+.csl-hide{display:none!important}
+.csl-bar{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px;padding:6px;border-radius:999px;width:max-content;max-width:100%;box-sizing:border-box;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 1px rgba(3,103,161,.08),0 20px 50px -30px rgba(2,40,66,.25)}
+.csl-bar::-webkit-scrollbar{display:none}
+.elementor .csl-bar button,.elementor .csl-more{font-family:var(--Poppins),sans-serif;text-transform:none;letter-spacing:0;line-height:1;cursor:pointer;margin:0}
+.elementor .csl-bar button{display:inline-flex;flex:none;align-items:center;gap:8px;height:40px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#14212B;font-size:14px;font-weight:400;white-space:nowrap;transition:all .2s cubic-bezier(.2,0,0,1)}
+.elementor .csl-bar button span{font-size:12px;font-weight:500;opacity:.8}
+.elementor .csl-bar button:hover{background:rgba(255,255,255,.8);color:#0367A1}
+.elementor .csl-bar button[aria-pressed=true]{font-weight:500;color:#0367A1;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 2px #0367A1}
+.elementor .csl-more{display:flex;align-items:center;gap:10px;height:48px;margin:0 auto;padding:0 5px 0 22px;border:2px solid #0367A1;border-radius:999px;background:rgba(255,255,255,.3);color:#0367A1;font-size:14px;font-weight:500;transition:background .25s cubic-bezier(.2,0,0,1)}
+.elementor .csl-more:hover{background:rgba(255,255,255,.65);color:#0367A1}
+.csl-more svg{box-sizing:border-box;width:34px;height:34px;padding:7px;border:2px solid #0367A1;border-radius:999px;transition:transform .25s}
+.csl-more[aria-expanded=true] svg{transform:rotate(180deg)}
+.csl-bar button:focus-visible,.csl-more:focus-visible{outline:3px solid #3A96CC;outline-offset:2px}
+/* the footer's orange "Schedule a free Demo" strip repeats this page's demo band */
+body:has([data-csl=page]) [data-elementor-type=footer]>[data-id="11278b4"]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-csl=page] *{transition:none!important;animation:none!important}}
+</style>
+<script>
+/* Case studies library: reads the cards the Loop Grid printed, so new posts need no change here.
+   The tabs come from each post's case_study_category; capital letters and extra spaces are ignored when matching. */
+(function () {
+  var LIMIT = 6, NEW_DAYS = 30, slot = document.currentScript.closest('[data-csl=slot-grid]') || document.querySelector('[data-csl=slot-grid]');
+  var items = [].slice.call(slot.querySelectorAll('.e-loop-item'));
+  if (!items.length) return;
+  var filter = 'All', open = false, order = [], count = { All: items.length }, names = {}, bar = document.createElement('div'), more = document.createElement('button');
+  var text = function (el, k) { var n = el.querySelector('[data-csl="' + k + '"]'); return n ? n.textContent.trim() : ''; };
+  items.forEach(function (it) {
+    var name = text(it, 'cat').replace(/\s+/g, ' '), key = name.toLowerCase();
+    it.cslCat = names[key] || (names[key] = name);
+    if (name) { if (!count[it.cslCat]) { count[it.cslCat] = 0; order.push(it.cslCat); } count[it.cslCat]++; }
+    var born = Date.parse(text(it, 'date')), chip = it.querySelector('[data-csl=new]');
+    if (chip && born && Date.now() - born < NEW_DAYS * 864e5) chip.classList.add('is-new');
+  });
+  function draw() {
+    var n = 0;
+    items.forEach(function (it) { var hit = filter === 'All' || it.cslCat === filter; if (hit) n++; it.classList.toggle('csl-hide', !hit || (!open && n > LIMIT)); });
+    [].forEach.call(bar.children, function (b) { b.setAttribute('aria-pressed', String(b.cslKey === filter)); });
+    more.classList.toggle('csl-hide', n <= LIMIT); more.setAttribute('aria-expanded', String(open));
+    more.firstChild.textContent = open ? 'Show fewer' : 'Show all ' + n + ' case studies';
+  }
+  bar.className = 'csl-bar'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Filter case studies by service');
+  ['All'].concat(order).forEach(function (k) {
+    var b = document.createElement('button'), s = document.createElement('span'); b.type = 'button'; b.cslKey = k; b.textContent = k; s.textContent = count[k]; b.appendChild(s);
+    b.addEventListener('click', function () { filter = k; open = false; draw(); }); bar.appendChild(b);
+  });
+  more.type = 'button'; more.className = 'csl-more';
+  more.innerHTML = '<span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg>';
+  more.addEventListener('click', function () { open = !open; draw(); if (!open) slot.scrollIntoView({ block: 'start' }); });
+  if (order.length) slot.insertBefore(bar, slot.firstChild);
+  slot.appendChild(more); draw();
+})();
+</script>
