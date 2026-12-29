@@ -9,7 +9,7 @@ Live: https://medcaredemo.online/medcare/whitepapers/ (demo site)
 | White Papers Library – Card | 412886 | Loop item: one paper in the grid |
 | White Paper Archive (old) | 384914 | Kept, no display condition |
 
-- Banner = Loop Grid, 1 post, newest first. Library = Loop Grid, newest first, offset 1 (the newest is only in the banner).
+- Banner = Loop Grid, 1 post, newest first. Library = Loop Grid, all papers, newest first (the newest is in both).
 - Dynamic: title, link, date, featured image, ACF `thumbnail_image` / `thumbnail_text`. Without those two, the featured image / excerpt is used.
 - Custom fields per paper: `white_paper_category` (chip and filter), `white_paper_stat` + `white_paper_stat_label` (figure; the date shows if empty),
   and for the banner `white_paper_stat_2`, `_2_label`, `_3`, `_3_label`. `tools/fields.py` filled them from the design.
@@ -17,7 +17,7 @@ Live: https://medcaredemo.online/medcare/whitepapers/ (demo site)
 - The footer's orange demo strip is hidden on this page only (it repeats the demo band).
 
 ## Tools
-- `build.py [dry] [simulate] [card banner archive]`: rebuilds templates, **overwriting edits made in Elementor**. `simulate` shifts both grids by one post,
+- `build.py [dry] [simulate] [card banner archive]`: rebuilds templates, **overwriting edits made in Elementor**. `simulate` shifts the banner by one post,
   as if a newer paper existed; it changes the live page, so run again without it.
 - `conditions.py new|old`: switches which archive template is live (`old` = roll back).
 

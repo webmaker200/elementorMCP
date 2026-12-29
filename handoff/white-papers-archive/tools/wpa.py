@@ -1,7 +1,7 @@
 """White papers library archive, from "white-papers-library.html". Three Elementor templates:
   card     loop item  one white paper in the grid
   banner   loop item  the newest white paper ("Featured · Newest")
-  archive  the archive: hero, banner grid (1 newest post), library grid (the rest), demo band
+  archive  the archive: hero, banner grid (1 newest post), library grid (all papers), demo band
 All per-paper content is dynamic (title, link, date, featured image, ACF thumbnail_image / thumbnail_text, and the custom
 fields in fields.py). Things V4 local styles can't hold (masks, gradient text, line clamp, :empty) and the filter /
 "Show all" script are in HELPER, an HTML widget at the end of the archive; it finds elements by their data-wpl attribute."""

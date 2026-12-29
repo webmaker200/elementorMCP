@@ -1,12 +1,12 @@
 [
  {
-  "id": "e4eaf0f0",
+  "id": "87f55565",
   "elType": "e-flexbox",
   "settings": {
    "classes": {
     "$$type": "classes",
     "value": [
-     "e-84333d96-c6ed"
+     "e-a950878c-6540"
     ]
    },
    "attributes": {
@@ -30,14 +30,14 @@
   },
   "elements": [
    {
-    "id": "61328af3",
+    "id": "8ae5640b",
     "elType": "e-flexbox",
     "settings": {
      "classes": {
       "$$type": "classes",
       "value": [
        "g-a19eb3a",
-       "e-cf41be1-8141"
+       "e-fadcf6d2-189e"
       ]
      },
      "tag": {
@@ -47,13 +47,13 @@
     },
     "elements": [
      {
-      "id": "e1f4b0a4",
+      "id": "be8f8477",
       "elType": "widget",
       "settings": {
        "classes": {
         "$$type": "classes",
         "value": [
-         "e-185fb602-e0d7"
+         "e-7f189a75-9dce"
         ]
        },
        "image": {
@@ -100,8 +100,8 @@
       "elements": [],
       "widgetType": "e-image",
       "styles": {
-       "e-185fb602-e0d7": {
-        "id": "e-185fb602-e0d7",
+       "e-7f189a75-9dce": {
+        "id": "e-7f189a75-9dce",
         "label": "local",
         "type": "class",
         "variants": [
@@ -274,25 +274,25 @@
       "version": "0.0"
      },
      {
-      "id": "e28541e6",
+      "id": "ad6a27e9",
       "elType": "e-div-block",
       "settings": {
        "classes": {
         "$$type": "classes",
         "value": [
-         "e-b7ff4db3-3667"
+         "e-e3e83906-8b4d"
         ]
        }
       },
       "elements": [
        {
-        "id": "1e0f44f4",
+        "id": "1ce3c5ed",
         "elType": "e-div-block",
         "settings": {
          "classes": {
           "$$type": "classes",
           "value": [
-           "e-365deaf9-4e29"
+           "e-6578e684-7a35"
           ]
          },
          "tag": {
@@ -320,13 +320,13 @@
         },
         "elements": [
          {
-          "id": "f1283ee8",
+          "id": "73ed47c1",
           "elType": "widget",
           "settings": {
            "classes": {
             "$$type": "classes",
             "value": [
-             "e-f077b777-b4b1"
+             "e-125212c3-850c"
             ]
            },
            "paragraph": {
@@ -337,8 +337,8 @@
           "elements": [],
           "widgetType": "e-paragraph",
           "styles": {
-           "e-f077b777-b4b1": {
-            "id": "e-f077b777-b4b1",
+           "e-125212c3-850c": {
+            "id": "e-125212c3-850c",
             "label": "local",
             "type": "class",
             "variants": [
@@ -393,13 +393,13 @@
           "version": "0.0"
          },
          {
-          "id": "a42c25d7",
+          "id": "452e75a8",
           "elType": "widget",
           "settings": {
            "classes": {
             "$$type": "classes",
             "value": [
-             "e-1981531d-3991"
+             "e-a650ac2a-893d"
             ]
            },
            "paragraph": {
@@ -410,8 +410,8 @@
           "elements": [],
           "widgetType": "e-paragraph",
           "styles": {
-           "e-1981531d-3991": {
-            "id": "e-1981531d-3991",
+           "e-a650ac2a-893d": {
+            "id": "e-a650ac2a-893d",
             "label": "local",
             "type": "class",
             "variants": [
@@ -466,13 +466,13 @@
           "version": "0.0"
          },
          {
-          "id": "7c634fc3",
+          "id": "94845ce1",
           "elType": "widget",
           "settings": {
            "classes": {
             "$$type": "classes",
             "value": [
-             "e-71cbd05-5bea"
+             "e-75f4b02a-8a85"
             ]
            },
            "paragraph": {
@@ -483,8 +483,8 @@
           "elements": [],
           "widgetType": "e-paragraph",
           "styles": {
-           "e-71cbd05-5bea": {
-            "id": "e-71cbd05-5bea",
+           "e-75f4b02a-8a85": {
+            "id": "e-75f4b02a-8a85",
             "label": "local",
             "type": "class",
             "variants": [
@@ -541,8 +541,8 @@
         ],
         "isInner": false,
         "styles": {
-         "e-365deaf9-4e29": {
-          "id": "e-365deaf9-4e29",
+         "e-6578e684-7a35": {
+          "id": "e-6578e684-7a35",
           "label": "local",
           "type": "class",
           "variants": [
@@ -600,14 +600,14 @@
         "version": "0.0"
        },
        {
-        "id": "67f6842b",
+        "id": "3e09d03f",
         "elType": "widget",
         "settings": {
          "classes": {
           "$$type": "classes",
           "value": [
            "g-7508e42",
-           "e-a2211fa4-e857"
+           "e-5803d3ff-974c"
           ]
          },
          "tag": {
@@ -640,8 +640,8 @@
         "elements": [],
         "widgetType": "e-heading",
         "styles": {
-         "e-a2211fa4-e857": {
-          "id": "e-a2211fa4-e857",
+         "e-5803d3ff-974c": {
+          "id": "e-5803d3ff-974c",
           "label": "local",
           "type": "class",
           "variants": [
@@ -818,25 +818,25 @@
         "version": "0.0"
        },
        {
-        "id": "6b296890",
+        "id": "d19ba472",
         "elType": "e-div-block",
         "settings": {
          "classes": {
           "$$type": "classes",
           "value": [
-           "e-ca1b2b7b-1d13"
+           "e-69fbd457-4a24"
           ]
          }
         },
         "elements": [
          {
-          "id": "37f10875",
+          "id": "c1e6ae91",
           "elType": "widget",
           "settings": {
            "classes": {
             "$$type": "classes",
             "value": [
-             "e-52863247-e3f0"
+             "e-3e997343-1190"
             ]
            },
            "paragraph": {
@@ -847,8 +847,8 @@
           "elements": [],
           "widgetType": "e-paragraph",
           "styles": {
-           "e-52863247-e3f0": {
-            "id": "e-52863247-e3f0",
+           "e-3e997343-1190": {
+            "id": "e-3e997343-1190",
             "label": "local",
             "type": "class",
             "variants": [
@@ -910,13 +910,13 @@
           "version": "0.0"
          },
          {
-          "id": "939a707a",
+          "id": "21f6b1dd",
           "elType": "widget",
           "settings": {
            "classes": {
             "$$type": "classes",
             "value": [
-             "e-6044409f-995f"
+             "e-b29e6427-3fa2"
             ]
            },
            "paragraph": {
@@ -927,8 +927,8 @@
           "elements": [],
           "widgetType": "e-paragraph",
           "styles": {
-           "e-6044409f-995f": {
-            "id": "e-6044409f-995f",
+           "e-b29e6427-3fa2": {
+            "id": "e-b29e6427-3fa2",
             "label": "local",
             "type": "class",
             "variants": [
@@ -985,8 +985,8 @@
         ],
         "isInner": false,
         "styles": {
-         "e-ca1b2b7b-1d13": {
-          "id": "e-ca1b2b7b-1d13",
+         "e-69fbd457-4a24": {
+          "id": "e-69fbd457-4a24",
           "label": "local",
           "type": "class",
           "variants": [
@@ -1051,25 +1051,25 @@
         "version": "0.0"
        },
        {
-        "id": "849adeb5",
+        "id": "46a1d354",
         "elType": "e-div-block",
         "settings": {
          "classes": {
           "$$type": "classes",
           "value": [
-           "e-6370b5b5-144c"
+           "e-dda60e8b-ab7f"
           ]
          }
         },
         "elements": [
          {
-          "id": "81a51c84",
+          "id": "7701e0c9",
           "elType": "e-div-block",
           "settings": {
            "classes": {
             "$$type": "classes",
             "value": [
-             "e-c714ed5b-fc91"
+             "e-aff73b37-a8c8"
             ]
            },
            "link": {
@@ -1084,13 +1084,13 @@
           },
           "elements": [
            {
-            "id": "88fa6312",
+            "id": "a381af0e",
             "elType": "widget",
             "settings": {
              "classes": {
               "$$type": "classes",
               "value": [
-               "e-ab57a76c-f5f7"
+               "e-2847f0c8-89fa"
               ]
              },
              "paragraph": {
@@ -1101,8 +1101,8 @@
             "elements": [],
             "widgetType": "e-paragraph",
             "styles": {
-             "e-ab57a76c-f5f7": {
-              "id": "e-ab57a76c-f5f7",
+             "e-2847f0c8-89fa": {
+              "id": "e-2847f0c8-89fa",
               "label": "local",
               "type": "class",
               "variants": [
@@ -1161,8 +1161,8 @@
           ],
           "isInner": false,
           "styles": {
-           "e-c714ed5b-fc91": {
-            "id": "e-c714ed5b-fc91",
+           "e-aff73b37-a8c8": {
+            "id": "e-aff73b37-a8c8",
             "label": "local",
             "type": "class",
             "variants": [
@@ -1393,13 +1393,13 @@
           "version": "0.0"
          },
          {
-          "id": "6c26e201",
+          "id": "55cd89f7",
           "elType": "e-div-block",
           "settings": {
            "classes": {
             "$$type": "classes",
             "value": [
-             "e-ed117821-f002"
+             "e-75b4eeb9-4117"
             ]
            },
            "link": {
@@ -1414,13 +1414,13 @@
           },
           "elements": [
            {
-            "id": "e0fb69fa",
+            "id": "d254618f",
             "elType": "widget",
             "settings": {
              "classes": {
               "$$type": "classes",
               "value": [
-               "e-282730-de31"
+               "e-ae8dee73-c046"
               ]
              },
              "paragraph": {
@@ -1431,8 +1431,8 @@
             "elements": [],
             "widgetType": "e-paragraph",
             "styles": {
-             "e-282730-de31": {
-              "id": "e-282730-de31",
+             "e-ae8dee73-c046": {
+              "id": "e-ae8dee73-c046",
               "label": "local",
               "type": "class",
               "variants": [
@@ -1491,8 +1491,8 @@
           ],
           "isInner": false,
           "styles": {
-           "e-ed117821-f002": {
-            "id": "e-ed117821-f002",
+           "e-75b4eeb9-4117": {
+            "id": "e-75b4eeb9-4117",
             "label": "local",
             "type": "class",
             "variants": [
@@ -1725,8 +1725,8 @@
         ],
         "isInner": false,
         "styles": {
-         "e-6370b5b5-144c": {
-          "id": "e-6370b5b5-144c",
+         "e-dda60e8b-ab7f": {
+          "id": "e-dda60e8b-ab7f",
           "label": "local",
           "type": "class",
           "variants": [
@@ -1790,8 +1790,8 @@
       ],
       "isInner": false,
       "styles": {
-       "e-b7ff4db3-3667": {
-        "id": "e-b7ff4db3-3667",
+       "e-e3e83906-8b4d": {
+        "id": "e-e3e83906-8b4d",
         "label": "local",
         "type": "class",
         "variants": [
@@ -1902,8 +1902,8 @@
     ],
     "isInner": false,
     "styles": {
-     "e-cf41be1-8141": {
-      "id": "e-cf41be1-8141",
+     "e-fadcf6d2-189e": {
+      "id": "e-fadcf6d2-189e",
       "label": "local",
       "type": "class",
       "variants": [
@@ -2087,14 +2087,14 @@
     "version": "0.0"
    },
    {
-    "id": "e9237636",
+    "id": "55dd5145",
     "elType": "e-flexbox",
     "settings": {
      "classes": {
       "$$type": "classes",
       "value": [
        "g-a19eb3a",
-       "e-8e48fe9-9f23"
+       "e-d83e3897-5e63"
       ]
      },
      "tag": {
@@ -2104,13 +2104,13 @@
     },
     "elements": [
      {
-      "id": "3f7c489e",
+      "id": "ae9ed633",
       "elType": "widget",
       "settings": {
        "classes": {
         "$$type": "classes",
         "value": [
-         "e-7d14c657-884f"
+         "e-be2b04d2-a9c9"
         ]
        },
        "paragraph": {
@@ -2121,8 +2121,8 @@
       "elements": [],
       "widgetType": "e-paragraph",
       "styles": {
-       "e-7d14c657-884f": {
-        "id": "e-7d14c657-884f",
+       "e-be2b04d2-a9c9": {
+        "id": "e-be2b04d2-a9c9",
         "label": "local",
         "type": "class",
         "variants": [
@@ -2216,13 +2216,13 @@
       "version": "0.0"
      },
      {
-      "id": "4946bf9a",
+      "id": "54fb59dc",
       "elType": "e-div-block",
       "settings": {
        "classes": {
         "$$type": "classes",
         "value": [
-         "e-68ea574d-f651"
+         "e-4e00acda-d1af"
         ]
        }
       },
@@ -2258,8 +2258,8 @@
       ],
       "isInner": false,
       "styles": {
-       "e-68ea574d-f651": {
-        "id": "e-68ea574d-f651",
+       "e-4e00acda-d1af": {
+        "id": "e-4e00acda-d1af",
         "label": "local",
         "type": "class",
         "variants": [
@@ -2304,8 +2304,8 @@
     ],
     "isInner": false,
     "styles": {
-     "e-8e48fe9-9f23": {
-      "id": "e-8e48fe9-9f23",
+     "e-d83e3897-5e63": {
+      "id": "e-d83e3897-5e63",
       "label": "local",
       "type": "class",
       "variants": [
@@ -2376,14 +2376,14 @@
     "version": "0.0"
    },
    {
-    "id": "fafb6111",
+    "id": "ec07bc9a",
     "elType": "e-flexbox",
     "settings": {
      "classes": {
       "$$type": "classes",
       "value": [
        "g-a19eb3a",
-       "e-85dbe85-e798"
+       "e-8afb8199-5fbb"
       ]
      },
      "tag": {
@@ -2397,37 +2397,37 @@
     },
     "elements": [
      {
-      "id": "8d29bd80",
+      "id": "85bb0de5",
       "elType": "e-div-block",
       "settings": {
        "classes": {
         "$$type": "classes",
         "value": [
-         "e-18ce5aa2-e5e9"
+         "e-5f2378f3-b8ea"
         ]
        }
       },
       "elements": [
        {
-        "id": "7d81e052",
+        "id": "37fadd10",
         "elType": "e-div-block",
         "settings": {
          "classes": {
           "$$type": "classes",
           "value": [
-           "e-34353fc6-503c"
+           "e-fdb89ad5-98e6"
           ]
          }
         },
         "elements": [
          {
-          "id": "3462c372",
+          "id": "fe43c771",
           "elType": "widget",
           "settings": {
            "classes": {
             "$$type": "classes",
             "value": [
-             "e-c404642d-f3ea"
+             "e-ab1429b4-fee1"
             ]
            },
            "paragraph": {
@@ -2438,8 +2438,8 @@
           "elements": [],
           "widgetType": "e-paragraph",
           "styles": {
-           "e-c404642d-f3ea": {
-            "id": "e-c404642d-f3ea",
+           "e-ab1429b4-fee1": {
+            "id": "e-ab1429b4-fee1",
             "label": "local",
             "type": "class",
             "variants": [
@@ -2505,14 +2505,14 @@
           "version": "0.0"
          },
          {
-          "id": "e35266a1",
+          "id": "b3747946",
           "elType": "widget",
           "settings": {
            "classes": {
             "$$type": "classes",
             "value": [
              "g-0a6ebf3",
-             "e-b636ea2f-3655"
+             "e-a98961b2-3e2a"
             ]
            },
            "tag": {
@@ -2545,8 +2545,8 @@
           "elements": [],
           "widgetType": "e-heading",
           "styles": {
-           "e-b636ea2f-3655": {
-            "id": "e-b636ea2f-3655",
+           "e-a98961b2-3e2a": {
+            "id": "e-a98961b2-3e2a",
             "label": "local",
             "type": "class",
             "variants": [
@@ -2725,8 +2725,8 @@
         ],
         "isInner": false,
         "styles": {
-         "e-34353fc6-503c": {
-          "id": "e-34353fc6-503c",
+         "e-fdb89ad5-98e6": {
+          "id": "e-fdb89ad5-98e6",
           "label": "local",
           "type": "class",
           "variants": [
@@ -2832,13 +2832,13 @@
         "version": "0.0"
        },
        {
-        "id": "a312396e",
+        "id": "23a7f588",
         "elType": "widget",
         "settings": {
          "classes": {
           "$$type": "classes",
           "value": [
-           "e-60991594-a671"
+           "e-69ef834-5f69"
           ]
          },
          "paragraph": {
@@ -2849,8 +2849,8 @@
         "elements": [],
         "widgetType": "e-paragraph",
         "styles": {
-         "e-60991594-a671": {
-          "id": "e-60991594-a671",
+         "e-69ef834-5f69": {
+          "id": "e-69ef834-5f69",
           "label": "local",
           "type": "class",
           "variants": [
@@ -2962,8 +2962,8 @@
       ],
       "isInner": false,
       "styles": {
-       "e-18ce5aa2-e5e9": {
-        "id": "e-18ce5aa2-e5e9",
+       "e-5f2378f3-b8ea": {
+        "id": "e-5f2378f3-b8ea",
         "label": "local",
         "type": "class",
         "variants": [
@@ -3080,13 +3080,13 @@
       "version": "0.0"
      },
      {
-      "id": "f543e8f0",
+      "id": "9ea7aecc",
       "elType": "e-div-block",
       "settings": {
        "classes": {
         "$$type": "classes",
         "value": [
-         "e-28dbece5-8e96"
+         "e-5a21ef97-3ea8"
         ]
        },
        "attributes": {
@@ -3133,8 +3133,7 @@
           "size": 20,
           "sizes": []
          },
-         "nothing_found_message_text": "New white papers are on the way.",
-         "post_query_offset": 1
+         "nothing_found_message_text": "New white papers are on the way."
         },
         "elements": []
        },
@@ -3150,8 +3149,8 @@
       ],
       "isInner": false,
       "styles": {
-       "e-28dbece5-8e96": {
-        "id": "e-28dbece5-8e96",
+       "e-5a21ef97-3ea8": {
+        "id": "e-5a21ef97-3ea8",
         "label": "local",
         "type": "class",
         "variants": [
@@ -3211,8 +3210,8 @@
     ],
     "isInner": false,
     "styles": {
-     "e-85dbe85-e798": {
-      "id": "e-85dbe85-e798",
+     "e-8afb8199-5fbb": {
+      "id": "e-8afb8199-5fbb",
       "label": "local",
       "type": "class",
       "variants": [
@@ -3283,14 +3282,14 @@
     "version": "0.0"
    },
    {
-    "id": "3f4f3f12",
+    "id": "51d59217",
     "elType": "e-flexbox",
     "settings": {
      "classes": {
       "$$type": "classes",
       "value": [
        "g-a19eb3a",
-       "e-ab14204b-147c"
+       "e-95897f31-2bd6"
       ]
      },
      "tag": {
@@ -3304,37 +3303,37 @@
     },
     "elements": [
      {
-      "id": "a9fb396d",
+      "id": "b3c21d4e",
       "elType": "e-div-block",
       "settings": {
        "classes": {
         "$$type": "classes",
         "value": [
-         "e-3b03dc4d-c623"
+         "e-f0f62f70-2d85"
         ]
        }
       },
       "elements": [
        {
-        "id": "5f250304",
+        "id": "fd20d145",
         "elType": "e-div-block",
         "settings": {
          "classes": {
           "$$type": "classes",
           "value": [
-           "e-5abca647-7656"
+           "e-da55d8f1-b860"
           ]
          }
         },
         "elements": [
          {
-          "id": "d2f5ba73",
+          "id": "46f4fa36",
           "elType": "widget",
           "settings": {
            "classes": {
             "$$type": "classes",
             "value": [
-             "e-ee587a4b-d014"
+             "e-f0788d4f-b3c6"
             ]
            },
            "paragraph": {
@@ -3345,8 +3344,8 @@
           "elements": [],
           "widgetType": "e-paragraph",
           "styles": {
-           "e-ee587a4b-d014": {
-            "id": "e-ee587a4b-d014",
+           "e-f0788d4f-b3c6": {
+            "id": "e-f0788d4f-b3c6",
             "label": "local",
             "type": "class",
             "variants": [
@@ -3412,13 +3411,13 @@
           "version": "0.0"
          },
          {
-          "id": "6080eb6a",
+          "id": "40d36aeb",
           "elType": "widget",
           "settings": {
            "classes": {
             "$$type": "classes",
             "value": [
-             "e-276bda06-5f2c"
+             "e-6709b935-b252"
             ]
            },
            "tag": {
@@ -3433,8 +3432,8 @@
           "elements": [],
           "widgetType": "e-heading",
           "styles": {
-           "e-276bda06-5f2c": {
-            "id": "e-276bda06-5f2c",
+           "e-6709b935-b252": {
+            "id": "e-6709b935-b252",
             "label": "local",
             "type": "class",
             "variants": [
@@ -3611,13 +3610,13 @@
           "version": "0.0"
          },
          {
-          "id": "6d024452",
+          "id": "1ee645ee",
           "elType": "widget",
           "settings": {
            "classes": {
             "$$type": "classes",
             "value": [
-             "e-6bb1a7cc-e647"
+             "e-4919fb5e-4d24"
             ]
            },
            "paragraph": {
@@ -3628,8 +3627,8 @@
           "elements": [],
           "widgetType": "e-paragraph",
           "styles": {
-           "e-6bb1a7cc-e647": {
-            "id": "e-6bb1a7cc-e647",
+           "e-4919fb5e-4d24": {
+            "id": "e-4919fb5e-4d24",
             "label": "local",
             "type": "class",
             "variants": [
@@ -3700,8 +3699,8 @@
         ],
         "isInner": false,
         "styles": {
-         "e-5abca647-7656": {
-          "id": "e-5abca647-7656",
+         "e-da55d8f1-b860": {
+          "id": "e-da55d8f1-b860",
           "label": "local",
           "type": "class",
           "variants": [
@@ -3807,25 +3806,25 @@
         "version": "0.0"
        },
        {
-        "id": "8eb976f0",
+        "id": "bb92de28",
         "elType": "e-div-block",
         "settings": {
          "classes": {
           "$$type": "classes",
           "value": [
-           "e-ee9805e7-f33f"
+           "e-5cfdc5d4-9ff0"
           ]
          }
         },
         "elements": [
          {
-          "id": "e51c497f",
+          "id": "40c1a166",
           "elType": "widget",
           "settings": {
            "classes": {
             "$$type": "classes",
             "value": [
-             "e-f5e7d5c-9314"
+             "e-7e5ec4a6-e0cd"
             ]
            },
            "paragraph": {
@@ -3836,8 +3835,8 @@
           "elements": [],
           "widgetType": "e-paragraph",
           "styles": {
-           "e-f5e7d5c-9314": {
-            "id": "e-f5e7d5c-9314",
+           "e-7e5ec4a6-e0cd": {
+            "id": "e-7e5ec4a6-e0cd",
             "label": "local",
             "type": "class",
             "variants": [
@@ -3903,13 +3902,13 @@
           "version": "0.0"
          },
          {
-          "id": "b8a68d19",
+          "id": "9d045bc2",
           "elType": "e-div-block",
           "settings": {
            "classes": {
             "$$type": "classes",
             "value": [
-             "e-c56237ba-245d"
+             "e-4d103638-c25a"
             ]
            },
            "link": {
@@ -3924,13 +3923,13 @@
           },
           "elements": [
            {
-            "id": "b5d61046",
+            "id": "2b13b07c",
             "elType": "widget",
             "settings": {
              "classes": {
               "$$type": "classes",
               "value": [
-               "e-6ce11417-aeeb"
+               "e-e4b49e6f-ee54"
               ]
              },
              "paragraph": {
@@ -3941,8 +3940,8 @@
             "elements": [],
             "widgetType": "e-paragraph",
             "styles": {
-             "e-6ce11417-aeeb": {
-              "id": "e-6ce11417-aeeb",
+             "e-e4b49e6f-ee54": {
+              "id": "e-e4b49e6f-ee54",
               "label": "local",
               "type": "class",
               "variants": [
@@ -4001,8 +4000,8 @@
           ],
           "isInner": false,
           "styles": {
-           "e-c56237ba-245d": {
-            "id": "e-c56237ba-245d",
+           "e-4d103638-c25a": {
+            "id": "e-4d103638-c25a",
             "label": "local",
             "type": "class",
             "variants": [
@@ -4273,13 +4272,13 @@
           "version": "0.0"
          },
          {
-          "id": "4c554a1c",
+          "id": "5b55c811",
           "elType": "e-div-block",
           "settings": {
            "classes": {
             "$$type": "classes",
             "value": [
-             "e-4b7e4f52-668c"
+             "e-30c9278a-5dc1"
             ]
            },
            "link": {
@@ -4294,13 +4293,13 @@
           },
           "elements": [
            {
-            "id": "ba93815b",
+            "id": "7fe6ed21",
             "elType": "widget",
             "settings": {
              "classes": {
               "$$type": "classes",
               "value": [
-               "e-a76a067f-1686"
+               "e-e8bfae1-4022"
               ]
              },
              "paragraph": {
@@ -4311,8 +4310,8 @@
             "elements": [],
             "widgetType": "e-paragraph",
             "styles": {
-             "e-a76a067f-1686": {
-              "id": "e-a76a067f-1686",
+             "e-e8bfae1-4022": {
+              "id": "e-e8bfae1-4022",
               "label": "local",
               "type": "class",
               "variants": [
@@ -4374,13 +4373,13 @@
             "version": "0.0"
            },
            {
-            "id": "71c155eb",
+            "id": "ac822677",
             "elType": "widget",
             "settings": {
              "classes": {
               "$$type": "classes",
               "value": [
-               "e-ce16adcf-5e77"
+               "e-849110e1-eea6"
               ]
              },
              "paragraph": {
@@ -4391,8 +4390,8 @@
             "elements": [],
             "widgetType": "e-paragraph",
             "styles": {
-             "e-ce16adcf-5e77": {
-              "id": "e-ce16adcf-5e77",
+             "e-849110e1-eea6": {
+              "id": "e-849110e1-eea6",
               "label": "local",
               "type": "class",
               "variants": [
@@ -4449,8 +4448,8 @@
           ],
           "isInner": false,
           "styles": {
-           "e-4b7e4f52-668c": {
-            "id": "e-4b7e4f52-668c",
+           "e-30c9278a-5dc1": {
+            "id": "e-30c9278a-5dc1",
             "label": "local",
             "type": "class",
             "variants": [
@@ -4556,13 +4555,13 @@
           "version": "0.0"
          },
          {
-          "id": "4f8edbb7",
+          "id": "9b89d3a2",
           "elType": "e-div-block",
           "settings": {
            "classes": {
             "$$type": "classes",
             "value": [
-             "e-cff25be5-528f"
+             "e-dac915c6-1f83"
             ]
            },
            "link": {
@@ -4577,13 +4576,13 @@
           },
           "elements": [
            {
-            "id": "f48e75a4",
+            "id": "d5e0b28a",
             "elType": "widget",
             "settings": {
              "classes": {
               "$$type": "classes",
               "value": [
-               "e-6037aa49-313a"
+               "e-1b19202f-5026"
               ]
              },
              "paragraph": {
@@ -4594,8 +4593,8 @@
             "elements": [],
             "widgetType": "e-paragraph",
             "styles": {
-             "e-6037aa49-313a": {
-              "id": "e-6037aa49-313a",
+             "e-1b19202f-5026": {
+              "id": "e-1b19202f-5026",
               "label": "local",
               "type": "class",
               "variants": [
@@ -4657,13 +4656,13 @@
             "version": "0.0"
            },
            {
-            "id": "51eb5da",
+            "id": "d3905a67",
             "elType": "widget",
             "settings": {
              "classes": {
               "$$type": "classes",
               "value": [
-               "e-2481aaf8-501b"
+               "e-55217587-7aba"
               ]
              },
              "paragraph": {
@@ -4674,8 +4673,8 @@
             "elements": [],
             "widgetType": "e-paragraph",
             "styles": {
-             "e-2481aaf8-501b": {
-              "id": "e-2481aaf8-501b",
+             "e-55217587-7aba": {
+              "id": "e-55217587-7aba",
               "label": "local",
               "type": "class",
               "variants": [
@@ -4732,8 +4731,8 @@
           ],
           "isInner": false,
           "styles": {
-           "e-cff25be5-528f": {
-            "id": "e-cff25be5-528f",
+           "e-dac915c6-1f83": {
+            "id": "e-dac915c6-1f83",
             "label": "local",
             "type": "class",
             "variants": [
@@ -4841,8 +4840,8 @@
         ],
         "isInner": false,
         "styles": {
-         "e-ee9805e7-f33f": {
-          "id": "e-ee9805e7-f33f",
+         "e-5cfdc5d4-9ff0": {
+          "id": "e-5cfdc5d4-9ff0",
           "label": "local",
           "type": "class",
           "variants": [
@@ -5073,8 +5072,8 @@
       ],
       "isInner": false,
       "styles": {
-       "e-3b03dc4d-c623": {
-        "id": "e-3b03dc4d-c623",
+       "e-f0f62f70-2d85": {
+        "id": "e-f0f62f70-2d85",
         "label": "local",
         "type": "class",
         "variants": [
@@ -5265,8 +5264,8 @@
     ],
     "isInner": false,
     "styles": {
-     "e-ab14204b-147c": {
-      "id": "e-ab14204b-147c",
+     "e-95897f31-2bd6": {
+      "id": "e-95897f31-2bd6",
       "label": "local",
       "type": "class",
       "variants": [
@@ -5332,8 +5331,8 @@
   ],
   "isInner": false,
   "styles": {
-   "e-84333d96-c6ed": {
-    "id": "e-84333d96-c6ed",
+   "e-a950878c-6540": {
+    "id": "e-a950878c-6540",
     "label": "local",
     "type": "class",
     "variants": [

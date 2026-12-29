@@ -5,7 +5,7 @@ sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, '..', 'healus', 
 import mcp, wpa  # noqa: E402
 IDS = {'card': 412886, 'banner': 412887, 'archive': 412888}
 DRY = 'dry' in sys.argv
-SIM = 'simulate' in sys.argv  # shift both grids by one post, as if a newer paper had been published; rebuild without it afterwards
+SIM = 'simulate' in sys.argv  # shift the banner by one post, as if a newer paper had been published; rebuild without it afterwards
 
 
 def call(name, args):
@@ -65,7 +65,7 @@ for name in [n for n in IDS if n in sys.argv] or list(IDS):
         walk(d)
         assert len(slots) == 2, slots
         slots[0]['elements'] = [wpa.loop_grid('5b1f0a1', IDS['banner'], 1, 1, offset=1 if SIM else 0)]
-        slots[1]['elements'] = [wpa.loop_grid('5b1f0a2', IDS['card'], 100, 3, offset=0 if SIM else 1),
+        slots[1]['elements'] = [wpa.loop_grid('5b1f0a2', IDS['card'], 100, 3),
                                 {'id': '5b1f0a3', 'elType': 'widget', 'widgetType': 'html', 'settings': {'html': wpa.HELPER}, 'elements': []}]
     json.dump(d, open(os.path.join(ROOT, 'build', name + '_data.json'), 'w'), ensure_ascii=False, indent=1)
     print(name, 'stored:', store(pid, d), '| status:', call('elementor-publish-document', {'post_id': pid}).get('status'), '| still intact:', data(pid) == d)
