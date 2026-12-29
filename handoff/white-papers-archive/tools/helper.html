@@ -1,0 +1,70 @@
+<style>
+html{scroll-behavior:smooth}
+[data-wpl=page] :is(p,h1,h2,h3){text-wrap:pretty}
+[data-wpl=page] #library{scroll-margin-top:90px}
+/* empty dynamic fields leave no gap; text and image fall back to the excerpt / featured image */
+[data-wpl=cat]:empty,[data-wpl=b-cat]:empty,[data-wpl=num]:empty,[data-wpl=num-label]:empty,[data-wpl=text]:empty,[data-wpl=stat]:has([data-wpl=num]:empty),
+[data-wpl=num]:not(:empty)~:is([data-wpl=date],[data-wpl=date-label]),[data-wpl=text]:not(:empty)~[data-wpl=text-fallback],
+[data-wpl=thumb][src]:not([src=""]):not([src*=placeholder])~[data-wpl=thumb-fallback],[data-wpl=thumb]:is(:not([src]),[src=""],[src*=placeholder]),[data-wpl=new]:not(.is-new){display:none!important}
+[data-wpl=text],[data-wpl=text-fallback]{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+[data-wpl=banner] :is([data-wpl=text],[data-wpl=text-fallback]){-webkit-line-clamp:6}
+[data-wpl=page] h1[data-wpl=h1] span{display:block;width:max-content;font-weight:400;padding-bottom:.06em}
+[data-wpl=page] h2[data-wpl=h2] span{font-weight:400}
+[data-wpl=h1] span,[data-wpl=h2] span,[data-wpl=num],[data-wpl=date]{background:linear-gradient(95deg,#023B5C 0%,#0367A1 45%,#3A96CC 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+[data-wpl=num],[data-wpl=date]{width:max-content;max-width:100%}
+[data-wpl=hero-photo]{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 34%),linear-gradient(0deg,transparent 0%,#000 22%),linear-gradient(180deg,transparent 0%,#000 14%);mask-image:linear-gradient(90deg,transparent 0%,#000 34%),linear-gradient(0deg,transparent 0%,#000 22%),linear-gradient(180deg,transparent 0%,#000 14%);-webkit-mask-composite:source-in;mask-composite:intersect}
+@media (max-width:1024px){[data-wpl=hero-photo]{-webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 35%),linear-gradient(90deg,transparent 0%,#000 25%,#000 75%,transparent 100%);mask-image:linear-gradient(0deg,transparent 0%,#000 35%),linear-gradient(90deg,transparent 0%,#000 25%,#000 75%,transparent 100%)}}
+[data-wpl=page] #callback p span{white-space:nowrap}
+/* filter bar and "Show all" button (built by the script below) */
+.wpl-hide{display:none!important}
+.wpl-bar{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px;padding:6px;border-radius:999px;width:max-content;max-width:100%;box-sizing:border-box;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 1px rgba(3,103,161,.08),0 20px 50px -30px rgba(2,40,66,.25)}
+.wpl-bar::-webkit-scrollbar{display:none}
+.elementor .wpl-bar button,.elementor .wpl-more{font-family:var(--Poppins),sans-serif;text-transform:none;letter-spacing:0;line-height:1;cursor:pointer;margin:0}
+.elementor .wpl-bar button{display:inline-flex;flex:none;align-items:center;gap:8px;height:40px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#14212B;font-size:14px;font-weight:400;white-space:nowrap;transition:all .2s cubic-bezier(.2,0,0,1)}
+.elementor .wpl-bar button span{font-size:12px;font-weight:500;opacity:.8}
+.elementor .wpl-bar button:hover{background:rgba(255,255,255,.8);color:#0367A1}
+.elementor .wpl-bar button[aria-pressed=true]{font-weight:500;color:#0367A1;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 2px #0367A1}
+.elementor .wpl-more{display:flex;align-items:center;gap:10px;height:48px;margin:0 auto;padding:0 5px 0 22px;border:2px solid #0367A1;border-radius:999px;background:rgba(255,255,255,.3);color:#0367A1;font-size:14px;font-weight:500;transition:background .25s cubic-bezier(.2,0,0,1)}
+.elementor .wpl-more:hover{background:rgba(255,255,255,.65);color:#0367A1}
+.wpl-more svg{box-sizing:border-box;width:34px;height:34px;padding:7px;border:2px solid #0367A1;border-radius:999px;transition:transform .25s}
+.wpl-more[aria-expanded=true] svg{transform:rotate(180deg)}
+.wpl-bar button:focus-visible,.wpl-more:focus-visible{outline:3px solid #3A96CC;outline-offset:2px}
+/* the footer's orange "Schedule a free Demo" strip repeats this page's demo band */
+body:has([data-wpl=page]) [data-elementor-type=footer]>[data-id="11278b4"]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-wpl=page] *{transition:none!important}}
+</style>
+<script>
+/* White papers library: reads the cards the Loop Grid printed, so new posts need no change here.
+   Category, highlight figure and label come from each post's white_paper_* fields. */
+(function () {
+  var LIMIT = 6, NEW_DAYS = 90, slot = document.currentScript.closest('[data-wpl=slot-grid]') || document.querySelector('[data-wpl=slot-grid]');
+  var items = [].slice.call(slot.querySelectorAll('.e-loop-item'));
+  if (!items.length) return;
+  var filter = 'All', open = false, order = [], count = { All: items.length }, bar = document.createElement('div'), more = document.createElement('button');
+  var text = function (el, k) { var n = el.querySelector('[data-wpl="' + k + '"]'); return n ? n.textContent.trim() : ''; };
+  items.forEach(function (it, i) {
+    it.wplCat = text(it, 'cat');
+    if (it.wplCat) { if (!count[it.wplCat]) { count[it.wplCat] = 0; order.push(it.wplCat); } count[it.wplCat]++; }
+    var no = it.querySelector('[data-wpl=no]'); if (no) no.textContent += ' · No. ' + String(items.length - i).padStart(2, '0');
+    var born = Date.parse('1 ' + text(it, 'date')), chip = it.querySelector('[data-wpl=new]');
+    if (chip && born && Date.now() - born < NEW_DAYS * 864e5) chip.classList.add('is-new');
+  });
+  function draw() {
+    var n = 0;
+    items.forEach(function (it) { var hit = filter === 'All' || it.wplCat === filter; if (hit) n++; it.classList.toggle('wpl-hide', !hit || (!open && n > LIMIT)); });
+    [].forEach.call(bar.children, function (b) { b.setAttribute('aria-pressed', String(b.wplKey === filter)); });
+    more.classList.toggle('wpl-hide', n <= LIMIT); more.setAttribute('aria-expanded', String(open));
+    more.firstChild.textContent = open ? 'Show fewer' : 'Show all ' + n + ' white papers';
+  }
+  bar.className = 'wpl-bar'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Filter white papers by topic');
+  ['All'].concat(order).forEach(function (k) {
+    var b = document.createElement('button'), s = document.createElement('span'); b.type = 'button'; b.wplKey = k; b.textContent = k; s.textContent = count[k]; b.appendChild(s);
+    b.addEventListener('click', function () { filter = k; open = false; draw(); }); bar.appendChild(b);
+  });
+  more.type = 'button'; more.className = 'wpl-more';
+  more.innerHTML = '<span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg>';
+  more.addEventListener('click', function () { open = !open; draw(); if (!open) slot.scrollIntoView({ block: 'start' }); });
+  if (order.length) slot.insertBefore(bar, slot.firstChild);
+  slot.appendChild(more); draw();
+})();
+</script>
