@@ -26,3 +26,5 @@ Live: https://medcaredemo.online/medcare/whitepapers/ (demo site)
 - `elementor-build-composition` answers "Could not save document" on these theme templates and saves unreliably; `build.py` composes on a temporary draft page.
 - Saving `_elementor_data` over REST leaves Elementor's element cache stale: clear the cache after.
 - An empty `acf-image` prints `<img>` with no `src`, so fallbacks must test for the missing attribute.
+- `white_paper_category`, `white_paper_stat` and `white_paper_stat_label` are now ACF fields, edited in WP admin. ACF hides them from XML-RPC, and the group is not
+  shown in REST, so they can't be read or written remotely. Don't run `tools/fields.py` again: it would see them as missing.
