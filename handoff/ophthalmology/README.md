@@ -24,5 +24,7 @@ Yoast strips preview tokens from URLs, so anonymous preview links return 404 for
 "Ophthalmology Free Billing Audit": saved in Submissions and emailed to the same three people as the earlier audit form.
 
 ## Known differences from the design
+* Width: the design stops at 1240px. At the user's request the sections use the template's `parent-container` class instead
+  (10% side margins, 5% up to 1440px), so they line up with the header. Tinted panels stick out 52px each side on desktop.
 * The site's own header and footer are used, not the design's.
 * Reason cards 2 and 3 are up to 48px shorter at tablet widths: the design equalises them with a script.

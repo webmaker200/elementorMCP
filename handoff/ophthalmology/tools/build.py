@@ -30,6 +30,25 @@ def srcs(n):
 tree = json.loads(open(sys.argv[1]).read().replace('var(--glass-shadow)', GLASS).replace('var(--text-strong)', '#14212B')); tree['foot'] = 907
 xml = convert.build(tree, dict(zip(srcs(tree['main']), ORDER)))
 O = convert.O; css = convert.page_css()
+# Full width like the site template: wrappers take the template's parent-container class (10% sides, 5% up to 1440px);
+# the tinted panels stick out 52px each side, as in the design, so the text inside them lines up with the rest.
+CLASSES = {}
+for k, v in O.style.items():
+    if 'width: min(1240px, 100% - 48px);' in v:
+        v = v.replace('width: min(1240px, 100% - 48px); margin-left: auto; margin-right: auto;', 'width: 100%;')
+        assert ' padding: 0px;' in v and 'min(1240px' not in v, k
+        O.style[k] = v.replace(' padding: 0px;', ' padding-top: 0px; padding-bottom: 0px;'); CLASSES[k] = ['parent-container']
+    elif 'width: min(1344px, 100% - 48px);' in v:
+        v = v.replace('width: min(1344px, 100% - 48px);', 'width: min(100% - 40px, 80% + 104px);').replace('@media(--mobile){width: calc(100% - 36px); ', '@media(--mobile){')
+        head, *rest = v.split('@media(', 1); tail = '@media(' + rest[0] if rest else ''
+        tail = tail if '@media(--tablet){' in tail else '@media(--tablet){} ' + tail
+        tail = tail.replace('@media(--tablet){', '@media(--tablet){width: calc(100% - 48px); ')
+        tail = tail.replace('@media(--mobile){', '@media(--mobile){width: calc(100% - 36px); ') if '@media(--mobile){' in tail else tail + ' @media(--mobile){width: calc(100% - 36px); }'
+        O.style[k] = head + '@media(--laptop){width: min(100% - 40px, 90% + 104px); } ' + tail
+keys = {a['value'] for k in CLASSES for a in O.cfg.get(k, {}).get('attributes', []) if a['key'] == 'data-oph'}
+for key in keys:   # the design's phone width for these wrappers would fight the template's padding
+    css = css.replace(f'[data-oph~={key}]{{width: calc(100% - 36px) !important;}}\n', '')
+print('full width wrappers', len(CLASSES), 'phone rules dropped', keys)
 print('widgets', len(O.used), 'payload', len(xml) + len(json.dumps(O.style)) + len(json.dumps(O.cfg)), 'page css', len(css))
 json.dump({'xml': xml, 'cfg': O.cfg, 'style': O.style, 'css': css}, open(os.path.join(ROOT, 'build', 'payload.json'), 'w'), ensure_ascii=False, indent=1)
 if MODE == 'print':
@@ -37,7 +56,7 @@ if MODE == 'print':
 pid = POST
 if MODE != 'live':
     pid = int(open(os.path.join(ROOT, 'TEST_ID.txt')).read())
-r = call('elementor-build-composition', {'post_id': pid, 'xml_structure': xml, 'element_config': O.cfg, 'style': O.style, 'mode': 'replace_children', 'dry_run': MODE == 'dry'})
+r = call('elementor-build-composition', {'post_id': pid, 'xml_structure': xml, 'element_config': O.cfg, 'style': O.style, 'classes': CLASSES, 'mode': 'replace_children', 'dry_run': MODE == 'dry'})
 if not isinstance(r, dict) or MODE == 'dry':
     print(json.dumps(r)[:1500] if not isinstance(r, dict) else {k: str(v)[:300] for k, v in r.items() if k != 'resolved_xml'}); sys.exit()
 json.dump({'resolved': r.pop('resolved_xml', ''), 'boxes': O.map}, open(os.path.join(ROOT, 'build', f'map_{MODE}.json'), 'w'), ensure_ascii=False)
