@@ -22,3 +22,4 @@ Notes
   code tables, steps, cause / fix lists, questions and form fields stay left. See `CENTER` in the same file.
 * FAQ: the six questions of https://medcaremso.com/specialties/neurosurgery-billing-services/ word for word (`faqs.json`, `../ophthalmology/tools/faq.py`), at the user's request, in place of the design file's eight. Revision 413231 is the page just before that.
 * FAQ answers fill the card up to the + icon at every width (the design stops them at 980px), at the user's request.
+* The heading "What We Bill for Neurologists" now reads "Neurology Billing and Coding Services We Provide", at the user's request (set in `build.py`).
