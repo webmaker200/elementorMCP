@@ -49,4 +49,4 @@ TEXT = {   # drug table: name on top, the four values in two even columns, so th
 }
 
 if __name__ == '__main__' and 'live' in sys.argv:
-    phone.live(375429, ROOT)
+    phone.live(375429, ROOT, 'css' in sys.argv)

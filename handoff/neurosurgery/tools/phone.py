@@ -90,11 +90,15 @@ def apply(style, wrappers, spacing=SPACING, cfg=None, text=TEXT):
         if '{' in style[k][slice(*mobile(style[k]))]: adds[k] = style[k][slice(*mobile(style[k]))]   # nested rules are replaced as a whole
     return adds
 
+# the site footer's link row (template 592) is pulled 24px past its box on each side, but the footer has only 5% (about 20px)
+# of side space on phones: the page became 3-6px wider than the screen
+FOOTER = '@media (max-width:767px){.elementor-element-485d4b8{overflow-x:hidden;overflow-x:clip}}\n'
+
 def css(s, changes=CSS):
     for a, b in changes: assert a in s, a; s = s.replace(a, b)
-    return s
+    return s.rstrip('\n') + '\n' + FOOTER
 
-def live(post, root):
+def live(post, root, only_css=False):
     """patch only the phone values of the page that is already live, then publish"""
     sys.path.insert(0, os.path.join(root, '..', 'healus', 'tools'))
     import mcp
@@ -104,7 +108,7 @@ def live(post, root):
             except (KeyError, IndexError): mcp._sid[0] = None; mcp.init()
     d = json.load(open(os.path.join(root, 'build', 'payload.json'))); m = json.load(open(os.path.join(root, 'build', 'map_live.json')))['resolved']
     ids = dict(re.findall(r'configuration-id="([^"]*)"[^>]*? id="([^"]+)"', m))
-    ops = [{'action': 'update', 'element_id': ids[k], 'style': '@media(--mobile){' + v + '}'} for k, v in d['phone'].items()]
+    ops = [{'action': 'update', 'element_id': ids[k], 'style': '@media(--mobile){' + v + '}'} for k, v in d['phone'].items() if not only_css]
     for i in range(0, len(ops), 25):
         r = call('elementor-manage-elements', {'post_id': post, 'operations': ops[i:i + 25]})
         print(len(ops[i:i + 25]), {x['status'] for x in r['results']}, 'undo', r.get('undo_revision_id'))
@@ -112,4 +116,4 @@ def live(post, root):
     print(call('elementor-publish-document', {'post_id': post}).get('status'), call('elementor-clear-cache', {}).get('success'))
 
 if __name__ == '__main__' and 'live' in sys.argv:
-    live(375445, ROOT)
+    live(375445, ROOT, 'css' in sys.argv)
