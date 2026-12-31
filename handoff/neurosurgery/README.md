@@ -15,5 +15,6 @@ Notes
 * Phone spacing (up to 767px) is tighter than the design at the user's request: 56px between sections, set in `tools/phone.py`.
   It also zeroes the 7% top/bottom padding that `parent-container` adds on phones.
 * Phone heading sizes (up to 767px) are smaller than the design at the user's request: h1 30px, h2 26px, h3 17-22px; same file as the phone spacing.
+* Stacked layout (tablet and phone): the photo in "Medical Billing for Neurosurgery Practices of Every Size" goes above its text, at the user's request.
 * Phone alignment (up to 767px): headings with their intro, buttons, figures, icon cards and reviews are centred at the user's request; checklists,
   code tables, steps, cause / fix lists, questions and form fields stay left. See `CENTER` in the same file.

@@ -113,6 +113,8 @@ O.cfg['Audit form'] = json.loads(NAME(json.dumps(O.cfg['Audit form'])))
 # Practices, Changes: the text stays under the header and travels down beside the taller photo / card
 for k in ('Practices - Block', 'Changes - Block'):
     O.style[k] = O.style[k].replace('position: static;', 'position: sticky; top: 110px; align-self: start;') + ' @media(--tablet){position: static; top: auto; align-self: stretch;}'
+# stacked (tablet / phone): this photo goes above its text, or it meets the photo that opens the next section
+O.style['Practices - Image'] = O.style['Practices - Image'].replace('@media(--tablet){', '@media(--tablet){order: -1; margin-bottom: 12px; ', 1).replace('@media(--mobile){', '@media(--mobile){margin-bottom: 0px; ', 1)
 # Full width like the site template: wrappers take the parent-container class (10% sides, 5% up to 1440px); so do the five tinted panels (as 80% / 90% wide boxes).
 CLASSES = {}
 for k, v in ([] if 'narrow' in sys.argv else O.style.items()):   # narrow: the design's own width, for compare.js
