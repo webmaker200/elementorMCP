@@ -48,6 +48,16 @@ SPACING = {
 
 # phone heading sizes: the design's size -> the size used up to 767px (the user asked for slightly smaller headings)
 SIZES = {36: 30, 31: 26, 28: 24, 26: 22, 24: 20, 22: 19, 21: 19, 20: 18, 19: 17, 18: 17}
+BODY = 'font-size: 15px;'       # all running text and list items that the design has at 16 or 17px (the user: 15px is enough)
+ITEM = 16                       # titles that stand above a list item's text, 17px in the design
+TITLES = {
+    **{k: f'& b{{font-size: {ITEM}px; }}' for k in ('Gains - Complex cases', 'Gains - Fewer surprises', 'Gains - Less time', 'Gains - Clear results',
+       'Why MedCare - We bill the whole', 'Why MedCare - Our coders', 'Why MedCare - We bill each', 'Why MedCare - We track', 'Why MedCare - We put every')},
+    **{k: f'font-size: {ITEM}px;' for k in ('Denials - Laminectomy bundled', 'Denials - Post-op visit denied', 'Denials - Authorization does not', 'Denials - Co-surgeon claims',
+       'Denials - Wrong number', 'Denials - Test not medically', 'Denials - Missing 26', 'Denials - Botox given', 'Denials - Infusion time')},
+    **{k: '& b{font-size: 15px; }' for k in ('Practices - Solo', 'Practices - Multi', 'Practices - Hospital', 'Practices - Shared', 'Practices - Groups',
+       'Changes - 63032', 'Changes - 62330 and', 'Changes - 27278', 'Changes - Efficiency')},   # labels inside the line
+}
 QUESTION = 'font-size: 16px;'   # FAQ questions, 18px in the design (the user asked for slightly smaller ones)
 TEXT = {   # titles and large figures that are not heading elements
     **{k: '& b{font-size: 18px; }' for k in ('Hero - Neurosurgery Spine, cranial, neuro', 'Hero - Neurology Office visits, EEG, EMG,',
@@ -87,6 +97,19 @@ CENTER = {
     'Audit - Start With a Free': C, 'Audit - Share a sample': C, 'Audit - A member of our team': C,
 }
 
+def own(css):
+    """the element's own font size in a style, nested rules left out"""
+    m = re.findall(r'(?<![\w-])font-size: ([\d.]+)px;', re.sub(r'&[^{]*\{[^}]*\}', '', css))
+    return float(m[-1]) if m else None
+
+def body(cfg, style):
+    out = {}
+    for k, c in cfg.items():
+        if 'paragraph' not in c or k not in style or k.startswith('FAQ - Question'): continue
+        m = mobile(style[k]); size = (own(style[k][m[0]:m[1]]) if m else None) or own(style[k].split('@media(')[0])
+        if size in (16, 17): out[k] = BODY
+    return out
+
 def center(names, table, cfg):
     """full block names for the table's keys: the exact name, or the only one that starts with it"""
     out = {}
@@ -120,11 +143,12 @@ def values(names, wrappers, spacing=SPACING):
     assert not set(out) - set(names), set(out) - set(names)
     return out
 
-def apply(style, wrappers, spacing=SPACING, cfg=None, text=TEXT, centred=CENTER):
+def apply(style, wrappers, spacing=SPACING, cfg=None, text=TEXT, centred=CENTER, titles=TITLES):
     """adds the phone values to the styles; returns what was added, for live()"""
     adds = values(style, wrappers, spacing)
     questions = {k: QUESTION for k in style if re.fullmatch(r'FAQ - Question \d+', k)}
-    for more in (headings(cfg, style), text, questions, center(style, centred, cfg)):
+    titles = center(style, titles, cfg); running = {k: v for k, v in body(cfg, style).items() if k not in titles}
+    for more in (headings(cfg, style), text, questions, center(style, centred, cfg), running, titles):
         for k, v in more.items(): adds[k] = (adds.get(k, '') + ' ' + v).strip()
     assert not set(adds) - set(style), set(adds) - set(style)
     for k, add in adds.items():
