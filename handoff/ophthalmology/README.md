@@ -32,4 +32,6 @@ Yoast strips preview tokens from URLs, so anonymous preview links return 404 for
 * The site's own header and footer are used, not the design's.
 * Reason cards 2 and 3 are up to 48px shorter at tablet widths: the design equalises them with a script.
 * Phone heading sizes (up to 767px) are smaller than the design at the user's request: h1 30px, h2 26px, h3 17-22px; same file as the phone spacing.
+* Phone alignment (up to 767px): headings with their intro, buttons, figures, icon cards and reviews are centred at the user's request; checklists,
+  code tables, steps, cause / fix lists, questions and form fields stay left. See `CENTER` in the same file.
 * Drug table on phones: name on top, the four values in two columns (the design's single column left the right half empty).

@@ -55,6 +55,47 @@ TEXT = {   # titles and large figures that are not heading elements
     **{k: 'font-size: 34px;' for k in ('Why different - 100%', 'Why different - 50%', 'Why different - 100% 2')},
 }
 
+# centred on phones: headings with their intro, buttons, figures, icon cards and reviews. Checklists, code tables, numbered
+# steps, cause / fix lists, questions and form fields stay on the left, where they are easier to read.
+C, ROW = 'text-align: center;', 'justify-content: center;'
+LINK = 'text-align: center; align-items: center;'                                  # AI card: icon, text and arrow
+LOGO = 'object-position: center center;'
+QUOTE = 'text-align: center; &::before{margin-left: auto; margin-right: auto; }'   # quote mark above a review
+CENTER = {
+    'Hero - Block 2': C, 'Hero - Block': ROW,
+    'Results - Block 6': C,
+    'Why different - Card 4': C,
+    'Services - Block 15': C,
+    'Gains - What Your Practice Gains': C, 'Gains - A single spine case': C, 'Gains - Block 2': C,
+    'Process - From the Operating Room': C, 'Process - Our neurosurgery billing follows': C,
+    'Codes - Neurosurgery and Spine CPT': C, 'Codes - Block': C,
+    'Changes - What Changed for Spine': C, 'Changes - Three code changes': C,
+    'Changes - Decompression With Fusion': C, 'Changes - This is the most common': C,
+    'Modifiers - Block 2': C,
+    'Global period - Block': C, 'Global period - Day before': C, 'Global period - Block 3': C, 'Global period - Block 2': C,
+    'Prior auth - Prior Authorization for': C, 'Prior auth - Nearly every spine': C, 'Prior auth - Block 5': C,
+    'Neurology - Block 2': C,
+    'Neurology services - Block': C,
+    'Denials - Block': C,
+    'Practices - Medical Billing for Neurosurgery': C, 'Practices - Medical billing for neurosurgery l': C,
+    'Why MedCare - Why Neurosurgeons': C, 'Why MedCare - Block': C,
+    'AI - Neurosurgery Billing, Powered': C, 'AI - A neurosurgery claim starts': C,
+    **{f'AI - Card link{n}': LINK for n in ('', ' 2', ' 3', ' 4')},
+    **{f'AI - Image {n}': LOGO for n in range(2, 6)},
+    'Clients - Block 4': C, 'Clients - Block': QUOTE, 'Clients - Block 2': QUOTE,
+    'Audit - Start With a Free': C, 'Audit - Share a sample': C, 'Audit - A member of our team': C,
+}
+
+def center(names, table, cfg):
+    """full block names for the table's keys: the exact name, or the only one that starts with it"""
+    out = {}
+    for k, v in table.items():
+        hit = [k] if k in names else [n for n in names if n.startswith(k)]
+        assert len(hit) == 1, (k, hit)
+        # `pretty` avoids a last line of one word; headings keep their own balanced lines
+        out[hit[0]] = v if not v.startswith(C) or re.fullmatch('h[1-6]', str(cfg.get(hit[0], {}).get('tag', ''))) else 'text-wrap: pretty; ' + v
+    return out
+
 def mobile(v):
     """(start, end) of the phone block's content in a style, or None"""
     i = v.find('@media(--mobile){')
@@ -78,10 +119,10 @@ def values(names, wrappers, spacing=SPACING):
     assert not set(out) - set(names), set(out) - set(names)
     return out
 
-def apply(style, wrappers, spacing=SPACING, cfg=None, text=TEXT):
+def apply(style, wrappers, spacing=SPACING, cfg=None, text=TEXT, centred=CENTER):
     """adds the phone values to the styles; returns what was added, for live()"""
     adds = values(style, wrappers, spacing)
-    for more in (headings(cfg, style), text):
+    for more in (headings(cfg, style), text, center(style, centred, cfg)):
         for k, v in more.items(): adds[k] = (adds.get(k, '') + ' ' + v).strip()
     assert not set(adds) - set(style), set(adds) - set(style)
     for k, add in adds.items():

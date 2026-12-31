@@ -47,6 +47,30 @@ TEXT = {   # drug table: name on top, the four values in two even columns, so th
     **{f'Retina - {n}': 'padding: 0px 0px 0px 0px; grid-column: 1 / -1;' for n in NAMES},
     **{f'Retina - {n}': CELL for n in CELLS},
 }
+C, ROW, LINK, QUOTE = phone.C, phone.ROW, phone.LINK, phone.QUOTE
+NUMBER = 'flex-direction: column; align-items: center; gap: 12px;'   # number above its title
+STACK = 'grid-template-columns: minmax(0px, 1fr); justify-items: center; gap: 2px;'   # figure above its label
+CENTER = {   # see the note in ../../neurosurgery/tools/phone.py
+    'Hero - Ophthalmology Billing Services fo': C, 'Hero - MedCare MSO is committed': C, 'Hero - Block': ROW,
+    'Results - Card': C, 'Results - 98.5%': STACK, 'Results - Block 2': STACK, 'Results - Block 3': STACK,
+    'Solutions - Block': C,
+    'Services - Block 12': C,
+    'Gains - Block': ROW, 'Gains - What Your Eye Care': C,
+    'Subspecialties - Block': C,
+    'Busy staff - Block 3': C,
+    'Reasons - 3 Reasons to Outsource': C, 'Reasons - Medical codes are complicated': C,
+    'Reasons - Block 3': C, 'Reasons - Block': NUMBER, 'Reasons - Block 7': C, 'Reasons - Block 6': NUMBER, 'Reasons - Block 10': C, 'Reasons - Block 8': NUMBER,
+    'Codes - Block': C,
+    'Retina - Block': C,
+    'Cataract - Cataract Surgery Billing': C, 'Cataract - Block': C, 'Cataract - Block 12': C,
+    'Denials - Block': C,
+    'Call to action - Block 2': C,
+    'Process - Block': C,
+    'AI - Block': C, **{f'AI - Card link{n}': LINK for n in ('', ' 2', ' 3', ' 4')}, **{f'AI - Image {n}': phone.LOGO for n in range(2, 6)},
+    'Testimonial - Block 2': C, 'Testimonial - Block': QUOTE,
+    'FAQ - Block': C,
+    'Audit - Increase Your Practice': C, 'Audit - Send recent claims': C, 'Audit - 800-640-6409': 'display: block; ' + C,
+}
 
 if __name__ == '__main__' and 'live' in sys.argv:
     phone.live(375429, ROOT, 'css' in sys.argv)
