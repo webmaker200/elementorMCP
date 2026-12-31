@@ -35,6 +35,8 @@ O = convert.O; css = convert.page_css()
 k = next(x for x in O.style if x.startswith('Audit - Button Request My Free')); O.style[k] += ' @media(--mobile){padding: 8px 56px 8px 14px; font-size: 14px; white-space: normal;}'
 # stacked (tablet / phone): this photo goes below its text, or it meets the photo that ends the section before it
 O.style['Busy staff - Image'] = O.style['Busy staff - Image'].replace('@media(--tablet){', '@media(--tablet){order: 1; margin-top: 12px; ', 1).replace('@media(--mobile){', '@media(--mobile){margin-top: 0px; ', 1)
+# stacked: the services photo goes above its text (the user's request)
+O.style['Services - Image'] = O.style['Services - Image'].replace('@media(--tablet){', '@media(--tablet){order: -1; margin-bottom: 12px; ', 1).replace('@media(--mobile){', '@media(--mobile){margin-bottom: 0px; ', 1)
 # Full width like the site template: wrappers take the template's parent-container class (10% sides, 5% up to 1440px);
 # the five panels keep to the same width (80% / 90% wide boxes).
 CLASSES = {}
