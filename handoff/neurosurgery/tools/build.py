@@ -112,7 +112,7 @@ xml = xml.replace('"Ophthalmology page"', '"Neurosurgery page"'); O.style['Neuro
 O.cfg['Audit form'] = json.loads(NAME(json.dumps(O.cfg['Audit form'])))
 # Practices: the text stays under the header and travels down beside the taller photo (wide screens leave space below it)
 O.style['Practices - Block'] = O.style['Practices - Block'].replace('position: static;', 'position: sticky; top: 110px; align-self: start;') + ' @media(--tablet){position: static; top: auto; align-self: stretch;}'
-# Full width like the site template: wrappers take the parent-container class (10% sides, 5% up to 1440px); panels stick out 52px each side.
+# Full width like the site template: wrappers take the parent-container class (10% sides, 5% up to 1440px); so do the five tinted panels (as 80% / 90% wide boxes).
 CLASSES = {}
 for k, v in ([] if 'narrow' in sys.argv else O.style.items()):   # narrow: the design's own width, for compare.js
     if 'width: min(1240px, 100% - 48px);' in v:
@@ -120,12 +120,10 @@ for k, v in ([] if 'narrow' in sys.argv else O.style.items()):   # narrow: the d
         assert ' padding: 0px;' in v and 'min(1240px' not in v, k
         O.style[k] = v.replace(' padding: 0px;', ' padding-top: 0px; padding-bottom: 0px;'); CLASSES[k] = ['parent-container']
     elif 'width: min(1344px, 100% - 48px);' in v:
-        v = v.replace('width: min(1344px, 100% - 48px);', 'width: min(100% - 40px, 80% + 104px);')
-        head, *rest = v.split('@media(', 1); tail = '@media(' + rest[0] if rest else ''
-        tail = tail if '@media(--tablet){' in tail else '@media(--tablet){} ' + tail
-        tail = tail.replace('@media(--tablet){', '@media(--tablet){width: calc(100% - 48px); ')
-        tail = tail.replace('@media(--mobile){', '@media(--mobile){width: calc(100% - 36px); ') if '@media(--mobile){' in tail else tail + ' @media(--mobile){width: calc(100% - 36px); }'
-        O.style[k] = head + '@media(--laptop){width: min(100% - 40px, 90% + 104px); } ' + tail
+        O.style[k] = v.replace('width: min(1344px, 100% - 48px);', 'width: 80%;').replace('width: calc(100% - 36px);', '')
+        assert '@media(--laptop)' not in v, k
+        h, t, r = O.style[k].partition('@media('); O.style[k] = h + '@media(--laptop){width: 90%;} ' + t + r
+css = css.replace(' width: calc(100% - 24px) !important;', '').replace('width: calc(100% - 24px) !important; ', '')   # phone width of the panels
 keys = {a['value'] for k in CLASSES for a in O.cfg.get(k, {}).get('attributes', []) if a['key'] == 'data-oph'}
 for key in keys:   # the design's phone width for these wrappers would fight the template's padding
     css = css.replace(f'[data-oph~={key}]{{width: calc(100% - 36px) !important;}}\n', '')
