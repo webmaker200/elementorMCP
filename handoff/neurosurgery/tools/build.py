@@ -110,6 +110,8 @@ xml = C.build(tree, dict(zip(srcs(tree['main']), ['00', '01', '02', '03', '04', 
 O = C.O; css = NAME(C.page_css())
 xml = xml.replace('"Ophthalmology page"', '"Neurosurgery page"'); O.style['Neurosurgery page'] = O.style.pop('Ophthalmology page'); O.cfg['Neurosurgery page'] = O.cfg.pop('Ophthalmology page')
 O.cfg['Audit form'] = json.loads(NAME(json.dumps(O.cfg['Audit form'])))
+# Practices: the text stays under the header and travels down beside the taller photo (wide screens leave space below it)
+O.style['Practices - Block'] = O.style['Practices - Block'].replace('position: static;', 'position: sticky; top: 110px; align-self: start;') + ' @media(--tablet){position: static; top: auto; align-self: stretch;}'
 # Full width like the site template: wrappers take the parent-container class (10% sides, 5% up to 1440px); panels stick out 52px each side.
 CLASSES = {}
 for k, v in ([] if 'narrow' in sys.argv else O.style.items()):   # narrow: the design's own width, for compare.js
