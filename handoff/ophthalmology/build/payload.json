@@ -46,13 +46,13 @@
   "Hero - Button Schedule Demo Today": {
    "text": "Schedule Demo Today",
    "link": {
-    "destination": "https://medcaremso.com/request-demo/?utm_source=ophthalmology-billing-services"
+    "destination": "https://medcaremso.com/request-demo/"
    }
   },
   "Hero - Button Get Pricing": {
    "text": "Get Pricing",
    "link": {
-    "destination": "https://medcaremso.com/request-demo/?utm_source=ophthalmology-billing-services"
+    "destination": "https://medcaremso.com/request-demo/"
    }
   },
   "Hero - Image": {
@@ -540,7 +540,7 @@
   "Gains - Button See What You Could Recov": {
    "text": "See What You Could Recover",
    "link": {
-    "destination": "https://medcaremso.com/request-demo/?utm_source=ophthalmology-billing-services"
+    "destination": "https://medcaremso.com/request-demo/"
    }
   },
   "Gains - Every service billed": {
@@ -752,7 +752,7 @@
   "Busy staff - Button Request a Consultation": {
    "text": "Request a Consultation",
    "link": {
-    "destination": "https://medcaremso.com/request-demo/?utm_source=ophthalmology-billing-services"
+    "destination": "https://medcaremso.com/request-demo/"
    }
   },
   "Busy staff - Block 4": {
@@ -789,7 +789,7 @@
   "Reasons - Button Get in Touch": {
    "text": "Get in Touch",
    "link": {
-    "destination": "https://medcaremso.com/request-demo/?utm_source=ophthalmology-billing-services"
+    "destination": "https://medcaremso.com/request-demo/"
    }
   },
   "Reasons - RT Right eye": {
@@ -1046,7 +1046,7 @@
   "Reasons - Button Schedule Your Demo": {
    "text": "Schedule Your Demo",
    "link": {
-    "destination": "https://medcaremso.com/request-demo/?utm_source=ophthalmology-billing-services"
+    "destination": "https://medcaremso.com/request-demo/"
    }
   },
   "Reasons - Image": {
@@ -1917,7 +1917,7 @@
   "Call to action - Button Reduce Days in A/R": {
    "text": "Reduce Days in A/R",
    "link": {
-    "destination": "https://medcaremso.com/request-demo/?utm_source=ophthalmology-billing-services"
+    "destination": "https://medcaremso.com/request-demo/"
    }
   },
   "Call to action - Block 4": {

@@ -28,7 +28,8 @@ def srcs(n):
 
 
 tree = json.loads(open(sys.argv[1]).read().replace('var(--glass-shadow)', GLASS).replace('var(--text-strong)', '#14212B')
-                  .replace('request-demo/?utm_source=ophthalmology-billing-services', 'request-demo/'))  # plain link, as the user asked; tree['foot'] = 907
+                  .replace('request-demo/?utm_source=ophthalmology-billing-services', 'request-demo/'))  # plain link, as the user asked
+tree['foot'] = 907
 xml = convert.build(tree, dict(zip(srcs(tree['main']), ORDER)))
 O = convert.O; css = convert.page_css()
 # Full width like the site template: wrappers take the template's parent-container class (10% sides, 5% up to 1440px);
