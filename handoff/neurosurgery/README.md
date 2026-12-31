@@ -16,5 +16,6 @@ Notes
   It also zeroes the 7% top/bottom padding that `parent-container` adds on phones.
 * Phone heading sizes (up to 767px) are smaller than the design at the user's request: h1 30px, h2 26px, h3 17-22px; same file as the phone spacing.
 * Stacked layout (tablet and phone): the photos in "Why Neurosurgery Billing Is Different" and "Medical Billing for Neurosurgery Practices of Every Size" go above their text, at the user's request.
+* FAQ questions are 16px on phones (18px in the design), at the user's request.
 * Phone alignment (up to 767px): headings with their intro, buttons, figures, icon cards and reviews are centred at the user's request; checklists,
   code tables, steps, cause / fix lists, questions and form fields stay left. See `CENTER` in the same file.

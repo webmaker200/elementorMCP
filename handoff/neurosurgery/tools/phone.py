@@ -48,6 +48,7 @@ SPACING = {
 
 # phone heading sizes: the design's size -> the size used up to 767px (the user asked for slightly smaller headings)
 SIZES = {36: 30, 31: 26, 28: 24, 26: 22, 24: 20, 22: 19, 21: 19, 20: 18, 19: 17, 18: 17}
+QUESTION = 'font-size: 16px;'   # FAQ questions, 18px in the design (the user asked for slightly smaller ones)
 TEXT = {   # titles and large figures that are not heading elements
     **{k: '& b{font-size: 18px; }' for k in ('Hero - Neurosurgery Spine, cranial, neuro', 'Hero - Neurology Office visits, EEG, EMG,',
        'Process - 1 Schedule Coverage and authoriza', 'Process - 2 Report We collect the operative', 'Process - 3 Code Procedures, add-ons, and m',
@@ -122,7 +123,8 @@ def values(names, wrappers, spacing=SPACING):
 def apply(style, wrappers, spacing=SPACING, cfg=None, text=TEXT, centred=CENTER):
     """adds the phone values to the styles; returns what was added, for live()"""
     adds = values(style, wrappers, spacing)
-    for more in (headings(cfg, style), text, center(style, centred, cfg)):
+    questions = {k: QUESTION for k in style if re.fullmatch(r'FAQ - Question \d+', k)}
+    for more in (headings(cfg, style), text, questions, center(style, centred, cfg)):
         for k, v in more.items(): adds[k] = (adds.get(k, '') + ' ' + v).strip()
     assert not set(adds) - set(style), set(adds) - set(style)
     for k, add in adds.items():
