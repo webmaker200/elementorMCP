@@ -10,6 +10,8 @@ def apply(root, xml, *maps):
     cfg = maps[0]; n = 1; QA = json.load(open(os.path.join(root, 'faqs.json')))
     for n, (q, a) in enumerate(QA, 1):
         cfg[f'FAQ - Question {n}']['paragraph'] = q; cfg[f'FAQ - Answer {n}']['paragraph'] = a
+        if len(maps) > 1:   # answers fill the card up to the icon's edge (the design stops them at 980px)
+            k = f'FAQ - Answer {n}'; maps[1][k] = maps[1][k].replace('max-width: 980px;', 'max-width: none;')
     while f'"FAQ - Item {n + 1}"' in xml:
         n += 1; xml = re.sub(rf'<e-accordion-item configuration-id="FAQ - Item {n}".*?</e-accordion-item>', '', xml)
         for m in maps:
@@ -32,7 +34,7 @@ def live(ROOT, post):
     mcp.init()
     QA = json.load(open(os.path.join(ROOT, 'faqs.json')))
     F = os.path.join(ROOT, 'build', 'map_live.json'); m = json.load(open(F)); ids = dict(re.findall(r'configuration-id="([^"]*)"[^>]*? id="([^"]+)"', m['resolved']))
-    ops = [{'action': 'update', 'element_id': ids[f'FAQ - {w} {i}'], 'settings': {'paragraph': t}} for i, qa in enumerate(QA, 1) for w, t in zip(('Question', 'Answer'), qa)]
+    ops = [{'action': 'update', 'element_id': ids[f'FAQ - {w} {i}'], 'settings': {'paragraph': t}, **({'style': 'max-width: none;'} if w == 'Answer' else {})} for i, qa in enumerate(QA, 1) for w, t in zip(('Question', 'Answer'), qa)]
     n = len(QA) + 1
     while f'FAQ - Item {n}' in ids:
         ops.append({'action': 'delete', 'element_id': ids[f'FAQ - Item {n}']}); n += 1

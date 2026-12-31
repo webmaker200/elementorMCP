@@ -16,3 +16,4 @@ Notes
 - Stacked layout: section photos go above their text, never two photos back to back.
 - Audit form: saved in Elementor submissions and emailed to the same people as on the other two pages. It has not been test-submitted.
 * FAQ: only the five questions of https://medcaremso.com/specialties/home-health-billing-services/ (`faqs.json`), at the user's request; the design file had ten. Revision 413230 is the page just before that. Tool: `ophthalmology/tools/faq.py`.
+* FAQ answers fill the card up to the + icon at every width (the design stops them at 980px), at the user's request.
