@@ -1,0 +1,2545 @@
+{
+ "2050324": {
+  "elements": [
+   {
+    "id": "2050324",
+    "elType": "e-flexbox",
+    "title": "Flexbox",
+    "elements": [
+     {
+      "id": "7f7162b",
+      "elType": "widget",
+      "widgetType": "e-heading",
+      "title": "Heading",
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "e-7f7162b-826db2a",
+        "g-7508e42",
+        "g-f8608f4"
+       ],
+       "tag": "h1",
+       "title": "Neurosurgery Billing Services for Spine and Cranial Practices",
+       "link": {
+        "destination": null,
+        "isTargetBlank": null,
+        "tag": "a"
+       }
+      },
+      "styles": {
+       "__style_id": "e-7f7162b-826db2a",
+       "css": "color: var(--PureWhite);"
+      },
+      "tag": "h1",
+      "default_styles": ".elementor .e-heading-base{margin:0px;}.elementor .e-heading-link-base{all:unset;cursor:pointer;}"
+     },
+     {
+      "id": "3fc8649",
+      "elType": "widget",
+      "widgetType": "e-paragraph",
+      "title": "Paragraph",
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "g-6181ecc",
+        "g-f8608f4",
+        "e-3fc8649-c99925a"
+       ],
+       "paragraph": "Our neurosurgery billing services help spine and cranial practices get accurately paid for complex claims. The neurosurgery claims become complex because one operation takes codes from two CPT sections, the nervous system section and the spine section, and carries a 90-day global period. Our billing and coding experts understand these complexities and work for accurate payments. We track prior authorizations and capture every add-on, because the 2026 efficiency adjustment cut work values by 2.5%.",
+       "tag": "p",
+       "link": {
+        "destination": null,
+        "isTargetBlank": null,
+        "tag": "a"
+       }
+      },
+      "styles": {
+       "__style_id": "e-3fc8649-c99925a",
+       "css": "width: 90%; color: var(--PureWhite);\n@media(--laptop) { width: 100%; }"
+      },
+      "tag": "p",
+      "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+     },
+     {
+      "id": "e2b055c",
+      "elType": "widget",
+      "widgetType": "e-button",
+      "title": "Button",
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "e-e2b055c-8cf5aea"
+       ],
+       "text": "Book A Free Consultation",
+       "link": {
+        "destination": "https://medcaremso.com/request-demo/?utm_source=neurosurgery-billing-services",
+        "isTargetBlank": null,
+        "tag": "a"
+       },
+       "attributes": [
+        {
+         "key": "data-class",
+         "value": "custom-button"
+        }
+       ]
+      },
+      "styles": {
+       "__style_id": "e-e2b055c-8cf5aea",
+       "css": "font-family: var(--Poppins); font-weight: 400; font-size: 15px; color: var(--PureWhite); border-radius: 100px; border-width: 1px; border-color: var(--PureWhite); border-style: solid; background-color: #7cb03e00; display: flex; justify-content: center; align-self: center;"
+      },
+      "tag": "a",
+      "default_styles": ".elementor .e-button-base{text-align:center;padding-block-start:12px;padding-block-end:12px;padding-inline-start:24px;padding-inline-end:24px;border-radius:2px;border-width:0px;background-color:#375EFB;display:inline-block;}"
+     }
+    ],
+    "interactions": [],
+    "settings": {
+     "classes": [
+      "g-c0013c9",
+      "e-2050324-0cef114"
+     ]
+    },
+    "styles": {
+     "__style_id": "e-2050324-0cef114",
+     "css": "padding-block-start: 20%; padding-block-end: 5%; padding-inline-start: 13%; padding-inline-end: 13%; background-image: linear-gradient(0deg, #00000080 19%,rgba(255, 255, 255, 0) 100%),linear-gradient(#044F9494, #044F9494),url(\"https://medcaredemo.online/medcare/wp-content/uploads/2024/05/Neurosurgery.webp\"); background-repeat: repeat,repeat,no-repeat; background-attachment: scroll; background-size: auto auto,auto auto,cover; background-position: 0% 0%,0% 0%,center center; flex-direction: column; gap: 20px; justify-content: flex-end; align-items: center;\n@media(--laptop) { padding-block-end: 5%; padding-inline-start: 10%; padding-inline-end: 10%; flex-direction: column; justify-content: flex-end; align-items: center; }\n@media(--tablet) { padding-block-start: 15%; padding-block-end: 5%; padding-inline-start: 5%; padding-inline-end: 5%; }\n@media(--mobile) { padding-block-start: 10%; padding-block-end: 7%; padding-inline-start: 5%; padding-inline-end: 5%; display: flex; flex-direction: column; }\n@media(--tablet_extra) { padding-block-start: 15%; }"
+    },
+    "tag": "div",
+    "default_styles": ".e-con{position:relative;width:100%;min-width:0;margin-inline-start:auto;margin-inline-end:auto;max-width:100%;}\n.elementor .e-flexbox-base{padding:10px;display:flex;flex-direction:row;}"
+   }
+  ],
+  "staged": false
+ },
+ "5ab155e": {
+  "elements": [
+   {
+    "id": "5ab155e",
+    "elType": "e-flexbox",
+    "title": "Flexbox",
+    "elements": [
+     {
+      "id": "07422b8",
+      "elType": "widget",
+      "widgetType": "e-heading",
+      "title": "Heading",
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "g-0a6ebf3",
+        "e-07422b8-ba19281"
+       ],
+       "title": "Neurosurgery Billing Services That Get Results",
+       "link": {
+        "destination": null,
+        "isTargetBlank": null,
+        "tag": "a"
+       }
+      },
+      "styles": {
+       "__style_id": "e-07422b8-ba19281",
+       "css": "width: 100%; color: var(--PureBlack); line-height: 120%; text-align: center;\n@media(--tablet_extra) { font-size: 2rem; }\n@media(--mobile) { font-size: 1.6rem; }\n@media(--mobile_extra) { width: 100%; }\n@media(--tablet) { width: 100%; }"
+      },
+      "tag": "h2",
+      "default_styles": ".elementor .e-heading-base{margin:0px;}.elementor .e-heading-link-base{all:unset;cursor:pointer;}"
+     },
+     {
+      "id": "a986985",
+      "elType": "widget",
+      "widgetType": "e-paragraph",
+      "title": "Paragraph",
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "g-6181ecc",
+        "e-a986985-8a0af3f"
+       ],
+       "paragraph": "Neurosurgery revenue leaks in small, repeatable ways: an additional level left off the claim, a co-surgery billed as an assist, a post-operative visit billed inside the global period. MedCare MSO’s neurosurgery billing services catch those before the claim goes to the payer, so every spine and cranial case is billed for the procedure that was done.",
+       "link": {
+        "destination": null,
+        "isTargetBlank": null,
+        "tag": "a"
+       }
+      },
+      "styles": {
+       "__style_id": "e-a986985-8a0af3f",
+       "css": "width: 80%; color: var(--DarkGray); line-height: 24px; text-align: center;\n@media(--tablet) { width: 100%; }\n@media(--laptop) { width: 100%; }\n@media(--tablet_extra) { width: 100%; }"
+      },
+      "tag": "p",
+      "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+     },
+     {
+      "id": "60c0b3e",
+      "elType": "container",
+      "title": "Grid",
+      "elements": [
+       {
+        "id": "d19ed9f",
+        "elType": "container",
+        "title": "Container",
+        "elements": [
+         {
+          "id": "5c1a88e",
+          "elType": "widget",
+          "widgetType": "e-svg",
+          "title": "SVG",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-5c1a88e-6bd0d6c"
+           ],
+           "svg": {
+            "id": 398532,
+            "url": "https://medcaredemo.online/medcare/wp-content/uploads/2026/01/collection-ratio.svg"
+           },
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-5c1a88e-6bd0d6c",
+           "css": "width: 60px; height: 55px;\n@media(--laptop) { width: 60px; height: 55px; }"
+          },
+          "tag": "div",
+          "default_styles": ".elementor .e-svg-base{display:inline-block;}"
+         },
+         {
+          "id": "8c09340",
+          "elType": "widget",
+          "widgetType": "e-divider",
+          "title": "Divider",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-8c09340-96b6cce"
+           ]
+          },
+          "styles": {
+           "__style_id": "e-8c09340-96b6cce",
+           "css": "width: 90%;\n@media(--mobile) { width: 80%; }"
+          },
+          "tag": "hr",
+          "default_styles": ".elementor .e-divider-base{width:100%;height:1px;border-width:0px;border-color:transparent;border-style:none;background-color:#000;}"
+         },
+         {
+          "id": "a8e67c1",
+          "elType": "widget",
+          "widgetType": "e-paragraph",
+          "title": "Paragraph",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-a8e67c1-2ceae5f"
+           ],
+           "paragraph": "96%",
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-a8e67c1-2ceae5f",
+           "css": "font-family: var(--Poppins); font-weight: 400; font-size: 1.75rem; color: var(--PureBlack);\n@media(--laptop) { line-height: 100%; }"
+          },
+          "tag": "p",
+          "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+         },
+         {
+          "id": "67c4d07",
+          "elType": "widget",
+          "widgetType": "e-paragraph",
+          "title": "Paragraph",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "g-6181ecc",
+            "e-67c4d07-06a63ad"
+           ],
+           "paragraph": "Collection Ratio",
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-67c4d07-06a63ad",
+           "css": "color: var(--PureBlack);"
+          },
+          "tag": "p",
+          "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+         }
+        ],
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       },
+       {
+        "id": "8770072",
+        "elType": "container",
+        "title": "Container",
+        "elements": [
+         {
+          "id": "de4f21e",
+          "elType": "widget",
+          "widgetType": "e-svg",
+          "title": "SVG",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-de4f21e-5dfb8d0"
+           ],
+           "svg": {
+            "id": 3788,
+            "url": "https://medcaredemo.online/medcare/wp-content/uploads/2024/04/first-claim-rate-icon.svg"
+           },
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-de4f21e-5dfb8d0",
+           "css": "width: 55px; height: 55px;\n@media(--laptop) { width: 55px; height: 55px; }"
+          },
+          "tag": "div",
+          "default_styles": ".elementor .e-svg-base{display:inline-block;}"
+         },
+         {
+          "id": "c1cf391",
+          "elType": "widget",
+          "widgetType": "e-divider",
+          "title": "Divider",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-c1cf391-528291f"
+           ]
+          },
+          "styles": {
+           "__style_id": "e-c1cf391-528291f",
+           "css": "width: 90%;\n@media(--mobile) { width: 80%; }"
+          },
+          "tag": "hr",
+          "default_styles": ".elementor .e-divider-base{width:100%;height:1px;border-width:0px;border-color:transparent;border-style:none;background-color:#000;}"
+         },
+         {
+          "id": "e901112",
+          "elType": "widget",
+          "widgetType": "e-paragraph",
+          "title": "Paragraph",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-e901112-ad13a15"
+           ],
+           "paragraph": "98.5%",
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-e901112-ad13a15",
+           "css": "font-family: var(--Poppins); font-weight: 400; font-size: 1.75rem; color: var(--PureBlack);\n@media(--laptop) { line-height: 100%; }"
+          },
+          "tag": "p",
+          "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+         },
+         {
+          "id": "b2ced67",
+          "elType": "widget",
+          "widgetType": "e-paragraph",
+          "title": "Paragraph",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "g-6181ecc",
+            "e-b2ced67-8c1ed06"
+           ],
+           "paragraph": "First Pass Clean Claims Rate",
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-b2ced67-8c1ed06",
+           "css": "color: var(--PureBlack);"
+          },
+          "tag": "p",
+          "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+         }
+        ],
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       },
+       {
+        "id": "1739b91",
+        "elType": "container",
+        "title": "Container",
+        "elements": [
+         {
+          "id": "a34aa81",
+          "elType": "widget",
+          "widgetType": "e-svg",
+          "title": "SVG",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-a34aa81-8d4b576"
+           ],
+           "svg": {
+            "id": 398546,
+            "url": "https://medcaredemo.online/medcare/wp-content/uploads/2026/01/Frame-437380542.svg"
+           },
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-a34aa81-8d4b576",
+           "css": "width: 55px; height: 55px;\n@media(--laptop) { width: 60px; height: 55px; }"
+          },
+          "tag": "div",
+          "default_styles": ".elementor .e-svg-base{display:inline-block;}"
+         },
+         {
+          "id": "fce865a",
+          "elType": "widget",
+          "widgetType": "e-divider",
+          "title": "Divider",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-fce865a-2435f62"
+           ]
+          },
+          "styles": {
+           "__style_id": "e-fce865a-2435f62",
+           "css": "width: 90%;\n@media(--mobile) { width: 80%; }"
+          },
+          "tag": "hr",
+          "default_styles": ".elementor .e-divider-base{width:100%;height:1px;border-width:0px;border-color:transparent;border-style:none;background-color:#000;}"
+         },
+         {
+          "id": "44a739f",
+          "elType": "widget",
+          "widgetType": "e-paragraph",
+          "title": "Paragraph",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-44a739f-f99350b"
+           ],
+           "paragraph": "Up to 35%",
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-44a739f-f99350b",
+           "css": "font-family: var(--Poppins); font-weight: 400; font-size: 1.75rem; color: var(--PureBlack);\n@media(--laptop) { line-height: 100%; }"
+          },
+          "tag": "p",
+          "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+         },
+         {
+          "id": "1a81c33",
+          "elType": "widget",
+          "widgetType": "e-paragraph",
+          "title": "Paragraph",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "g-6181ecc",
+            "e-1a81c33-210c80a"
+           ],
+           "paragraph": "Revenue Increase",
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-1a81c33-210c80a",
+           "css": "color: var(--PureBlack);"
+          },
+          "tag": "p",
+          "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+         }
+        ],
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       },
+       {
+        "id": "c8b489d",
+        "elType": "container",
+        "title": "Container",
+        "elements": [
+         {
+          "id": "82c42ec",
+          "elType": "widget",
+          "widgetType": "e-svg",
+          "title": "SVG",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-82c42ec-af03e0f"
+           ],
+           "svg": {
+            "id": 391539,
+            "url": "https://medcaredemo.online/medcare/wp-content/uploads/2025/07/reduction-ar.svg"
+           },
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-82c42ec-af03e0f",
+           "css": "width: 55px; height: 55px;\n@media(--laptop) { width: 55px; height: 55px; }"
+          },
+          "tag": "div",
+          "default_styles": ".elementor .e-svg-base{display:inline-block;}"
+         },
+         {
+          "id": "ebdd717",
+          "elType": "widget",
+          "widgetType": "e-divider",
+          "title": "Divider",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-ebdd717-de75e8a"
+           ]
+          },
+          "styles": {
+           "__style_id": "e-ebdd717-de75e8a",
+           "css": "width: 90%;\n@media(--mobile) { width: 80%; }"
+          },
+          "tag": "hr",
+          "default_styles": ".elementor .e-divider-base{width:100%;height:1px;border-width:0px;border-color:transparent;border-style:none;background-color:#000;}"
+         },
+         {
+          "id": "ba05356",
+          "elType": "widget",
+          "widgetType": "e-paragraph",
+          "title": "Paragraph",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-ba05356-39dd7e6"
+           ],
+           "paragraph": "35%",
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-ba05356-39dd7e6",
+           "css": "font-family: var(--Poppins); font-weight: 400; font-size: 1.75rem; color: var(--PureBlack);\n@media(--laptop) { line-height: 100%; }"
+          },
+          "tag": "p",
+          "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+         },
+         {
+          "id": "89fe1c6",
+          "elType": "widget",
+          "widgetType": "e-paragraph",
+          "title": "Paragraph",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "g-6181ecc",
+            "e-89fe1c6-9279768"
+           ],
+           "paragraph": "Reduction in A/R",
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-89fe1c6-9279768",
+           "css": "color: var(--PureBlack);"
+          },
+          "tag": "p",
+          "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+         }
+        ],
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       }
+      ],
+      "interactions": [],
+      "settings": {},
+      "styles": {
+       "css": ""
+      }
+     }
+    ],
+    "interactions": [],
+    "settings": {
+     "classes": [
+      "e-5ab155e-23690d9",
+      "g-a19eb3a"
+     ]
+    },
+    "styles": {
+     "__style_id": "e-5ab155e-23690d9",
+     "css": "display: flex; flex-direction: column; gap: 30px; align-items: center;"
+    },
+    "tag": "div",
+    "default_styles": ".e-con{position:relative;width:100%;min-width:0;margin-inline-start:auto;margin-inline-end:auto;max-width:100%;}\n.elementor .e-flexbox-base{padding:10px;display:flex;flex-direction:row;}"
+   }
+  ],
+  "staged": false
+ },
+ "61d316c6": {
+  "elements": [
+   {
+    "id": "61d316c6",
+    "elType": "container",
+    "title": "Container",
+    "elements": [
+     {
+      "id": "38a813cc",
+      "elType": "container",
+      "title": "Container",
+      "elements": [
+       {
+        "id": "2657fb41",
+        "elType": "widget",
+        "widgetType": "image",
+        "title": "Image",
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       }
+      ],
+      "interactions": [],
+      "settings": {},
+      "styles": {
+       "css": ""
+      }
+     },
+     {
+      "id": "2d177997",
+      "elType": "container",
+      "title": "Container",
+      "elements": [
+       {
+        "id": "2383554",
+        "elType": "widget",
+        "widgetType": "heading",
+        "title": "Heading",
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       },
+       {
+        "id": "5ec1927",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "title": "Text Editor",
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       }
+      ],
+      "interactions": [],
+      "settings": {},
+      "styles": {
+       "css": ""
+      }
+     }
+    ],
+    "interactions": [],
+    "settings": {},
+    "styles": {
+     "css": ""
+    }
+   }
+  ],
+  "staged": false
+ },
+ "7f21dff": {
+  "elements": [
+   {
+    "id": "7f21dff",
+    "elType": "e-flexbox",
+    "title": "Flexbox",
+    "elements": [
+     {
+      "id": "22df219",
+      "elType": "widget",
+      "widgetType": "e-heading",
+      "title": "Heading",
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "g-0a6ebf3",
+        "e-22df219-4120d44"
+       ],
+       "tag": "h2",
+       "title": "Neurosurgery and Spine CPT Codes We Bill",
+       "link": {
+        "destination": null,
+        "isTargetBlank": null,
+        "tag": "a"
+       }
+      },
+      "styles": {
+       "__style_id": "e-22df219-4120d44",
+       "css": "color: var(--PureBlack); line-height: 120%; text-align: center;\n@media(--tablet_extra) { font-size: 2rem; }\n@media(--mobile) { font-size: 1.6rem; text-align: center; }"
+      },
+      "tag": "h2",
+      "default_styles": ".elementor .e-heading-base{margin:0px;}.elementor .e-heading-link-base{all:unset;cursor:pointer;}"
+     },
+     {
+      "id": "9cef905",
+      "elType": "widget",
+      "widgetType": "e-paragraph",
+      "title": "Paragraph",
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "g-6181ecc",
+        "e-9cef905-80dc612"
+       ],
+       "paragraph": "The <a href=\"https://medcaremso.com/blog/documentation-requirements-for-neurosurgery-cpt-codes/\" target=\"_blank\"><u>CPT codes for neurosurgery</u></a> fall into various groups, like cranial, cervical fusion, lumbar fusion, the instrumentation that goes with a fusion, decompression (laminotomy and laminectomy), spinal cord stimulators, and peripheral nerve work. The table shows the codes that spine and cranial practice bill the most. Neurosurgery billing and coding goes wrong most often in the add-ons, because they are easy to leave off. Each additional level code and instrumentation codes are exempt from the multiple-procedure cut, so every one missed is paid at zero instead of full."
+      },
+      "styles": {
+       "__style_id": "e-9cef905-80dc612",
+       "css": "width: 96%; color: var(--DarkGray); text-align: center;\n@media(--mobile) { text-align: center; align-self: center; }\n@media(--laptop) { width: 100%; }"
+      },
+      "tag": "p",
+      "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+     },
+     {
+      "id": "2e80d61",
+      "elType": "widget",
+      "widgetType": "html",
+      "title": "HTML",
+      "interactions": [],
+      "settings": {},
+      "styles": {
+       "css": ""
+      }
+     },
+     {
+      "id": "e72cbd1",
+      "elType": "container",
+      "title": "Grid",
+      "elements": [
+       {
+        "id": "4ad37ba",
+        "elType": "container",
+        "title": "Container",
+        "elements": [
+         {
+          "id": "38cb7cb",
+          "elType": "widget",
+          "widgetType": "icon",
+          "title": "Icon",
+          "interactions": [],
+          "settings": {},
+          "styles": {
+           "css": ""
+          }
+         },
+         {
+          "id": "1ed312e",
+          "elType": "widget",
+          "widgetType": "heading",
+          "title": "Heading",
+          "interactions": [],
+          "settings": {},
+          "styles": {
+           "css": ""
+          }
+         },
+         {
+          "id": "4dd1b02",
+          "elType": "widget",
+          "widgetType": "text-editor",
+          "title": "Text Editor",
+          "interactions": [],
+          "settings": {},
+          "styles": {
+           "css": ""
+          }
+         }
+        ],
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       },
+       {
+        "id": "95085f2",
+        "elType": "container",
+        "title": "Container",
+        "elements": [
+         {
+          "id": "7c68c80",
+          "elType": "widget",
+          "widgetType": "icon",
+          "title": "Icon",
+          "interactions": [],
+          "settings": {},
+          "styles": {
+           "css": ""
+          }
+         },
+         {
+          "id": "577df3c",
+          "elType": "widget",
+          "widgetType": "heading",
+          "title": "Heading",
+          "interactions": [],
+          "settings": {},
+          "styles": {
+           "css": ""
+          }
+         },
+         {
+          "id": "d94660b",
+          "elType": "widget",
+          "widgetType": "text-editor",
+          "title": "Text Editor",
+          "interactions": [],
+          "settings": {},
+          "styles": {
+           "css": ""
+          }
+         }
+        ],
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       }
+      ],
+      "interactions": [],
+      "settings": {},
+      "styles": {
+       "css": ""
+      }
+     }
+    ],
+    "interactions": [],
+    "settings": {
+     "classes": [
+      "e-7f21dff-31fe172",
+      "g-a19eb3a"
+     ]
+    },
+    "styles": {
+     "__style_id": "e-7f21dff-31fe172",
+     "css": "padding-inline-start: 15%; padding-inline-end: 15%; background-color: #f5f5f5; flex-direction: column; gap: 15px; align-items: center;"
+    },
+    "tag": "div",
+    "default_styles": ".e-con{position:relative;width:100%;min-width:0;margin-inline-start:auto;margin-inline-end:auto;max-width:100%;}\n.elementor .e-flexbox-base{padding:10px;display:flex;flex-direction:row;}"
+   }
+  ],
+  "staged": false
+ },
+ "0b1f4a6": {
+  "elements": [
+   {
+    "id": "0b1f4a6",
+    "elType": "e-flexbox",
+    "title": "Flexbox",
+    "elements": [
+     {
+      "id": "106d98e",
+      "elType": "widget",
+      "widgetType": "e-heading",
+      "title": "Heading",
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "g-0a6ebf3",
+        "e-106d98e-2748a86"
+       ],
+       "title": "Neurosurgery Modifiers That Decide Payment",
+       "link": {
+        "destination": null,
+        "isTargetBlank": null,
+        "tag": "a"
+       }
+      },
+      "styles": {
+       "__style_id": "e-106d98e-2748a86",
+       "css": "color: var(--PureBlack); line-height: 120%; text-align: center;\n@media(--tablet_extra) { width: 100%; font-size: 2rem; }\n@media(--mobile) { font-size: 1.6rem; }\n@media(--mobile_extra) { width: 100%; }\n@media(--tablet) { width: 100%; }"
+      },
+      "tag": "h2",
+      "default_styles": ".elementor .e-heading-base{margin:0px;}.elementor .e-heading-link-base{all:unset;cursor:pointer;}"
+     },
+     {
+      "id": "f305586",
+      "elType": "widget",
+      "widgetType": "e-paragraph",
+      "title": "Paragraph",
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "g-6181ecc",
+        "e-f305586-47f065c"
+       ],
+       "paragraph": "A large part of the revenue on neurosurgery claims depends on two modifier families. Modifier 22 describes that the work was substantially harder than a typical case. The surgeon modifiers describe who did what. Under Medicare, a co-surgeon is paid 62.5% of the fee, an assistant 16%. If a co-surgery is billed as an assist, you are losing most of the revenue on that claim.",
+       "link": {
+        "destination": null,
+        "isTargetBlank": null,
+        "tag": "a"
+       }
+      },
+      "styles": {
+       "__style_id": "e-f305586-47f065c",
+       "css": "width: 80%; color: var(--DarkGray); line-height: 24px; text-align: center;\n@media(--tablet) { width: 100%; }\n@media(--laptop) { width: 100%; }\n@media(--tablet_extra) { width: 100%; }"
+      },
+      "tag": "p",
+      "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+     },
+     {
+      "id": "ce92e49",
+      "elType": "e-grid",
+      "title": "Grid",
+      "elements": [
+       {
+        "id": "cd229b5",
+        "elType": "e-div-block",
+        "title": "Div block",
+        "elements": [
+         {
+          "id": "4a5f72e",
+          "elType": "widget",
+          "widgetType": "icon-box",
+          "title": "Icon Box",
+          "interactions": [],
+          "settings": {},
+          "styles": {
+           "css": ""
+          }
+         },
+         {
+          "id": "6925f2e",
+          "elType": "widget",
+          "widgetType": "e-paragraph",
+          "title": "Paragraph",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-6925f2e-354c258",
+            "g-6181ecc"
+           ],
+           "paragraph": "Modifier 22 is used when the payer is asked for more than the standard payment. The reason has to be work substantially greater than a typical case. Some examples payers accept are: scar tissue from a past surgery, morbid obesity, abnormal anatomy, unusual bleeding, far more time. Medicare contractors review the documentation on claims that have -22 modifier on them and these claims are priced individually. The operative report must contain these things: what was the thing that made the case hard, how many more minutes the case took as compared to a typical case, and why that mattered. There is a one-line explanation that is sent with the claim and the operative report follows on request. If there is nothing attached with the claim, it will be paid at the standard rate.",
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-6925f2e-354c258",
+           "css": "color: var(--DarkGray);\n@media(--mobile) { text-align: center; }"
+          },
+          "tag": "p",
+          "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+         }
+        ],
+        "interactions": [],
+        "settings": {
+         "classes": [
+          "e-cd229b5-9c00a9e"
+         ]
+        },
+        "styles": {
+         "__style_id": "e-cd229b5-9c00a9e",
+         "css": "padding: 5%; border-radius: 24px; background-color: #F2FCF3; display: flex; flex-direction: column; gap: 20px;\n@media(--mobile_extra) { padding: 3%; }"
+        },
+        "tag": "div",
+        "default_styles": ".e-con{position:relative;width:100%;min-width:0;}\n.elementor .e-div-block-base{min-width:30px;padding:10px;display:block;}"
+       },
+       {
+        "id": "901f716",
+        "elType": "e-div-block",
+        "title": "Div block",
+        "elements": [
+         {
+          "id": "cf495c9",
+          "elType": "widget",
+          "widgetType": "icon-box",
+          "title": "Icon Box",
+          "interactions": [],
+          "settings": {},
+          "styles": {
+           "css": ""
+          }
+         },
+         {
+          "id": "28d11ca",
+          "elType": "widget",
+          "widgetType": "e-paragraph",
+          "title": "Paragraph",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-28d11ca-d648818",
+            "g-6181ecc"
+           ],
+           "paragraph": "There are two ways in which a surgery is billed that is done by two surgeons. If both surgeons did the different thing, like one did the anterior approach who was a general surgeon and the other did the fusion, both bill the same code with -62 modifier and each is paid 62.5% of the fee under Medicare. In the case of assistant surgeons, the assistant bills modifier 80 and it is paid 16%. Modifier 82 is the same 16% in a teaching hospital when no qualified resident was available, and a PA or NP who assists bills AS and is paid 85% of that 16%. What can go wrong and what care do we take as a neurosurgery billing company? Co-surgery can be billed as an assist which drops the payment from 62.5% to 16%. If one surgeon bills -62 and the other does not, the second is paid as an assistant or denied. Each code carries an indicator that tells whether the assistant is paid for it or not.",
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-28d11ca-d648818",
+           "css": "color: var(--PureBlack);\n@media(--mobile) { text-align: center; }"
+          },
+          "tag": "p",
+          "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+         }
+        ],
+        "interactions": [],
+        "settings": {
+         "classes": [
+          "e-901f716-7d2a984"
+         ]
+        },
+        "styles": {
+         "__style_id": "e-901f716-7d2a984",
+         "css": "padding: 5%; border-radius: 24px; background-color: #EBF6FF; display: flex; flex-direction: column; gap: 20px;\n@media(--mobile_extra) { padding: 3%; }"
+        },
+        "tag": "div",
+        "default_styles": ".e-con{position:relative;width:100%;min-width:0;}\n.elementor .e-div-block-base{min-width:30px;padding:10px;display:block;}"
+       }
+      ],
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "e-ce92e49-b3f33af"
+       ]
+      },
+      "styles": {
+       "__style_id": "e-ce92e49-b3f33af",
+       "css": "padding: 0px; grid-template-columns: repeat(2, 1fr); grid-template-rows: none !important;\n  grid-auto-rows: auto !important;\n@media(--tablet) { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); }\n@media(--mobile_extra) { grid-template-columns: repeat(1, 1fr); grid-template-rows: repeat(2, 1fr); }"
+      },
+      "tag": "div",
+      "default_styles": ".e-con{position:relative;width:100%;min-width:0;}\n.elementor .e-grid-base{column-gap:20px;padding:10px;display:grid;row-gap:20px;grid-template-columns:repeat(3, 1fr);grid-template-rows:repeat(2, 1fr);}@media(max-width:767px){.elementor .e-grid-base{grid-template-columns:repeat(1, 1fr);}}"
+     },
+     {
+      "id": "395fa2c",
+      "elType": "widget",
+      "widgetType": "e-button",
+      "title": "Button",
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "e-395fa2c-11887a3"
+       ],
+       "text": "Review My Surgical Modifiers",
+       "link": {
+        "destination": "https://medcaremso.com/request-demo/?utm_source=neurosurgery-billing-services",
+        "isTargetBlank": null,
+        "tag": "a"
+       },
+       "attributes": [
+        {
+         "key": "data-class",
+         "value": "custom-button"
+        }
+       ]
+      },
+      "styles": {
+       "__style_id": "e-395fa2c-11887a3",
+       "css": "font-family: var(--Poppins); font-weight: 400; font-size: 15px; color: var(--PureWhite); border-radius: 100px; border-width: 1px; border-color: var(--HealthGreen); border-style: solid; background-color: var(--HealthGreen); display: flex; justify-content: center; align-self: center;"
+      },
+      "tag": "a",
+      "default_styles": ".elementor .e-button-base{text-align:center;padding-block-start:12px;padding-block-end:12px;padding-inline-start:24px;padding-inline-end:24px;border-radius:2px;border-width:0px;background-color:#375EFB;display:inline-block;}"
+     }
+    ],
+    "interactions": [],
+    "settings": {
+     "classes": [
+      "e-0b1f4a6-bc9bb92",
+      "g-a19eb3a"
+     ]
+    },
+    "styles": {
+     "__style_id": "e-0b1f4a6-bc9bb92",
+     "css": "background-color: var(--PureWhite); display: flex; flex-direction: column; gap: 30px; align-items: center;"
+    },
+    "tag": "div",
+    "default_styles": ".e-con{position:relative;width:100%;min-width:0;margin-inline-start:auto;margin-inline-end:auto;max-width:100%;}\n.elementor .e-flexbox-base{padding:10px;display:flex;flex-direction:row;}"
+   }
+  ],
+  "staged": false
+ },
+ "6bc6f4c3": {
+  "elements": [
+   {
+    "id": "6bc6f4c3",
+    "elType": "container",
+    "title": "Container",
+    "elements": [
+     {
+      "id": "39b38128",
+      "elType": "container",
+      "title": "Container",
+      "elements": [
+       {
+        "id": "76530980",
+        "elType": "container",
+        "title": "Container",
+        "elements": [
+         {
+          "id": "7324727a",
+          "elType": "widget",
+          "widgetType": "heading",
+          "title": "Heading",
+          "interactions": [],
+          "settings": {},
+          "styles": {
+           "css": ""
+          }
+         },
+         {
+          "id": "35aa0b6b",
+          "elType": "widget",
+          "widgetType": "text-editor",
+          "title": "Text Editor",
+          "interactions": [],
+          "settings": {},
+          "styles": {
+           "css": ""
+          }
+         },
+         {
+          "id": "a3a5336",
+          "elType": "widget",
+          "widgetType": "text-editor",
+          "title": "Text Editor",
+          "interactions": [],
+          "settings": {},
+          "styles": {
+           "css": ""
+          }
+         },
+         {
+          "id": "e8a142d",
+          "elType": "widget",
+          "widgetType": "e-button",
+          "title": "Button",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-e8a142d-c7ea621"
+           ],
+           "text": "Request a Demo",
+           "link": {
+            "destination": "https://medcaremso.com/request-demo/?utm_source=neurosurgery-billing-services",
+            "isTargetBlank": null,
+            "tag": "a"
+           },
+           "attributes": [
+            {
+             "key": "data-class",
+             "value": "custom-button"
+            }
+           ]
+          },
+          "styles": {
+           "__style_id": "e-e8a142d-c7ea621",
+           "css": "font-family: var(--Poppins); font-weight: 400; font-size: 15px; color: var(--PureWhite); border-radius: 100px; border-width: 1px; border-color: var(--PureBlack); border-style: solid; background-color: var(--PureBlack); display: flex; justify-content: center; align-self: start;\n@media(--mobile) { align-self: center; }"
+          },
+          "tag": "a",
+          "default_styles": ".elementor .e-button-base{text-align:center;padding-block-start:12px;padding-block-end:12px;padding-inline-start:24px;padding-inline-end:24px;border-radius:2px;border-width:0px;background-color:#375EFB;display:inline-block;}"
+         }
+        ],
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       },
+       {
+        "id": "4e960c47",
+        "elType": "container",
+        "title": "Container",
+        "elements": [
+         {
+          "id": "7f2506c1",
+          "elType": "widget",
+          "widgetType": "image",
+          "title": "Image",
+          "interactions": [],
+          "settings": {},
+          "styles": {
+           "css": ""
+          }
+         }
+        ],
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       }
+      ],
+      "interactions": [],
+      "settings": {},
+      "styles": {
+       "css": ""
+      }
+     }
+    ],
+    "interactions": [],
+    "settings": {},
+    "styles": {
+     "css": ""
+    }
+   }
+  ],
+  "staged": false
+ },
+ "1eac6bb2": {
+  "elements": [
+   {
+    "id": "1eac6bb2",
+    "elType": "container",
+    "title": "Container",
+    "elements": [
+     {
+      "id": "4ba9dbd1",
+      "elType": "widget",
+      "widgetType": "heading",
+      "title": "Heading",
+      "interactions": [],
+      "settings": {},
+      "styles": {
+       "css": ""
+      }
+     },
+     {
+      "id": "3dd5af10",
+      "elType": "widget",
+      "widgetType": "text-editor",
+      "title": "Text Editor",
+      "interactions": [],
+      "settings": {},
+      "styles": {
+       "css": ""
+      }
+     },
+     {
+      "id": "74a45b6b",
+      "elType": "container",
+      "title": "Container",
+      "elements": [
+       {
+        "id": "154b6a4b",
+        "elType": "container",
+        "title": "Container",
+        "elements": [
+         {
+          "id": "4598501b",
+          "elType": "widget",
+          "widgetType": "image",
+          "title": "Image",
+          "interactions": [],
+          "settings": {},
+          "styles": {
+           "css": ""
+          }
+         }
+        ],
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       },
+       {
+        "id": "79d54b71",
+        "elType": "container",
+        "title": "Container",
+        "elements": [
+         {
+          "id": "a600713",
+          "elType": "widget",
+          "widgetType": "e-heading",
+          "title": "Heading",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "g-97a8006",
+            "e-a600713-1e73fac"
+           ],
+           "tag": "h3",
+           "title": "Medicare Hospital Outpatient Prior Auth",
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-a600713-1e73fac",
+           "css": "width: 85%; color: var(--PureBlack);\n@media(--mobile) { width: 100%; text-align: center; }\n@media(--tablet) { width: 100%; }"
+          },
+          "tag": "h3",
+          "default_styles": ".elementor .e-heading-base{margin:0px;}.elementor .e-heading-link-base{all:unset;cursor:pointer;}"
+         },
+         {
+          "id": "55adb7fe",
+          "elType": "widget",
+          "widgetType": "text-editor",
+          "title": "Text Editor",
+          "interactions": [],
+          "settings": {},
+          "styles": {
+           "css": ""
+          }
+         },
+         {
+          "id": "c3ce9fa",
+          "elType": "widget",
+          "widgetType": "e-heading",
+          "title": "Heading",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "g-97a8006",
+            "e-c3ce9fa-a588cc3"
+           ],
+           "tag": "h3",
+           "title": "The WISeR Model in Six States",
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-c3ce9fa-a588cc3",
+           "css": "width: 85%; color: var(--PureBlack);\n@media(--mobile) { width: 100%; text-align: center; }\n@media(--tablet) { width: 100%; }"
+          },
+          "tag": "h3",
+          "default_styles": ".elementor .e-heading-base{margin:0px;}.elementor .e-heading-link-base{all:unset;cursor:pointer;}"
+         },
+         {
+          "id": "2049d4b",
+          "elType": "widget",
+          "widgetType": "text-editor",
+          "title": "Text Editor",
+          "interactions": [],
+          "settings": {},
+          "styles": {
+           "css": ""
+          }
+         },
+         {
+          "id": "acd5db9",
+          "elType": "widget",
+          "widgetType": "e-button",
+          "title": "Button",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-acd5db9-9113e04"
+           ],
+           "text": "Talk to Us About Prior Auth",
+           "link": {
+            "destination": "https://medcaremso.com/request-demo/?utm_source=neurosurgery-billing-services",
+            "isTargetBlank": null,
+            "tag": "a"
+           },
+           "attributes": [
+            {
+             "key": "data-class",
+             "value": "custom-button"
+            }
+           ]
+          },
+          "styles": {
+           "__style_id": "e-acd5db9-9113e04",
+           "css": "font-family: var(--Poppins); font-weight: 400; font-size: 15px; color: var(--PureWhite); border-radius: 100px; border-width: 1px; border-color: var(--HealthGreen); border-style: solid; background-color: var(--HealthGreen); display: flex; justify-content: center; align-self: start;\n@media(--mobile) { align-self: center; }"
+          },
+          "tag": "a",
+          "default_styles": ".elementor .e-button-base{text-align:center;padding-block-start:12px;padding-block-end:12px;padding-inline-start:24px;padding-inline-end:24px;border-radius:2px;border-width:0px;background-color:#375EFB;display:inline-block;}"
+         }
+        ],
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       }
+      ],
+      "interactions": [],
+      "settings": {},
+      "styles": {
+       "css": ""
+      }
+     }
+    ],
+    "interactions": [],
+    "settings": {},
+    "styles": {
+     "css": ""
+    }
+   }
+  ],
+  "staged": false
+ },
+ "7ed039e4": {
+  "elements": [
+   {
+    "id": "7ed039e4",
+    "elType": "container",
+    "title": "Container",
+    "elements": [
+     {
+      "id": "15c7543e",
+      "elType": "container",
+      "title": "Container",
+      "elements": [
+       {
+        "id": "27a5abdb",
+        "elType": "widget",
+        "widgetType": "heading",
+        "title": "Heading",
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       },
+       {
+        "id": "6fa3eef6",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "title": "Text Editor",
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       },
+       {
+        "id": "35f293e",
+        "elType": "widget",
+        "widgetType": "e-heading",
+        "title": "Heading",
+        "interactions": [],
+        "settings": {
+         "classes": [
+          "g-97a8006",
+          "e-35f293e-a7bcefa"
+         ],
+         "tag": "h3",
+         "title": "Hospital-Based vs Facility and ASC Billing",
+         "link": {
+          "destination": null,
+          "isTargetBlank": null,
+          "tag": "a"
+         }
+        },
+        "styles": {
+         "__style_id": "e-35f293e-a7bcefa",
+         "css": "width: 85%; color: var(--PureBlack);\n@media(--mobile) { width: 100%; text-align: center; }\n@media(--tablet) { width: 100%; }"
+        },
+        "tag": "h3",
+        "default_styles": ".elementor .e-heading-base{margin:0px;}.elementor .e-heading-link-base{all:unset;cursor:pointer;}"
+       },
+       {
+        "id": "7be466b",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "title": "Text Editor",
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       }
+      ],
+      "interactions": [],
+      "settings": {},
+      "styles": {
+       "css": ""
+      }
+     },
+     {
+      "id": "66913a34",
+      "elType": "container",
+      "title": "Container",
+      "elements": [
+       {
+        "id": "239d79fc",
+        "elType": "widget",
+        "widgetType": "image",
+        "title": "Image",
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       }
+      ],
+      "interactions": [],
+      "settings": {},
+      "styles": {
+       "css": ""
+      }
+     }
+    ],
+    "interactions": [],
+    "settings": {},
+    "styles": {
+     "css": ""
+    }
+   }
+  ],
+  "staged": false
+ },
+ "37d5fb9f": {
+  "elements": [
+   {
+    "id": "37d5fb9f",
+    "elType": "container",
+    "title": "Container",
+    "elements": [
+     {
+      "id": "10dbd8e6",
+      "elType": "container",
+      "title": "Container",
+      "elements": [
+       {
+        "id": "ce9351e",
+        "elType": "widget",
+        "widgetType": "image",
+        "title": "Image",
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       }
+      ],
+      "interactions": [],
+      "settings": {},
+      "styles": {
+       "css": ""
+      }
+     },
+     {
+      "id": "1acc138d",
+      "elType": "container",
+      "title": "Container",
+      "elements": [
+       {
+        "id": "4a09882a",
+        "elType": "widget",
+        "widgetType": "heading",
+        "title": "Heading",
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       },
+       {
+        "id": "38ce0f5",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "title": "Text Editor",
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       }
+      ],
+      "interactions": [],
+      "settings": {},
+      "styles": {
+       "css": ""
+      }
+     }
+    ],
+    "interactions": [],
+    "settings": {},
+    "styles": {
+     "css": ""
+    }
+   }
+  ],
+  "staged": false
+ },
+ "4452e21": {
+  "elements": [
+   {
+    "id": "4452e21",
+    "elType": "e-flexbox",
+    "title": "Flexbox",
+    "elements": [
+     {
+      "id": "1730fe0",
+      "elType": "e-div-block",
+      "title": "Div block",
+      "elements": [
+       {
+        "id": "a4ca74f",
+        "elType": "widget",
+        "widgetType": "e-heading",
+        "title": "Heading",
+        "interactions": [],
+        "settings": {
+         "classes": [
+          "g-0a6ebf3",
+          "e-a4ca74f-cdbd54e"
+         ],
+         "title": "Why Neurosurgeons Outsource Billing to MedCare MSO",
+         "link": {
+          "destination": null,
+          "isTargetBlank": null,
+          "tag": "a"
+         }
+        },
+        "styles": {
+         "__style_id": "e-a4ca74f-cdbd54e",
+         "css": "font-size: 2.5rem; color: var(--PureBlack); line-height: 120%;\n@media(--tablet_extra) { font-size: 2rem; }\n@media(--mobile) { font-size: 1.6rem; text-align: center; }\n@media(--tablet) { text-align: start; }"
+        },
+        "tag": "h2",
+        "default_styles": ".elementor .e-heading-base{margin:0px;}.elementor .e-heading-link-base{all:unset;cursor:pointer;}"
+       },
+       {
+        "id": "b361eac",
+        "elType": "widget",
+        "widgetType": "icon-list",
+        "title": "Icon List",
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       },
+       {
+        "id": "e006dc6",
+        "elType": "widget",
+        "widgetType": "e-button",
+        "title": "Button",
+        "interactions": [],
+        "settings": {
+         "classes": [
+          "e-e006dc6-cd89acc"
+         ],
+         "text": "Talk to a Billing Specialist",
+         "link": {
+          "destination": "https://medcaremso.com/request-demo/?utm_source=neurosurgery-billing-services",
+          "isTargetBlank": null,
+          "tag": "a"
+         },
+         "attributes": [
+          {
+           "key": "data-class",
+           "value": "custom-button"
+          }
+         ]
+        },
+        "styles": {
+         "__style_id": "e-e006dc6-cd89acc",
+         "css": "font-family: var(--Poppins); font-weight: 400; font-size: 15px; color: var(--PureWhite); border-radius: 100px; border-width: 1px; border-color: var(--PureBlack); border-style: solid; background-color: var(--PureBlack); display: flex; justify-content: center; align-self: start;"
+        },
+        "tag": "a",
+        "default_styles": ".elementor .e-button-base{text-align:center;padding-block-start:12px;padding-block-end:12px;padding-inline-start:24px;padding-inline-end:24px;border-radius:2px;border-width:0px;background-color:#375EFB;display:inline-block;}"
+       }
+      ],
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "e-1730fe0-5d983b6"
+       ]
+      },
+      "styles": {
+       "__style_id": "e-1730fe0-5d983b6",
+       "css": "width: 55%; padding-block-start: 0px; padding-block-end: 3%; padding-inline-start: 0px; padding-inline-end: 0%; display: flex; flex-direction: column; gap: 1rem; justify-content: center; align-items: start;\n@media(--mobile) { gap: 1rem; justify-content: center; }\n@media(--laptop) { padding-block-end: 3%; }\n@media(--tablet) { width: 100%; }\n@media(--tablet_extra) { width: 100%; padding-inline-end: 0%; gap: 1rem; }"
+      },
+      "tag": "div",
+      "default_styles": ".e-con{position:relative;width:100%;min-width:0;}\n.elementor .e-div-block-base{min-width:30px;padding:10px;display:block;}"
+     },
+     {
+      "id": "0afdaf4",
+      "elType": "e-div-block",
+      "title": "Div block",
+      "elements": [
+       {
+        "id": "e53ce7f",
+        "elType": "widget",
+        "widgetType": "e-image",
+        "title": "Image",
+        "interactions": [],
+        "settings": {
+         "classes": [
+          "e-e53ce7f-6ff7576"
+         ],
+         "image": {
+          "src": {
+           "id": 399656,
+           "url": null,
+           "alt": null
+          },
+          "size": "full"
+         },
+         "link": {
+          "destination": null,
+          "isTargetBlank": null,
+          "tag": "a"
+         }
+        },
+        "styles": {
+         "__style_id": "e-e53ce7f-6ff7576",
+         "css": "padding: 0px;\n@media(--mobile_extra) { width: 60%; }\n@media(--mobile) { width: 100%; }"
+        },
+        "tag": "img",
+        "default_styles": ".elementor .e-image-link-base{width:fit-content;all:unset;cursor:pointer;display:inherit;}.elementor .e-image-base{display:block;}"
+       }
+      ],
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "g-77ebbd6",
+        "e-0afdaf4-8f74e54"
+       ]
+      },
+      "styles": {
+       "__style_id": "e-0afdaf4-8f74e54",
+       "css": "width: 45%; text-align: center; padding: 0px; margin: 0px; align-items: end; align-self: end;\n@media(--laptop) { display: flex; align-items: end; }\n@media(--tablet) { width: 100%; display: none; }\n@media(--tablet_extra) { display: none; }"
+      },
+      "tag": "div",
+      "default_styles": ".e-con{position:relative;width:100%;min-width:0;}\n.elementor .e-div-block-base{min-width:30px;padding:10px;display:block;}"
+     }
+    ],
+    "interactions": [],
+    "settings": {
+     "classes": [
+      "e-4452e21-041fa18",
+      "g-a19eb3a"
+     ]
+    },
+    "styles": {
+     "__style_id": "e-4452e21-041fa18",
+     "css": "padding-block-start: 2%; padding-block-end: 0px; background-color: var(--AzureMist); display: flex; flex-direction: row; gap: 2rem; align-items: stretch;\n@media(--laptop) { align-items: end; }\n@media(--mobile_extra) { flex-direction: column; }\n@media(--mobile) { background-image: url(\"https://medcaredemo.online/medcare/wp-content/uploads/2024/07/Cirlce-webinar02.webp\"); background-repeat: no-repeat; background-attachment: scroll; background-size: 40% auto; background-position: top right; justify-content: center; }\n@media(--tablet) { padding-block-start: 3%; padding-block-end: 3%; flex-direction: column-reverse; }\n@media(--tablet_extra) { align-items: end; }"
+    },
+    "tag": "div",
+    "default_styles": ".e-con{position:relative;width:100%;min-width:0;margin-inline-start:auto;margin-inline-end:auto;max-width:100%;}\n.elementor .e-flexbox-base{padding:10px;display:flex;flex-direction:row;}"
+   }
+  ],
+  "staged": false
+ },
+ "c301c92": {
+  "elements": [
+   {
+    "id": "c301c92",
+    "elType": "e-flexbox",
+    "title": "Flexbox",
+    "elements": [
+     {
+      "id": "a32cc54",
+      "elType": "widget",
+      "widgetType": "e-heading",
+      "title": "Heading",
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "g-ac52e76",
+        "g-0a6ebf3",
+        "e-a32cc54-f81e83a"
+       ],
+       "title": "Neurosurgery Billing, Powered by Our AI Ecosystem",
+       "link": {
+        "destination": null,
+        "isTargetBlank": null,
+        "tag": "a"
+       }
+      },
+      "styles": {
+       "css": ""
+      },
+      "tag": "h2",
+      "default_styles": ".elementor .e-heading-base{margin:0px;}.elementor .e-heading-link-base{all:unset;cursor:pointer;}"
+     },
+     {
+      "id": "4ddc508",
+      "elType": "widget",
+      "widgetType": "e-paragraph",
+      "title": "Paragraph",
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "g-6181ecc",
+        "e-4ddc508-cc169e1"
+       ],
+       "paragraph": "A neurosurgery claim starts in the operating room and ends at a correctly contracted payment. MedCare MSO follows the whole process.",
+       "link": {
+        "destination": null,
+        "isTargetBlank": null,
+        "tag": "a"
+       }
+      },
+      "styles": {
+       "__style_id": "e-4ddc508-cc169e1",
+       "css": "@media(--mobile) { text-align: center; }"
+      },
+      "tag": "p",
+      "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+     },
+     {
+      "id": "406b4b5",
+      "elType": "e-grid",
+      "title": "Grid",
+      "elements": [
+       {
+        "id": "ce23054",
+        "elType": "e-div-block",
+        "title": "Div block",
+        "elements": [
+         {
+          "id": "3c42d36",
+          "elType": "widget",
+          "widgetType": "icon-box",
+          "title": "Icon Box",
+          "interactions": [],
+          "settings": {},
+          "styles": {
+           "css": ""
+          }
+         },
+         {
+          "id": "d3a221a",
+          "elType": "widget",
+          "widgetType": "e-paragraph",
+          "title": "Paragraph",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-d3a221a-a057b59",
+            "g-6181ecc"
+           ],
+           "paragraph": "HealUs is the EHR that holds the operative report and the post-operative visits in one record, so the claim and the global period are read from the same chart.",
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-d3a221a-a057b59",
+           "css": "color: var(--DarkGray);\n@media(--mobile) { text-align: center; }"
+          },
+          "tag": "p",
+          "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+         }
+        ],
+        "interactions": [],
+        "settings": {
+         "classes": [
+          "g-88a74ef",
+          "e-ce23054-74f2d14"
+         ],
+         "tag": "a",
+         "link": {
+          "destination": "https://medcaremso.com/ai-eco-system/ehr/",
+          "isTargetBlank": null,
+          "tag": "a"
+         }
+        },
+        "styles": {
+         "css": ""
+        },
+        "tag": "a",
+        "default_styles": ".e-con{position:relative;width:100%;min-width:0;}\n.elementor .e-div-block-base{min-width:30px;padding:10px;display:block;}"
+       },
+       {
+        "id": "4c087f2",
+        "elType": "e-div-block",
+        "title": "Div block",
+        "elements": [
+         {
+          "id": "106f5ef",
+          "elType": "widget",
+          "widgetType": "icon-box",
+          "title": "Icon Box",
+          "interactions": [],
+          "settings": {},
+          "styles": {
+           "css": ""
+          }
+         },
+         {
+          "id": "15504c5",
+          "elType": "widget",
+          "widgetType": "e-paragraph",
+          "title": "Paragraph",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-15504c5-3a671ea",
+            "g-6181ecc"
+           ],
+           "paragraph": "Salus drafts the surgical note at the time of the case, so our coders work from the full note. Explore the AI scribe.",
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-15504c5-3a671ea",
+           "css": "color: var(--DarkGray);\n@media(--mobile) { text-align: center; }"
+          },
+          "tag": "p",
+          "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+         }
+        ],
+        "interactions": [],
+        "settings": {
+         "classes": [
+          "g-88a74ef",
+          "e-4c087f2-4a5cbb4"
+         ],
+         "tag": "a",
+         "link": {
+          "destination": "https://medcaremso.com/ai-eco-system/ai-medical-scribe/",
+          "isTargetBlank": null,
+          "tag": "a"
+         }
+        },
+        "styles": {
+         "css": ""
+        },
+        "tag": "a",
+        "default_styles": ".e-con{position:relative;width:100%;min-width:0;}\n.elementor .e-div-block-base{min-width:30px;padding:10px;display:block;}"
+       },
+       {
+        "id": "9c64a8c",
+        "elType": "e-div-block",
+        "title": "Div block",
+        "elements": [
+         {
+          "id": "d85827f",
+          "elType": "widget",
+          "widgetType": "icon-box",
+          "title": "Icon Box",
+          "interactions": [],
+          "settings": {},
+          "styles": {
+           "css": ""
+          }
+         },
+         {
+          "id": "5bf2215",
+          "elType": "widget",
+          "widgetType": "e-paragraph",
+          "title": "Paragraph",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-5bf2215-803347d",
+            "g-6181ecc"
+           ],
+           "paragraph": "Sophus suggests codes from the operative report, and certified coders approve the suggestions before a claim is sent. See AI coding."
+          },
+          "styles": {
+           "__style_id": "e-5bf2215-803347d",
+           "css": "color: var(--DarkGray);\n@media(--mobile) { text-align: center; }"
+          },
+          "tag": "p",
+          "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+         }
+        ],
+        "interactions": [],
+        "settings": {
+         "classes": [
+          "g-88a74ef",
+          "e-9c64a8c-c693fb3"
+         ],
+         "tag": "a",
+         "link": {
+          "destination": "https://medcaremso.com/ai-eco-system/ai-medical-coding/",
+          "isTargetBlank": null,
+          "tag": "a"
+         }
+        },
+        "styles": {
+         "css": ""
+        },
+        "tag": "a",
+        "default_styles": ".e-con{position:relative;width:100%;min-width:0;}\n.elementor .e-div-block-base{min-width:30px;padding:10px;display:block;}"
+       },
+       {
+        "id": "7dcc85b",
+        "elType": "e-div-block",
+        "title": "Div block",
+        "elements": [
+         {
+          "id": "78d878d",
+          "elType": "widget",
+          "widgetType": "icon-box",
+          "title": "Icon Box",
+          "interactions": [],
+          "settings": {},
+          "styles": {
+           "css": ""
+          }
+         },
+         {
+          "id": "254a8ea",
+          "elType": "widget",
+          "widgetType": "e-paragraph",
+          "title": "Paragraph",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-254a8ea-149f36f",
+            "g-6181ecc"
+           ],
+           "paragraph": "Maximus brings scheduling, eligibility and claims together in one practice management system, or we work inside the system you already own.",
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-254a8ea-149f36f",
+           "css": "color: var(--DarkGray);\n@media(--mobile) { color: var(--DarkGray); text-align: center; }"
+          },
+          "tag": "p",
+          "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+         }
+        ],
+        "interactions": [],
+        "settings": {
+         "classes": [
+          "g-88a74ef",
+          "e-7dcc85b-1a3ad73"
+         ],
+         "tag": "a",
+         "link": {
+          "destination": "https://medcaremso.com/product/medical-billing-software/",
+          "isTargetBlank": null,
+          "tag": "a"
+         }
+        },
+        "styles": {
+         "css": ""
+        },
+        "tag": "a",
+        "default_styles": ".e-con{position:relative;width:100%;min-width:0;}\n.elementor .e-div-block-base{min-width:30px;padding:10px;display:block;}"
+       }
+      ],
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "g-8a2e910",
+        "e-406b4b5-1ede4fd"
+       ]
+      },
+      "styles": {
+       "__style_id": "e-406b4b5-1ede4fd",
+       "css": "grid-template-rows: repeat(2, 1fr);"
+      },
+      "tag": "div",
+      "default_styles": ".e-con{position:relative;width:100%;min-width:0;}\n.elementor .e-grid-base{column-gap:20px;padding:10px;display:grid;row-gap:20px;grid-template-columns:repeat(3, 1fr);grid-template-rows:repeat(2, 1fr);}@media(max-width:767px){.elementor .e-grid-base{grid-template-columns:repeat(1, 1fr);}}"
+     },
+     {
+      "id": "98d9b82",
+      "elType": "widget",
+      "widgetType": "e-paragraph",
+      "title": "Paragraph",
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "g-6181ecc",
+        "e-98d9b82-7244d83"
+       ],
+       "paragraph": "All of these are available as a full set or as separate software. Either way, your neurosurgery billing follows the same process from the operating room to an accurate payment.",
+       "link": {
+        "destination": null,
+        "isTargetBlank": null,
+        "tag": "a"
+       }
+      },
+      "styles": {
+       "__style_id": "e-98d9b82-7244d83",
+       "css": "@media(--mobile) { text-align: center; }"
+      },
+      "tag": "p",
+      "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+     },
+     {
+      "id": "b59615b",
+      "elType": "widget",
+      "widgetType": "e-button",
+      "title": "Button",
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "e-b59615b-30fa4f8"
+       ],
+       "text": "Explore the AI Ecosystem",
+       "link": {
+        "destination": "https://medcaremso.com/ai-eco-system/",
+        "isTargetBlank": null,
+        "tag": "a"
+       },
+       "attributes": [
+        {
+         "key": "data-class",
+         "value": "custom-button"
+        }
+       ]
+      },
+      "styles": {
+       "__style_id": "e-b59615b-30fa4f8",
+       "css": "font-family: var(--Poppins); font-weight: 400; font-size: 15px; color: var(--PureWhite); border-radius: 100px; border-width: 1px; border-color: var(--PureBlack); border-style: solid; background-color: var(--PureBlack); display: flex; justify-content: center; align-self: center;"
+      },
+      "tag": "a",
+      "default_styles": ".elementor .e-button-base{text-align:center;padding-block-start:12px;padding-block-end:12px;padding-inline-start:24px;padding-inline-end:24px;border-radius:2px;border-width:0px;background-color:#375EFB;display:inline-block;}"
+     }
+    ],
+    "interactions": [],
+    "settings": {
+     "classes": [
+      "g-ffdd825",
+      "e-c301c92-2f3c10d",
+      "g-a19eb3a"
+     ]
+    },
+    "styles": {
+     "__style_id": "e-c301c92-2f3c10d",
+     "css": "background-color: var(--PastelGreen);"
+    },
+    "tag": "div",
+    "default_styles": ".e-con{position:relative;width:100%;min-width:0;margin-inline-start:auto;margin-inline-end:auto;max-width:100%;}\n.elementor .e-flexbox-base{padding:10px;display:flex;flex-direction:row;}"
+   }
+  ],
+  "staged": false
+ },
+ "62a97a0d": {
+  "elements": [
+   {
+    "id": "62a97a0d",
+    "elType": "container",
+    "title": "Container",
+    "elements": [
+     {
+      "id": "4c829ce8",
+      "elType": "container",
+      "title": "Container",
+      "elements": [
+       {
+        "id": "4c24826f",
+        "elType": "container",
+        "title": "Container",
+        "elements": [
+         {
+          "id": "1912069b",
+          "elType": "widget",
+          "widgetType": "heading",
+          "title": "Heading",
+          "interactions": [],
+          "settings": {},
+          "styles": {
+           "css": ""
+          }
+         },
+         {
+          "id": "85a5b4c",
+          "elType": "widget",
+          "widgetType": "e-paragraph",
+          "title": "Paragraph",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "g-5dd9949",
+            "g-6181ecc",
+            "e-85a5b4c-781a847"
+           ],
+           "paragraph": "Share a sample of recent claims. Our team reviews the areas where neurosurgery revenue is most often lost: coding from the operative report, modifiers, billing inside the global period, denials, and prior authorizations. You get a clear view of where the gaps are and what to fix.",
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-85a5b4c-781a847",
+           "css": "text-align: start;\n@media(--mobile_extra) { text-align: center; }"
+          },
+          "tag": "p",
+          "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+         }
+        ],
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       },
+       {
+        "id": "616a861e",
+        "elType": "container",
+        "title": "Container",
+        "elements": [
+         {
+          "id": "0246c35",
+          "elType": "widget",
+          "widgetType": "e-button",
+          "title": "Button",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-0246c35-c0d22e1"
+           ],
+           "text": "Request a Consultation",
+           "link": {
+            "destination": "https://medcaremso.com/request-demo/?utm_source=general-surgery-billing",
+            "isTargetBlank": null,
+            "tag": "a"
+           },
+           "attributes": [
+            {
+             "key": "data-class",
+             "value": "custom-button"
+            }
+           ]
+          },
+          "styles": {
+           "__style_id": "e-0246c35-c0d22e1",
+           "css": "font-family: var(--Poppins); font-weight: 400; font-size: 15px; color: var(--PureWhite); border-radius: 100px; border-width: 1px; border-color: var(--HealthGreen); border-style: solid; background-color: var(--HealthGreen); display: flex; justify-content: center; align-self: center;"
+          },
+          "tag": "a",
+          "default_styles": ".elementor .e-button-base{text-align:center;padding-block-start:12px;padding-block-end:12px;padding-inline-start:24px;padding-inline-end:24px;border-radius:2px;border-width:0px;background-color:#375EFB;display:inline-block;}"
+         }
+        ],
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       }
+      ],
+      "interactions": [],
+      "settings": {},
+      "styles": {
+       "css": ""
+      }
+     }
+    ],
+    "interactions": [],
+    "settings": {},
+    "styles": {
+     "css": ""
+    }
+   }
+  ],
+  "staged": false
+ },
+ "82c5232": {
+  "elements": [
+   {
+    "id": "82c5232",
+    "elType": "e-flexbox",
+    "title": "Flexbox",
+    "elements": [
+     {
+      "id": "98ce5de",
+      "elType": "widget",
+      "widgetType": "e-heading",
+      "title": "Heading",
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "e-98ce5de-0ba75a1"
+       ],
+       "tag": "h2",
+       "title": "Frequently Asked Questions",
+       "link": {
+        "destination": null,
+        "isTargetBlank": null,
+        "tag": "a"
+       }
+      },
+      "styles": {
+       "__style_id": "e-98ce5de-0ba75a1",
+       "css": "font-family: var(--Poppins); font-weight: 600; font-size: 28px; color: var(--PureBlack); line-height: 220%;\n@media(--tablet) { font-size: 26px; }\n@media(--mobile_extra) { font-size: 24px; }\n@media(--mobile) { font-size: 22px; line-height: 130%; text-align: start; }"
+      },
+      "tag": "h2",
+      "default_styles": ".elementor .e-heading-base{margin:0px;}.elementor .e-heading-link-base{all:unset;cursor:pointer;}"
+     },
+     {
+      "id": "c4fbbd0",
+      "elType": "widget",
+      "widgetType": "nested-accordion",
+      "title": "Accordion",
+      "elements": [
+       {
+        "id": "3a443ab",
+        "elType": "container",
+        "title": "item #1",
+        "elements": [
+         {
+          "id": "7ee78c5",
+          "elType": "widget",
+          "widgetType": "e-paragraph",
+          "title": "Paragraph",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-7ee78c5-3f34789"
+           ],
+           "paragraph": "90 days under Medicare for the major fusion codes (22612, 22630, 22633) and craniotomy (61510): the day before, the day of, and 90 days after, with routine post-operative visits included. The decision-for-surgery visit (57), unrelated visits (24), staged procedures (58), returns to the operating room (78) and unrelated procedures (79) are billed with those modifiers.",
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-7ee78c5-3f34789",
+           "css": "font-family: var(--Poppins); font-weight: 400; font-size: 16px; color: var(--DarkGray); line-height: 24px;\n@media(--mobile) { font-size: 15px; line-height: 22px; }"
+          },
+          "tag": "p",
+          "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+         }
+        ],
+        "interactions": [],
+        "editor_settings": {
+         "name": "item #1"
+        },
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       },
+       {
+        "id": "e3cc40c",
+        "elType": "container",
+        "title": "item #1",
+        "elements": [
+         {
+          "id": "4e234dc",
+          "elType": "widget",
+          "widgetType": "e-paragraph",
+          "title": "Paragraph",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-4e234dc-2b8d380"
+           ],
+           "paragraph": "When the work was substantially more than a typical case and the operative report says why and by how much: adhesions from prior surgery, obesity, abnormal anatomy, unusual bleeding, with the time compared to a typical case. Medicare reviews every claim with 22, and the extra payment is at the contractor's discretion.",
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-4e234dc-2b8d380",
+           "css": "font-family: var(--Poppins); font-weight: 400; font-size: 16px; color: var(--DarkGray); line-height: 24px;\n@media(--mobile) { font-size: 15px; line-height: 22px; }"
+          },
+          "tag": "p",
+          "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+         }
+        ],
+        "interactions": [],
+        "editor_settings": {
+         "name": "item #1"
+        },
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       },
+       {
+        "id": "c501674",
+        "elType": "container",
+        "title": "item #1",
+        "elements": [
+         {
+          "id": "7d12838",
+          "elType": "widget",
+          "widgetType": "e-paragraph",
+          "title": "Paragraph",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-7d12838-4c1042b"
+           ],
+           "paragraph": "Yes, but the code depends on the fusion. With a posterolateral fusion (22612), the laminectomy is billed separately as 63047. With a posterior interbody fusion (22630 or 22633) at the same level, Medicare’s edits do not pay 63047, so the decompression is reported with the add-on code 63052, plus 63053 for each additional level. If the laminectomy is at a different level from the fusion, it is billed as 63047 with modifier 59.",
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-7d12838-4c1042b",
+           "css": "font-family: var(--Poppins); font-weight: 400; font-size: 16px; color: var(--DarkGray); line-height: 24px;\n@media(--mobile) { font-size: 15px; line-height: 22px; }"
+          },
+          "tag": "p",
+          "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+         }
+        ],
+        "interactions": [],
+        "editor_settings": {
+         "name": "item #1"
+        },
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       },
+       {
+        "id": "12f4ea2",
+        "elType": "container",
+        "title": "item #1",
+        "elements": [
+         {
+          "id": "e8ef966",
+          "elType": "widget",
+          "widgetType": "e-paragraph",
+          "title": "Paragraph",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-e8ef966-ebbb3b9"
+           ],
+           "paragraph": "For Original Medicare, not for most physician services. Two exceptions: hospital outpatient cervical fusion with disc removal, spinal cord stimulators and facet joint procedures need prior authorization nationwide; and in Arizona, New Jersey, Ohio, Oklahoma, Texas and Washington the WISeR model adds cervical fusion, kyphoplasty, epidural injections and percutaneous lumbar decompression from January 2026. Medicare Advantage plans set their own rules and almost always require it.",
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-e8ef966-ebbb3b9",
+           "css": "font-family: var(--Poppins); font-weight: 400; font-size: 16px; color: var(--DarkGray); line-height: 24px;\n@media(--mobile) { font-size: 15px; line-height: 22px; }"
+          },
+          "tag": "p",
+          "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+         }
+        ],
+        "interactions": [],
+        "editor_settings": {
+         "name": "item #1"
+        },
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       },
+       {
+        "id": "c66a8dc",
+        "elType": "container",
+        "title": "item #1",
+        "elements": [
+         {
+          "id": "26a3f0a",
+          "elType": "widget",
+          "widgetType": "e-paragraph",
+          "title": "Paragraph",
+          "interactions": [],
+          "settings": {
+           "classes": [
+            "e-26a3f0a-46cb10f"
+           ],
+           "paragraph": "They cost a percentage of what is collected usually, which depends on case volume, payer mix and how much of the cycle is included, such as credentialing, prior authorization and A/R follow-up.",
+           "link": {
+            "destination": null,
+            "isTargetBlank": null,
+            "tag": "a"
+           }
+          },
+          "styles": {
+           "__style_id": "e-26a3f0a-46cb10f",
+           "css": "font-family: var(--Poppins); font-weight: 400; font-size: 16px; color: var(--DarkGray); line-height: 24px;\n@media(--mobile) { font-size: 15px; line-height: 22px; }"
+          },
+          "tag": "p",
+          "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+         }
+        ],
+        "interactions": [],
+        "editor_settings": {
+         "name": "item #1"
+        },
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       }
+      ],
+      "interactions": [],
+      "settings": {},
+      "styles": {
+       "css": ""
+      }
+     }
+    ],
+    "interactions": [],
+    "settings": {
+     "classes": [
+      "e-82c5232-7503de6",
+      "g-a19eb3a"
+     ]
+    },
+    "styles": {
+     "__style_id": "e-82c5232-7503de6",
+     "css": "width: 100%; padding-block-start: 3%; padding-block-end: 3%; padding-inline-start: 10%; padding-inline-end: 10%; display: flex; flex-direction: column; gap: 30px;\n@media(--laptop) { padding-inline-start: 5%; padding-inline-end: 5%; }\n@media(--mobile) { padding-block-start: 7%; padding-block-end: 7%; }"
+    },
+    "tag": "div",
+    "default_styles": ".e-con{position:relative;width:100%;min-width:0;margin-inline-start:auto;margin-inline-end:auto;max-width:100%;}\n.elementor .e-flexbox-base{padding:10px;display:flex;flex-direction:row;}"
+   }
+  ],
+  "staged": false
+ }
+}

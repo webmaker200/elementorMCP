@@ -92,7 +92,7 @@ def decl(d, first=True):
     if 'overflow-x' in d:
         x, y = d.pop('overflow-x'), d.pop('overflow-y', None); o.append(f'overflow: {x}' if x == y else f'overflow-x: {x}')
     if 'grid-column-start' in d:
-        o.append(f"grid-column: {d.pop('grid-column-start')} / {d.pop('grid-column-end')}")
+        o.append(f"grid-column: {d.pop('grid-column-start')} / {d.pop('grid-column-end', 'auto')}")
     if 'text-decoration-line' in d:
         o.append(f"text-decoration: {d.pop('text-decoration-line')}")
     if 'transition-property' in d:
@@ -194,7 +194,7 @@ def merged(n):
     core = [k for k in ks if not ('svg' in k)]
     if not core or not all('text' in k or ('html' in k and k['tag'] in INLINE) for k in core):
         return None
-    if n['tag'] not in ('p', 'td', 'th', 'li', 'div', 'b', 'h3') or len(ks) - len(core) > 1:
+    if n['tag'] not in ('p', 'td', 'th', 'li', 'div', 'b', 'h3', 'dd') or len(ks) - len(core) > 1:
         return None
     if len(ks) != len(core) and 'svg' not in ks[0] and 'svg' not in ks[-1]:
         return None
@@ -493,6 +493,7 @@ def _conv(n, ctx, par, head, kind, extra_css, extra_attrs, extra_cfg):
         d = [{a: b for a, b in x.items() if a not in ('position', 'top', 'min-height')} for x in d]
         reset += f'position: sticky; top: min({104 + k}px, 100vh - 602px); min-height: min(586px, 100vh - 148px); @media(--tablet){{position: relative; top: auto; min-height: 0px;}} '
     p = [decl(d[i], i == 0) for i in range(3)]
+    p = [x + (f'text-align: {n["st"]["self"][i]["text-align"]}; ' if i and 'text-align' in n['st']['self'][i] else '') for i, x in enumerate(p)]
     st = states(n, True)
     css = media([reset + p[0] + st[0] + ps[0] + (hv or ''), p[1] + st[1] + ps[1], p[2] + st[2] + ps[2]]) + extra_css
     cfg = dict(extra_cfg or {})
