@@ -1,0 +1,809 @@
+{
+ "11278b4": {
+  "elements": [
+   {
+    "id": "11278b4",
+    "elType": "e-flexbox",
+    "title": "Flexbox",
+    "elements": [
+     {
+      "id": "170dc59",
+      "elType": "e-div-block",
+      "title": "Div block",
+      "elements": [
+       {
+        "id": "15de178",
+        "elType": "widget",
+        "widgetType": "e-heading",
+        "title": "Heading",
+        "interactions": [],
+        "settings": {
+         "classes": [
+          "e-15de178-5773617"
+         ],
+         "tag": "h4",
+         "title": "Schedule a free Demo",
+         "link": {
+          "destination": null,
+          "isTargetBlank": null,
+          "tag": "a"
+         }
+        },
+        "styles": {
+         "__style_id": "e-15de178-5773617",
+         "css": "font-family: var(--Poppins); font-weight: 600; font-size: 2rem; color: var(--PureWhite);\n@media(--tablet_extra) { font-size: 1.7rem; }\n@media(--mobile) { font-size: 1.3rem; }"
+        },
+        "tag": "h4",
+        "default_styles": ".elementor .e-heading-base{margin:0px;}.elementor .e-heading-link-base{all:unset;cursor:pointer;}"
+       },
+       {
+        "id": "0637edf",
+        "elType": "widget",
+        "widgetType": "e-paragraph",
+        "title": "Paragraph",
+        "interactions": [],
+        "settings": {
+         "classes": [
+          "g-6181ecc",
+          "e-0637edf-ca97a5d"
+         ],
+         "paragraph": "A member of our team will get in touch with you in 12 hours.",
+         "link": {
+          "destination": null,
+          "isTargetBlank": null,
+          "tag": "a"
+         }
+        },
+        "styles": {
+         "__style_id": "e-0637edf-ca97a5d",
+         "css": "color: var(--PureWhite);"
+        },
+        "tag": "p",
+        "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+       }
+      ],
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "e-170dc59-b0f09af"
+       ]
+      },
+      "styles": {
+       "__style_id": "e-170dc59-b0f09af",
+       "css": "width: 40%; padding: 0px; display: flex; flex-direction: column; gap: 20px;\n@media(--laptop) { width: 50%; gap: 15px; }\n@media(--tablet_extra) { width: 60%; }\n@media(--mobile) { width: 100%; gap: 6px; }"
+      },
+      "tag": "div",
+      "default_styles": ".e-con{position:relative;width:100%;min-width:0;}\n.elementor .e-div-block-base{min-width:30px;padding:10px;display:block;}"
+     },
+     {
+      "id": "88b93d9",
+      "elType": "e-div-block",
+      "title": "Div block",
+      "elements": [
+       {
+        "id": "a51e961",
+        "elType": "widget",
+        "widgetType": "icon-box",
+        "title": "Icon Box",
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       }
+      ],
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "e-88b93d9-5df75fc"
+       ]
+      },
+      "styles": {
+       "__style_id": "e-88b93d9-5df75fc",
+       "css": "width: 60%; padding: 0px;\n@media(--laptop) { width: 50%; }\n@media(--tablet_extra) { width: 40%; }\n@media(--mobile) { width: 100%; }"
+      },
+      "tag": "div",
+      "default_styles": ".e-con{position:relative;width:100%;min-width:0;}\n.elementor .e-div-block-base{min-width:30px;padding:10px;display:block;}"
+     }
+    ],
+    "interactions": [],
+    "settings": {
+     "classes": [
+      "e-6f65403"
+     ]
+    },
+    "styles": {
+     "__style_id": "e-6f65403",
+     "css": "padding-block-start: 2%; padding-block-end: 2%; padding-inline-start: 10%; padding-inline-end: 10%; background-color: #F3A61C; flex-direction: row; align-items: center;\n@media(--laptop) { padding-inline-start: 5%; padding-inline-end: 5%; gap: 20px; }\n@media(--mobile) { padding-block-start: 5%; padding-block-end: 5%; flex-direction: column; }"
+    },
+    "tag": "div",
+    "default_styles": ".e-con{position:relative;width:100%;min-width:0;margin-inline-start:auto;margin-inline-end:auto;max-width:100%;}\n.elementor .e-flexbox-base{padding:10px;display:flex;flex-direction:row;}"
+   }
+  ],
+  "staged": false
+ },
+ "7a0441d": {
+  "elements": [
+   {
+    "id": "7a0441d",
+    "elType": "e-flexbox",
+    "title": "Flexbox",
+    "elements": [
+     {
+      "id": "7a3203c",
+      "elType": "e-div-block",
+      "title": "Div block",
+      "elements": [
+       {
+        "id": "d32940d",
+        "elType": "widget",
+        "widgetType": "e-paragraph",
+        "title": "Paragraph",
+        "interactions": [],
+        "settings": {
+         "classes": [
+          "g-6181ecc",
+          "e-d32940d-75ad47f"
+         ],
+         "paragraph": "AI Eco-system",
+         "link": {
+          "destination": null,
+          "isTargetBlank": null,
+          "tag": "a"
+         }
+        },
+        "styles": {
+         "__style_id": "e-d32940d-75ad47f",
+         "css": "font-weight: 700; color: var(--DarkGray);"
+        },
+        "tag": "p",
+        "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+       },
+       {
+        "id": "9c361a5",
+        "elType": "widget",
+        "widgetType": "icon-list",
+        "title": "Icon List",
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       },
+       {
+        "id": "d00c13b",
+        "elType": "widget",
+        "widgetType": "e-paragraph",
+        "title": "Paragraph",
+        "interactions": [],
+        "settings": {
+         "classes": [
+          "e-d00c13b-df97858"
+         ],
+         "paragraph": "Learn more",
+         "link": {
+          "destination": {
+           "name": "internal-url",
+           "group": "site",
+           "settings": {
+            "type": {
+             "$$type": "string",
+             "value": "post"
+            },
+            "post_id": {
+             "$$type": "query",
+             "value": {
+              "id": {
+               "$$type": "number",
+               "value": 402122
+              },
+              "label": {
+               "$$type": "string",
+               "value": "AI Eco System"
+              }
+             }
+            }
+           }
+          },
+          "isTargetBlank": null,
+          "tag": "a"
+         }
+        },
+        "styles": {
+         "__style_id": "e-d00c13b-df97858",
+         "css": "font-family: var(--Poppins); font-weight: 400; font-size: 13px; color: #0066CC;"
+        },
+        "tag": "p",
+        "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+       }
+      ],
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "e-7a3203c-59e1fff"
+       ]
+      },
+      "styles": {
+       "__style_id": "e-7a3203c-59e1fff",
+       "css": "width: 25%; padding: 0px; display: flex; flex-direction: column; gap: 20px;\n@media(--tablet) { width: 25%; }\n@media(--mobile) { width: 100%; }"
+      },
+      "tag": "div",
+      "default_styles": ".e-con{position:relative;width:100%;min-width:0;}\n.elementor .e-div-block-base{min-width:30px;padding:10px;display:block;}"
+     },
+     {
+      "id": "6a23190",
+      "elType": "e-div-block",
+      "title": "Div block",
+      "elements": [
+       {
+        "id": "4a86381",
+        "elType": "widget",
+        "widgetType": "e-paragraph",
+        "title": "Paragraph",
+        "interactions": [],
+        "settings": {
+         "classes": [
+          "g-6181ecc",
+          "e-4a86381-d816d8e"
+         ],
+         "paragraph": "SERVICES",
+         "link": {
+          "destination": null,
+          "isTargetBlank": null,
+          "tag": "a"
+         }
+        },
+        "styles": {
+         "__style_id": "e-4a86381-d816d8e",
+         "css": "font-weight: 700; color: var(--DarkGray);"
+        },
+        "tag": "p",
+        "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+       },
+       {
+        "id": "4c891a1",
+        "elType": "widget",
+        "widgetType": "icon-list",
+        "title": "Icon List",
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       },
+       {
+        "id": "0d385d5",
+        "elType": "widget",
+        "widgetType": "e-paragraph",
+        "title": "Paragraph",
+        "interactions": [],
+        "settings": {
+         "classes": [
+          "e-0d385d5-1023278"
+         ],
+         "paragraph": "Learn more",
+         "link": {
+          "destination": {
+           "name": "internal-url",
+           "group": "site",
+           "settings": {
+            "type": {
+             "$$type": "string",
+             "value": "post"
+            },
+            "post_id": {
+             "$$type": "query",
+             "value": {
+              "id": {
+               "$$type": "number",
+               "value": 3943
+              },
+              "label": {
+               "$$type": "string",
+               "value": "Services"
+              }
+             }
+            }
+           }
+          },
+          "isTargetBlank": null,
+          "tag": "a"
+         }
+        },
+        "styles": {
+         "__style_id": "e-0d385d5-1023278",
+         "css": "font-family: var(--Poppins); font-weight: 400; font-size: 13px; color: #0066CC;"
+        },
+        "tag": "p",
+        "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+       }
+      ],
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "e-6a23190-0e3ae49"
+       ]
+      },
+      "styles": {
+       "__style_id": "e-6a23190-0e3ae49",
+       "css": "width: 18%; padding: 0px; display: flex; flex-direction: column; gap: 20px;\n@media(--tablet) { width: 27%; }\n@media(--mobile_extra) { width: 26%; }\n@media(--mobile) { width: 100%; }"
+      },
+      "tag": "div",
+      "default_styles": ".e-con{position:relative;width:100%;min-width:0;}\n.elementor .e-div-block-base{min-width:30px;padding:10px;display:block;}"
+     },
+     {
+      "id": "c9a23ac",
+      "elType": "e-div-block",
+      "title": "Div block",
+      "elements": [
+       {
+        "id": "76bcea6",
+        "elType": "widget",
+        "widgetType": "e-paragraph",
+        "title": "Paragraph",
+        "interactions": [],
+        "settings": {
+         "classes": [
+          "g-6181ecc",
+          "e-76bcea6-6c4d7a0"
+         ],
+         "paragraph": "SPECIALTIES",
+         "link": {
+          "destination": null,
+          "isTargetBlank": null,
+          "tag": "a"
+         }
+        },
+        "styles": {
+         "__style_id": "e-76bcea6-6c4d7a0",
+         "css": "font-weight: 700; color: var(--DarkGray);"
+        },
+        "tag": "p",
+        "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+       },
+       {
+        "id": "6b89284",
+        "elType": "widget",
+        "widgetType": "icon-list",
+        "title": "Icon List",
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       },
+       {
+        "id": "b98f077",
+        "elType": "widget",
+        "widgetType": "e-paragraph",
+        "title": "Paragraph",
+        "interactions": [],
+        "settings": {
+         "classes": [
+          "e-b98f077-dd44d9e"
+         ],
+         "paragraph": "Learn more",
+         "link": {
+          "destination": "https://medcaremso.com/specialties/",
+          "isTargetBlank": null,
+          "tag": "a"
+         }
+        },
+        "styles": {
+         "__style_id": "e-b98f077-dd44d9e",
+         "css": "font-family: var(--Poppins); font-weight: 400; font-size: 13px; color: #0066CC;"
+        },
+        "tag": "p",
+        "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+       }
+      ],
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "e-c9a23ac-fa78155"
+       ]
+      },
+      "styles": {
+       "__style_id": "e-c9a23ac-fa78155",
+       "css": "width: 16%; padding: 0px; display: flex; flex-direction: column; gap: 20px;\n@media(--tablet) { width: 22%; }\n@media(--mobile) { width: 100%; }"
+      },
+      "tag": "div",
+      "default_styles": ".e-con{position:relative;width:100%;min-width:0;}\n.elementor .e-div-block-base{min-width:30px;padding:10px;display:block;}"
+     },
+     {
+      "id": "8fe2cf5",
+      "elType": "e-div-block",
+      "title": "Div block",
+      "elements": [
+       {
+        "id": "d1d79b5",
+        "elType": "widget",
+        "widgetType": "e-paragraph",
+        "title": "Paragraph",
+        "interactions": [],
+        "settings": {
+         "classes": [
+          "g-6181ecc",
+          "e-d1d79b5-483c103"
+         ],
+         "paragraph": "QUICK LINKS",
+         "link": {
+          "destination": null,
+          "isTargetBlank": null,
+          "tag": "a"
+         }
+        },
+        "styles": {
+         "__style_id": "e-d1d79b5-483c103",
+         "css": "font-weight: 700; color: var(--DarkGray);"
+        },
+        "tag": "p",
+        "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+       },
+       {
+        "id": "cb40bb4",
+        "elType": "widget",
+        "widgetType": "icon-list",
+        "title": "Icon List",
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       },
+       {
+        "id": "4e0e0d8",
+        "elType": "widget",
+        "widgetType": "e-paragraph",
+        "title": "Paragraph",
+        "interactions": [],
+        "settings": {
+         "classes": [
+          "e-4e0e0d8-3e18103"
+         ],
+         "paragraph": "Learn more",
+         "link": {
+          "destination": {
+           "name": "internal-url",
+           "group": "site",
+           "settings": {
+            "type": {
+             "$$type": "string",
+             "value": "post"
+            },
+            "post_id": {
+             "$$type": "query",
+             "value": {
+              "id": {
+               "$$type": "number",
+               "value": 25
+              },
+              "label": {
+               "$$type": "string",
+               "value": "Contact"
+              }
+             }
+            }
+           }
+          },
+          "isTargetBlank": null,
+          "tag": "a"
+         }
+        },
+        "styles": {
+         "__style_id": "e-4e0e0d8-3e18103",
+         "css": "font-family: var(--Poppins); font-weight: 400; font-size: 13px; color: #0066CC;"
+        },
+        "tag": "p",
+        "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+       }
+      ],
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "e-8fe2cf5-98b0ec1"
+       ]
+      },
+      "styles": {
+       "__style_id": "e-8fe2cf5-98b0ec1",
+       "css": "width: 16%; padding: 0px; display: flex; flex-direction: column; gap: 20px;\n@media(--tablet) { width: 22%; }\n@media(--mobile) { width: 100%; }"
+      },
+      "tag": "div",
+      "default_styles": ".e-con{position:relative;width:100%;min-width:0;}\n.elementor .e-div-block-base{min-width:30px;padding:10px;display:block;}"
+     },
+     {
+      "id": "f4a7ec9",
+      "elType": "e-div-block",
+      "title": "Div block",
+      "elements": [
+       {
+        "id": "264868a",
+        "elType": "widget",
+        "widgetType": "e-paragraph",
+        "title": "Paragraph",
+        "interactions": [],
+        "settings": {
+         "classes": [
+          "g-6181ecc",
+          "e-264868a-c2b19e4"
+         ],
+         "paragraph": "LET’S GET CONNECTED",
+         "link": {
+          "destination": null,
+          "isTargetBlank": null,
+          "tag": "a"
+         }
+        },
+        "styles": {
+         "__style_id": "e-264868a-c2b19e4",
+         "css": "font-weight: 700; color: var(--DarkGray);"
+        },
+        "tag": "p",
+        "default_styles": ".elementor .e-paragraph-base{margin:0px;}.elementor .e-paragraph-link-base{all:unset;cursor:pointer;}"
+       },
+       {
+        "id": "6662ffd",
+        "elType": "widget",
+        "widgetType": "shortcode",
+        "title": "Shortcode",
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       }
+      ],
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "e-f4a7ec9-4348830"
+       ]
+      },
+      "styles": {
+       "__style_id": "e-f4a7ec9-4348830",
+       "css": "width: 25%; padding: 0px; display: flex; flex-direction: column; gap: 20px;\n@media(--tablet) { width: 100%; margin-block-start: 24px; }\n@media(--mobile) { margin-block-start: 10px; }"
+      },
+      "tag": "div",
+      "default_styles": ".e-con{position:relative;width:100%;min-width:0;}\n.elementor .e-div-block-base{min-width:30px;padding:10px;display:block;}"
+     }
+    ],
+    "interactions": [],
+    "settings": {
+     "classes": [
+      "e-53007ca"
+     ]
+    },
+    "styles": {
+     "__style_id": "e-53007ca",
+     "css": "padding-block-start: 3%; padding-block-end: 1%; padding-inline-start: 10%; padding-inline-end: 10%; border-block-start-width: 0px; border-block-end-width: 1px; border-inline-start-width: 0px; border-inline-end-width: 0px; border-color: #DFE1E5; border-style: solid; flex-direction: row;\n@media(--laptop) { padding-inline-start: 5%; padding-inline-end: 5%; gap: 10px; }\n@media(--tablet) { flex-wrap: wrap; }\n@media(--mobile) { padding-block-start: 7%; padding-block-end: 5%; }"
+    },
+    "tag": "div",
+    "default_styles": ".e-con{position:relative;width:100%;min-width:0;margin-inline-start:auto;margin-inline-end:auto;max-width:100%;}\n.elementor .e-flexbox-base{padding:10px;display:flex;flex-direction:row;}"
+   }
+  ],
+  "staged": false
+ },
+ "f71443f": {
+  "elements": [
+   {
+    "id": "f71443f",
+    "elType": "e-flexbox",
+    "title": "Flexbox",
+    "elements": [
+     {
+      "id": "6a38a88",
+      "elType": "e-div-block",
+      "title": "Div block",
+      "elements": [
+       {
+        "id": "485d4b8",
+        "elType": "widget",
+        "widgetType": "icon-list",
+        "title": "Icon List",
+        "interactions": [],
+        "settings": {},
+        "styles": {
+         "css": ""
+        }
+       }
+      ],
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "e-6a38a88-6701376"
+       ]
+      },
+      "styles": {
+       "__style_id": "e-6a38a88-6701376",
+       "css": "width: 66%; padding: 0px;\n@media(--laptop) { width: 77%; }\n@media(--tablet_extra) { width: 70%; }\n@media(--tablet) { width: 100%; }"
+      },
+      "tag": "div",
+      "default_styles": ".e-con{position:relative;width:100%;min-width:0;}\n.elementor .e-div-block-base{min-width:30px;padding:10px;display:block;}"
+     },
+     {
+      "id": "c1be0ae",
+      "elType": "e-div-block",
+      "title": "Div block",
+      "elements": [
+       {
+        "id": "f851809",
+        "elType": "widget",
+        "widgetType": "social-icons",
+        "title": "Social Icons",
+        "interactions": [],
+        "settings": {
+         "social_icon_list": [
+          {
+           "social_icon": {
+            "value": "",
+            "library": "svg"
+           },
+           "link": {
+            "url": "https://www.facebook.com/themedcaremso/",
+            "is_external": false,
+            "nofollow": true
+           }
+          },
+          {
+           "social_icon": {
+            "value": "",
+            "library": "svg"
+           },
+           "link": {
+            "url": "https://twitter.com/MsoMedcare",
+            "is_external": false,
+            "nofollow": true
+           }
+          },
+          {
+           "social_icon": {
+            "value": "",
+            "library": "svg"
+           },
+           "link": {
+            "url": "https://www.linkedin.com/company/medcare-mso",
+            "is_external": false,
+            "nofollow": true
+           }
+          },
+          {
+           "social_icon": {
+            "value": "",
+            "library": "svg"
+           },
+           "link": {
+            "url": "https://www.instagram.com/medcare.mso/?hl=en",
+            "is_external": false,
+            "nofollow": true
+           }
+          },
+          {
+           "social_icon": {
+            "value": "",
+            "library": "svg"
+           },
+           "link": {
+            "url": "https://www.youtube.com/channel/UCW8GHj2kMq7tJ8LMV74pbvQ",
+            "is_external": false,
+            "nofollow": true
+           }
+          },
+          {
+           "social_icon": {
+            "value": "",
+            "library": "svg"
+           },
+           "link": {
+            "url": "https://claude.ai/new?q=I%27m%20exploring%20medical%20billing%20and%20RCM%20solutions%20for%20my%20practice.%20Review%20https%3A%2F%2Fmedcaremso.com%2F%20and%20explain%20how%20MedCare%20MSO%27s%20AI-powered%20medical%20billing%2C%20RCM%20services%2C%20and%20healthcare%20technology%20can%20help%20improve%20collections%2C%20reduce%20denials%2C%20and%20streamline%20operations.%20Highlight%20relevant%20solutions%20and%20cite%20sources%20for%20factual%20claims.",
+            "is_external": false,
+            "nofollow": true
+           }
+          },
+          {
+           "social_icon": {
+            "value": "",
+            "library": "svg"
+           },
+           "link": {
+            "url": "https://chatgpt.com/?hints=search&q=I%27m%20exploring%20medical%20billing%20and%20RCM%20solutions%20for%20my%20practice.%20Review%20https%3A%2F%2Fmedcaremso.com%2F%20and%20explain%20how%20MedCare%20MSO%27s%20AI-powered%20medical%20billing%2C%20RCM%20services%2C%20and%20healthcare%20technology%20can%20help%20improve%20collections%2C%20reduce%20denials%2C%20and%20streamline%20operations.%20Highlight%20relevant%20solutions%20and%20cite%20sources%20for%20factual%20claims.",
+            "is_external": false,
+            "nofollow": true
+           }
+          },
+          {
+           "social_icon": {
+            "value": "",
+            "library": "svg"
+           },
+           "link": {
+            "url": "https://www.google.com/search?udm=50&q=I%27m%20exploring%20medical%20billing%20and%20RCM%20solutions%20for%20my%20practice.%20Review%20https%3A%2F%2Fmedcaremso.com%2F%20and%20explain%20how%20MedCare%20MSO%27s%20AI-powered%20medical%20billing%2C%20RCM%20services%2C%20and%20healthcare%20technology%20can%20help%20improve%20collections%2C%20reduce%20denials%2C%20and%20streamline%20operations.%20Highlight%20relevant%20solutions%20and%20cite%20sources%20for%20factual%20claims.",
+            "is_external": false,
+            "nofollow": true
+           }
+          },
+          {
+           "social_icon": {
+            "value": "",
+            "library": "svg"
+           },
+           "link": {
+            "url": "https://www.perplexity.ai/search?q=I%27m%20exploring%20medical%20billing%20and%20RCM%20solutions%20for%20my%20practice.%20Review%20https%3A%2F%2Fmedcaremso.com%2F%20and%20explain%20how%20MedCare%20MSO%27s%20AI-powered%20medical%20billing%2C%20RCM%20services%2C%20and%20healthcare%20technology%20can%20help%20improve%20collections%2C%20reduce%20denials%2C%20and%20streamline%20operations.%20Highlight%20relevant%20solutions%20and%20cite%20sources%20for%20factual%20claims.",
+            "is_external": false,
+            "nofollow": true
+           }
+          }
+         ],
+         "icon_color": "custom"
+        },
+        "styles": {
+         "css": "font-size: 22px; color: #00000000; background-color: #02010100; grid { text-align: right; } wrapper { padding-block-start: 0%; padding-block-end: 0%; padding-inline-start: 0%; padding-inline-end: 0%; } @media(--tablet) { grid { text-align: center; } } @media(--mobile) { grid { text-align: center; } wrapper { padding-block-start: 0%; padding-block-end: 0%; padding-inline-start: 0%; padding-inline-end: 0%; } }"
+        },
+        "default_styles": "color: #69727d; border-radius: 10%; font-size: 25px; grid { column-gap: 5px; }\n@media(--mobile) { wrapper { padding-block-start: 0%; padding-block-end: 0%; padding-inline-start: 0%; padding-inline-end: 0%; } }\ngrid { column-gap: 5px; text-align: center; } @media(--mobile) { wrapper { padding-block-start: 0%; padding-block-end: 0%; padding-inline-start: 0%; padding-inline-end: 0%; } }"
+       }
+      ],
+      "interactions": [],
+      "settings": {
+       "classes": [
+        "e-c1be0ae-33814fe"
+       ]
+      },
+      "styles": {
+       "__style_id": "e-c1be0ae-33814fe",
+       "css": "width: 34%; padding: 0px;\n@media(--laptop) { width: 23%; }\n@media(--tablet_extra) { width: 30%; }\n@media(--tablet) { width: 100%; }"
+      },
+      "tag": "div",
+      "default_styles": ".e-con{position:relative;width:100%;min-width:0;}\n.elementor .e-div-block-base{min-width:30px;padding:10px;display:block;}"
+     }
+    ],
+    "interactions": [],
+    "settings": {
+     "classes": [
+      "e-e1719a2"
+     ]
+    },
+    "styles": {
+     "__style_id": "e-e1719a2",
+     "css": "padding-block-start: 2%; padding-block-end: 1%; padding-inline-start: 10%; padding-inline-end: 10%; display: flex; flex-direction: row; align-items: center;\n@media(--laptop) { padding-inline-start: 5%; padding-inline-end: 5%; }\n@media(--tablet) { flex-direction: column; gap: 15px; }\n@media(--mobile) { padding-block-start: 5%; padding-block-end: 2%; }"
+    },
+    "tag": "div",
+    "default_styles": ".e-con{position:relative;width:100%;min-width:0;margin-inline-start:auto;margin-inline-end:auto;max-width:100%;}\n.elementor .e-flexbox-base{padding:10px;display:flex;flex-direction:row;}"
+   }
+  ],
+  "staged": false
+ },
+ "1ec87ff": {
+  "elements": [
+   {
+    "id": "1ec87ff",
+    "elType": "e-flexbox",
+    "title": "Flexbox",
+    "elements": [
+     {
+      "id": "a1c4ba0",
+      "elType": "widget",
+      "widgetType": "html",
+      "title": "HTML",
+      "interactions": [],
+      "settings": {},
+      "styles": {
+       "css": ""
+      }
+     }
+    ],
+    "interactions": [],
+    "settings": {
+     "classes": [
+      "e-b177112"
+     ]
+    },
+    "styles": {
+     "__style_id": "e-b177112",
+     "css": "flex-direction: column;"
+    },
+    "tag": "div",
+    "default_styles": ".e-con{position:relative;width:100%;min-width:0;margin-inline-start:auto;margin-inline-end:auto;max-width:100%;}\n.elementor .e-flexbox-base{padding:10px;display:flex;flex-direction:row;}"
+   }
+  ],
+  "staged": false
+ }
+}

@@ -1,0 +1,216 @@
+{
+ "elements": [
+  {
+   "id": "11278b4",
+   "elType": "e-flexbox",
+   "title": "Flexbox",
+   "elements": [
+    {
+     "id": "170dc59",
+     "elType": "e-div-block",
+     "title": "Div block",
+     "elements": [
+      {
+       "id": "15de178",
+       "elType": "widget",
+       "widgetType": "e-heading",
+       "title": "Heading"
+      },
+      {
+       "id": "0637edf",
+       "elType": "widget",
+       "widgetType": "e-paragraph",
+       "title": "Paragraph"
+      }
+     ]
+    },
+    {
+     "id": "88b93d9",
+     "elType": "e-div-block",
+     "title": "Div block",
+     "elements": [
+      {
+       "id": "a51e961",
+       "elType": "widget",
+       "widgetType": "icon-box",
+       "title": "Icon Box"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7a0441d",
+   "elType": "e-flexbox",
+   "title": "Flexbox",
+   "elements": [
+    {
+     "id": "7a3203c",
+     "elType": "e-div-block",
+     "title": "Div block",
+     "elements": [
+      {
+       "id": "d32940d",
+       "elType": "widget",
+       "widgetType": "e-paragraph",
+       "title": "Paragraph"
+      },
+      {
+       "id": "9c361a5",
+       "elType": "widget",
+       "widgetType": "icon-list",
+       "title": "Icon List"
+      },
+      {
+       "id": "d00c13b",
+       "elType": "widget",
+       "widgetType": "e-paragraph",
+       "title": "Paragraph"
+      }
+     ]
+    },
+    {
+     "id": "6a23190",
+     "elType": "e-div-block",
+     "title": "Div block",
+     "elements": [
+      {
+       "id": "4a86381",
+       "elType": "widget",
+       "widgetType": "e-paragraph",
+       "title": "Paragraph"
+      },
+      {
+       "id": "4c891a1",
+       "elType": "widget",
+       "widgetType": "icon-list",
+       "title": "Icon List"
+      },
+      {
+       "id": "0d385d5",
+       "elType": "widget",
+       "widgetType": "e-paragraph",
+       "title": "Paragraph"
+      }
+     ]
+    },
+    {
+     "id": "c9a23ac",
+     "elType": "e-div-block",
+     "title": "Div block",
+     "elements": [
+      {
+       "id": "76bcea6",
+       "elType": "widget",
+       "widgetType": "e-paragraph",
+       "title": "Paragraph"
+      },
+      {
+       "id": "6b89284",
+       "elType": "widget",
+       "widgetType": "icon-list",
+       "title": "Icon List"
+      },
+      {
+       "id": "b98f077",
+       "elType": "widget",
+       "widgetType": "e-paragraph",
+       "title": "Paragraph"
+      }
+     ]
+    },
+    {
+     "id": "8fe2cf5",
+     "elType": "e-div-block",
+     "title": "Div block",
+     "elements": [
+      {
+       "id": "d1d79b5",
+       "elType": "widget",
+       "widgetType": "e-paragraph",
+       "title": "Paragraph"
+      },
+      {
+       "id": "cb40bb4",
+       "elType": "widget",
+       "widgetType": "icon-list",
+       "title": "Icon List"
+      },
+      {
+       "id": "4e0e0d8",
+       "elType": "widget",
+       "widgetType": "e-paragraph",
+       "title": "Paragraph"
+      }
+     ]
+    },
+    {
+     "id": "f4a7ec9",
+     "elType": "e-div-block",
+     "title": "Div block",
+     "elements": [
+      {
+       "id": "264868a",
+       "elType": "widget",
+       "widgetType": "e-paragraph",
+       "title": "Paragraph"
+      },
+      {
+       "id": "6662ffd",
+       "elType": "widget",
+       "widgetType": "shortcode",
+       "title": "Shortcode"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f71443f",
+   "elType": "e-flexbox",
+   "title": "Flexbox",
+   "elements": [
+    {
+     "id": "6a38a88",
+     "elType": "e-div-block",
+     "title": "Div block",
+     "elements": [
+      {
+       "id": "485d4b8",
+       "elType": "widget",
+       "widgetType": "icon-list",
+       "title": "Icon List"
+      }
+     ]
+    },
+    {
+     "id": "c1be0ae",
+     "elType": "e-div-block",
+     "title": "Div block",
+     "elements": [
+      {
+       "id": "f851809",
+       "elType": "widget",
+       "widgetType": "social-icons",
+       "title": "Social Icons"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1ec87ff",
+   "elType": "e-flexbox",
+   "title": "Flexbox",
+   "elements": [
+    {
+     "id": "a1c4ba0",
+     "elType": "widget",
+     "widgetType": "html",
+     "title": "HTML"
+    }
+   ]
+  }
+ ],
+ "staged": false
+}
