@@ -1,0 +1,895 @@
+{
+ "elements": [
+  {
+   "id": "570e63c8",
+   "elType": "container",
+   "title": "Container",
+   "elements": [
+    {
+     "id": "42ff39ff",
+     "elType": "widget",
+     "widgetType": "heading",
+     "title": "Heading"
+    },
+    {
+     "id": "52ecd1e4",
+     "elType": "widget",
+     "widgetType": "text-editor",
+     "title": "Text Editor"
+    },
+    {
+     "id": "7d492c5",
+     "elType": "e-div-block",
+     "title": "Div block",
+     "elements": [
+      {
+       "id": "5515c58",
+       "elType": "widget",
+       "widgetType": "e-button",
+       "title": "Button"
+      },
+      {
+       "id": "faa91ca",
+       "elType": "widget",
+       "widgetType": "e-button",
+       "title": "Button"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e1f1fa3",
+   "elType": "container",
+   "title": "Container",
+   "elements": [
+    {
+     "id": "65eddd2",
+     "elType": "widget",
+     "widgetType": "heading",
+     "title": "Heading"
+    },
+    {
+     "id": "7771b6a",
+     "elType": "container",
+     "title": "Grid",
+     "elements": [
+      {
+       "id": "1cfca7b",
+       "elType": "widget",
+       "widgetType": "counter",
+       "title": "Counter"
+      },
+      {
+       "id": "144dac3",
+       "elType": "widget",
+       "widgetType": "counter",
+       "title": "Counter"
+      },
+      {
+       "id": "f159cfc",
+       "elType": "widget",
+       "widgetType": "counter",
+       "title": "Counter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "27287654",
+   "elType": "container",
+   "title": "Container",
+   "elements": [
+    {
+     "id": "4d810e2c",
+     "elType": "container",
+     "title": "Container",
+     "elements": [
+      {
+       "id": "17c95a95",
+       "elType": "widget",
+       "widgetType": "heading",
+       "title": "Heading"
+      },
+      {
+       "id": "e156362",
+       "elType": "widget",
+       "widgetType": "text-editor",
+       "title": "Text Editor"
+      }
+     ]
+    },
+    {
+     "id": "7d3a08c2",
+     "elType": "container",
+     "title": "Container",
+     "elements": [
+      {
+       "id": "ca85b7e",
+       "elType": "widget",
+       "widgetType": "image",
+       "title": "Image"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "11dd047",
+   "elType": "container",
+   "title": "Container",
+   "elements": [
+    {
+     "id": "de7815b",
+     "elType": "widget",
+     "widgetType": "heading",
+     "title": "Heading"
+    },
+    {
+     "id": "d30c8ef",
+     "elType": "widget",
+     "widgetType": "text-editor",
+     "title": "Text Editor"
+    },
+    {
+     "id": "92b2ae1",
+     "elType": "widget",
+     "widgetType": "nested-carousel",
+     "title": "Carousel",
+     "elements": [
+      {
+       "id": "6bf662a",
+       "elType": "container",
+       "title": "Slide #1",
+       "elements": [
+        {
+         "id": "e2958b1",
+         "elType": "container",
+         "title": "Container",
+         "elements": [
+          {
+           "id": "339d16d",
+           "elType": "widget",
+           "widgetType": "heading",
+           "title": "Heading"
+          },
+          {
+           "id": "20bb4c0",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "title": "Text Editor"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "814faa1",
+       "elType": "container",
+       "title": "Slide #2",
+       "elements": [
+        {
+         "id": "5fa88e9",
+         "elType": "container",
+         "title": "Container",
+         "elements": [
+          {
+           "id": "c434369",
+           "elType": "widget",
+           "widgetType": "heading",
+           "title": "Heading"
+          },
+          {
+           "id": "b958ca1",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "title": "Text Editor"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "3b1dea5",
+       "elType": "container",
+       "title": "Slide #3",
+       "elements": [
+        {
+         "id": "80bc220",
+         "elType": "container",
+         "title": "Container",
+         "elements": [
+          {
+           "id": "a1289aa",
+           "elType": "widget",
+           "widgetType": "heading",
+           "title": "Heading"
+          },
+          {
+           "id": "a9b0dac",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "title": "Text Editor"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "5e16c3c",
+       "elType": "container",
+       "title": "Slide #3",
+       "elements": [
+        {
+         "id": "93bfc2d",
+         "elType": "container",
+         "title": "Container",
+         "elements": [
+          {
+           "id": "e330a35",
+           "elType": "widget",
+           "widgetType": "heading",
+           "title": "Heading"
+          },
+          {
+           "id": "b39917a",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "title": "Text Editor"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "f909180",
+       "elType": "container",
+       "title": "Slide #3",
+       "elements": [
+        {
+         "id": "b59f7c9",
+         "elType": "container",
+         "title": "Container",
+         "elements": [
+          {
+           "id": "3e00242",
+           "elType": "widget",
+           "widgetType": "heading",
+           "title": "Heading"
+          },
+          {
+           "id": "290504c",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "title": "Text Editor"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "0ae967f",
+       "elType": "container",
+       "title": "Slide #3",
+       "elements": [
+        {
+         "id": "39dc2c4",
+         "elType": "container",
+         "title": "Container",
+         "elements": [
+          {
+           "id": "d403ed6",
+           "elType": "widget",
+           "widgetType": "heading",
+           "title": "Heading"
+          },
+          {
+           "id": "3464cdd",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "title": "Text Editor"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "6ea87d4",
+       "elType": "container",
+       "title": "Slide #3",
+       "elements": [
+        {
+         "id": "90d448d",
+         "elType": "container",
+         "title": "Container",
+         "elements": [
+          {
+           "id": "82c966a",
+           "elType": "widget",
+           "widgetType": "heading",
+           "title": "Heading"
+          },
+          {
+           "id": "7c134bc",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "title": "Text Editor"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "408e2b35",
+   "elType": "container",
+   "title": "Container",
+   "elements": [
+    {
+     "id": "fcc50e7",
+     "elType": "container",
+     "title": "Container",
+     "elements": [
+      {
+       "id": "5fe0be9",
+       "elType": "widget",
+       "widgetType": "image",
+       "title": "Image"
+      }
+     ]
+    },
+    {
+     "id": "7c024c8a",
+     "elType": "container",
+     "title": "Container",
+     "elements": [
+      {
+       "id": "6efdac77",
+       "elType": "widget",
+       "widgetType": "heading",
+       "title": "Heading"
+      },
+      {
+       "id": "67d16baa",
+       "elType": "widget",
+       "widgetType": "text-editor",
+       "title": "Text Editor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "798feb0",
+   "elType": "container",
+   "title": "Container",
+   "elements": [
+    {
+     "id": "bf2e841",
+     "elType": "container",
+     "title": "Container",
+     "elements": [
+      {
+       "id": "c1e98f2",
+       "elType": "container",
+       "title": "Container",
+       "elements": [
+        {
+         "id": "f5f3266",
+         "elType": "widget",
+         "widgetType": "heading",
+         "title": "Heading"
+        },
+        {
+         "id": "b8bda46",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "title": "Text Editor"
+        }
+       ]
+      },
+      {
+       "id": "1e95b9a",
+       "elType": "container",
+       "title": "Container",
+       "elements": [
+        {
+         "id": "ee898db",
+         "elType": "widget",
+         "widgetType": "html",
+         "title": "HTML"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5b490abb",
+   "elType": "container",
+   "title": "Container",
+   "elements": [
+    {
+     "id": "354f6c63",
+     "elType": "widget",
+     "widgetType": "heading",
+     "title": "Heading"
+    },
+    {
+     "id": "765d14ae",
+     "elType": "widget",
+     "widgetType": "text-editor",
+     "title": "Text Editor"
+    },
+    {
+     "id": "941595a",
+     "elType": "container",
+     "title": "Container",
+     "elements": [
+      {
+       "id": "78b6b2bb",
+       "elType": "container",
+       "title": "Container",
+       "elements": [
+        {
+         "id": "178ee03e",
+         "elType": "widget",
+         "widgetType": "heading",
+         "title": "Heading"
+        },
+        {
+         "id": "549dc266",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "title": "Text Editor"
+        },
+        {
+         "id": "11c2222a",
+         "elType": "widget",
+         "widgetType": "html",
+         "title": "HTML"
+        }
+       ]
+      },
+      {
+       "id": "78954e46",
+       "elType": "container",
+       "title": "Container",
+       "elements": [
+        {
+         "id": "7b004f45",
+         "elType": "widget",
+         "widgetType": "image",
+         "title": "Image"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "245e6da",
+   "elType": "container",
+   "title": "Container",
+   "elements": [
+    {
+     "id": "4b680da",
+     "elType": "container",
+     "title": "Container",
+     "elements": [
+      {
+       "id": "fd14628",
+       "elType": "widget",
+       "widgetType": "image",
+       "title": "Image"
+      }
+     ]
+    },
+    {
+     "id": "e073cbf",
+     "elType": "container",
+     "title": "Container",
+     "elements": [
+      {
+       "id": "9dcc079",
+       "elType": "widget",
+       "widgetType": "heading",
+       "title": "Heading"
+      },
+      {
+       "id": "c4f2894",
+       "elType": "widget",
+       "widgetType": "text-editor",
+       "title": "Text Editor"
+      },
+      {
+       "id": "900572d",
+       "elType": "widget",
+       "widgetType": "text-editor",
+       "title": "Text Editor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "43003e5d",
+   "elType": "container",
+   "title": "Container",
+   "elements": [
+    {
+     "id": "6ab0afde",
+     "elType": "container",
+     "title": "Container",
+     "elements": [
+      {
+       "id": "d8204a0",
+       "elType": "widget",
+       "widgetType": "heading",
+       "title": "Heading"
+      },
+      {
+       "id": "3bc17baf",
+       "elType": "widget",
+       "widgetType": "text-editor",
+       "title": "Text Editor"
+      },
+      {
+       "id": "560fc82",
+       "elType": "widget",
+       "widgetType": "html",
+       "title": "HTML"
+      }
+     ]
+    },
+    {
+     "id": "22f2305d",
+     "elType": "container",
+     "title": "Container",
+     "elements": [
+      {
+       "id": "6a279ca9",
+       "elType": "widget",
+       "widgetType": "image",
+       "title": "Image"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7e4caa7",
+   "elType": "container",
+   "title": "Container",
+   "elements": [
+    {
+     "id": "784a40c",
+     "elType": "container",
+     "title": "Container",
+     "elements": [
+      {
+       "id": "de1ff74",
+       "elType": "container",
+       "title": "Container",
+       "elements": [
+        {
+         "id": "bbe26fc",
+         "elType": "container",
+         "title": "Container",
+         "elements": [
+          {
+           "id": "b8d9468",
+           "elType": "widget",
+           "widgetType": "heading",
+           "title": "Heading"
+          },
+          {
+           "id": "24f26a3",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "title": "Text Editor"
+          },
+          {
+           "id": "298c727",
+           "elType": "widget",
+           "widgetType": "html",
+           "title": "HTML"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dbe6471",
+   "elType": "e-flexbox",
+   "title": "Flexbox",
+   "elements": [
+    {
+     "id": "e8411b0",
+     "elType": "widget",
+     "widgetType": "heading",
+     "title": "Heading"
+    },
+    {
+     "id": "7152542",
+     "elType": "widget",
+     "widgetType": "text-editor",
+     "title": "Text Editor"
+    },
+    {
+     "id": "213afb1",
+     "elType": "container",
+     "title": "Grid",
+     "elements": [
+      {
+       "id": "552839f",
+       "elType": "e-div-block",
+       "title": "Div block",
+       "elements": [
+        {
+         "id": "07ef2ac",
+         "elType": "widget",
+         "widgetType": "icon-box",
+         "title": "Icon Box"
+        },
+        {
+         "id": "b719e62",
+         "elType": "widget",
+         "widgetType": "e-paragraph",
+         "title": "Paragraph"
+        }
+       ]
+      },
+      {
+       "id": "e065194",
+       "elType": "e-div-block",
+       "title": "Div block",
+       "elements": [
+        {
+         "id": "52ffba6",
+         "elType": "widget",
+         "widgetType": "icon-box",
+         "title": "Icon Box"
+        },
+        {
+         "id": "d47b6be",
+         "elType": "widget",
+         "widgetType": "e-paragraph",
+         "title": "Paragraph"
+        }
+       ]
+      },
+      {
+       "id": "6e60f52",
+       "elType": "e-div-block",
+       "title": "Div block",
+       "elements": [
+        {
+         "id": "0b6056d",
+         "elType": "widget",
+         "widgetType": "icon-box",
+         "title": "Icon Box"
+        },
+        {
+         "id": "2c1219e",
+         "elType": "widget",
+         "widgetType": "e-paragraph",
+         "title": "Paragraph"
+        }
+       ]
+      },
+      {
+       "id": "851cec7",
+       "elType": "e-div-block",
+       "title": "Div block",
+       "elements": [
+        {
+         "id": "567b481",
+         "elType": "widget",
+         "widgetType": "icon-box",
+         "title": "Icon Box"
+        },
+        {
+         "id": "8923fdf",
+         "elType": "widget",
+         "widgetType": "e-paragraph",
+         "title": "Paragraph"
+        }
+       ]
+      },
+      {
+       "id": "bccadda",
+       "elType": "e-div-block",
+       "title": "Div block",
+       "elements": [
+        {
+         "id": "858a672",
+         "elType": "widget",
+         "widgetType": "icon-box",
+         "title": "Icon Box"
+        },
+        {
+         "id": "f7be5bc",
+         "elType": "widget",
+         "widgetType": "e-paragraph",
+         "title": "Paragraph"
+        }
+       ]
+      },
+      {
+       "id": "e61bfac",
+       "elType": "e-div-block",
+       "title": "Div block",
+       "elements": [
+        {
+         "id": "4e00e6a",
+         "elType": "widget",
+         "widgetType": "icon-box",
+         "title": "Icon Box"
+        },
+        {
+         "id": "8cf2cf7",
+         "elType": "widget",
+         "widgetType": "e-paragraph",
+         "title": "Paragraph"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a71d195",
+   "elType": "container",
+   "title": "Container",
+   "elements": [
+    {
+     "id": "652cbdd",
+     "elType": "container",
+     "title": "Container",
+     "elements": [
+      {
+       "id": "14502b4",
+       "elType": "container",
+       "title": "Container",
+       "elements": [
+        {
+         "id": "a4d313f",
+         "elType": "widget",
+         "widgetType": "heading",
+         "title": "Heading"
+        },
+        {
+         "id": "e847043",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "title": "Text Editor"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "485dd5c",
+     "elType": "container",
+     "title": "Grid",
+     "elements": [
+      {
+       "id": "55310af",
+       "elType": "container",
+       "title": "Container",
+       "elements": [
+        {
+         "id": "75bf301",
+         "elType": "widget",
+         "widgetType": "icon-box",
+         "title": "Icon Box"
+        },
+        {
+         "id": "a097398",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "title": "Text Editor"
+        }
+       ]
+      },
+      {
+       "id": "1cd0983",
+       "elType": "container",
+       "title": "Container",
+       "elements": [
+        {
+         "id": "c0a0a95",
+         "elType": "widget",
+         "widgetType": "icon-box",
+         "title": "Icon Box"
+        },
+        {
+         "id": "053f852",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "title": "Text Editor"
+        }
+       ]
+      },
+      {
+       "id": "8ecb542",
+       "elType": "container",
+       "title": "Container",
+       "elements": [
+        {
+         "id": "11337d1",
+         "elType": "widget",
+         "widgetType": "icon-box",
+         "title": "Icon Box"
+        },
+        {
+         "id": "72db2c5",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "title": "Text Editor"
+        }
+       ]
+      },
+      {
+       "id": "cdad974",
+       "elType": "container",
+       "title": "Container",
+       "elements": [
+        {
+         "id": "841bae1",
+         "elType": "widget",
+         "widgetType": "icon-box",
+         "title": "Icon Box"
+        },
+        {
+         "id": "0066b5e",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "title": "Text Editor"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "7340f78",
+     "elType": "widget",
+     "widgetType": "html",
+     "title": "HTML"
+    }
+   ]
+  },
+  {
+   "id": "46758f7",
+   "elType": "container",
+   "title": "Container",
+   "elements": [
+    {
+     "id": "c7a0ad5",
+     "elType": "widget",
+     "widgetType": "heading",
+     "title": "Heading"
+    },
+    {
+     "id": "451f14a",
+     "elType": "widget",
+     "widgetType": "accordion",
+     "title": "Accordion"
+    }
+   ]
+  }
+ ],
+ "staged": false
+}

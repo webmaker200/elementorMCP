@@ -1,0 +1,28 @@
+# Ophthalmology billing services redesign
+
+Live: https://medcaredemo.online/medcare/specialties/ophthalmology-billing-services/ (specialties post 375429)
+
+## Old page: how to get it back
+* **WordPress restore point 413057** is the complete old page. It was test-restored on 2026-12-31: all 138 elements came back identical.
+  `cd tools && python3 tryrestore.py 375429 413057` puts it in the draft copy; then publish it
+  (`mcp.call('elementor-publish-document', {'post_id': 375429})`).
+* `backup/` has the old page's structure, content, rendered HTML and two screenshots, for reference.
+
+## Build
+1. `node tools/extract.js <design.html> tree.json` reads the design (rules, hovers, pseudo elements, three breakpoints).
+2. `python3 tools/build.py tree.json live [publish]` turns it into V4 widgets and writes post 375429. Without `publish` it stays a draft.
+   `test` mode needs a page id in `TEST_ID.txt`.
+3. `node tools/compare.js <design.html> build/map_live.json <width> <url> [shot.png]` lists every box that differs from the design.
+4. `node tools/behave.js <url> <0|1|2|3|rest>` checks hovers, FAQ, checkbox, links. It never submits the form.
+
+After publishing, clear Elementor's cache, or pages briefly show without their styles.
+Yoast strips preview tokens from URLs, so anonymous preview links return 404 for unpublished pages.
+
+`media.json` maps the design's 13 images to their Media Library ids.
+
+## Form
+"Ophthalmology Free Billing Audit": saved in Submissions and emailed to the same three people as the earlier audit form.
+
+## Known differences from the design
+* The site's own header and footer are used, not the design's.
+* Reason cards 2 and 3 are up to 48px shorter at tablet widths: the design equalises them with a script.

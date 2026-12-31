@@ -1,0 +1,22 @@
+// node compare.js <design.html> <map.json> <width> <preview url> [shot]   box-by-box difference between the design and the built page
+const { chromium } = require('playwright'); const fs = require('fs');
+(async () => {
+  const [, , D, MP, W, U, SHOT] = process.argv, w = +W, map = JSON.parse(fs.readFileSync(MP)); const b = await chromium.launch({ proxy: { server: process.env.HTTPS_PROXY, bypass: '' } });
+  const ids = {}; for (const m of map.resolved.matchAll(/configuration-id="([^"]*)"[^>]*? id="([^"]*)"|<[^>]* id="([^"]*)"[^>]*configuration-id="([^"]*)"/g)) ids[(m[1] || m[4]).replace(/&amp;/g, '&')] = m[2] || m[3];
+  const scroll = async p => { await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo(0, y); await new Promise(r => setTimeout(r, 160)) } await Promise.all([...document.querySelectorAll('[data-oph=page] img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 9000) }))); scrollTo(0, 0) }); await p.waitForTimeout(400) };
+  const A = async () => { const p = await b.newPage({ viewport: { width: w, height: 900 } }); await p.goto('file://' + D); await p.waitForSelector('main'); await p.waitForTimeout(1500); const r = await p.evaluate(() => { document.querySelectorAll('.re3>div').forEach(e => e.style.position = 'relative'); document.querySelectorAll('.re3>div').forEach(e => e.style.top = '0'); return [...document.querySelectorAll('main *')].map(e => { const x = e.getBoundingClientRect(), c = getComputedStyle(e); return [x.x, x.y + scrollY, x.width, x.height, c.fontSize, c.lineHeight, c.color, c.fontWeight] }).concat([[0, document.querySelector('main').getBoundingClientRect().top + scrollY]]) }); await p.close(); return r };
+  const B = async () => {
+    const p = await b.newPage({ viewport: { width: w, height: 900 } }), er = []; p.on('pageerror', e => er.push(e.message.slice(0, 120)));
+    await p.route(u => /medcaredemo\.online/.test(u.host) && /\.(css|js|woff2|webp|png|jpe?g|svg)$/.test(u.pathname), async r => { for (let i = 0; i < 6; i++) { try { const x = await r.fetch({ timeout: 9000 }); if (!/text\/html/.test(x.headers()['content-type'] || '')) return await r.fulfill({ response: x }) } catch (e) { } await new Promise(f => setTimeout(f, 500)) } await r.abort().catch(() => { }) });
+    for (let i = 0; i < 4; i++) { await p.goto(U, { waitUntil: 'load', timeout: 40000 }).catch(e => console.log(e.message.slice(0, 60))); if (await p.$('[data-oph=page]')) break; await p.waitForTimeout(2000) }
+    await scroll(p); if (SHOT) await p.screenshot({ path: SHOT, fullPage: true });
+    const r = await p.evaluate(ids => { document.querySelectorAll('[data-oph=page] *').forEach(e => { if (getComputedStyle(e).position === 'sticky') { e.style.position = 'relative'; e.style.top = '0' } }); const o = {}; for (const k in ids) { const e = document.querySelector(`[data-id="${ids[k]}"],[data-interaction-id="${ids[k]}"]`); if (!e) continue; const x = e.getBoundingClientRect(), c = getComputedStyle(e); o[k] = [x.x, x.y + scrollY, x.width, x.height, c.fontSize, c.lineHeight, c.color, c.fontWeight] } const g = document.querySelector('[data-oph=page]').getBoundingClientRect(); return { o, top: g.top + scrollY, h: g.height, sw: document.documentElement.scrollWidth } }, ids);
+    await p.close(); console.log('page', w, 'top', r.top, 'height', Math.round(r.h), 'scrollWidth', r.sw, 'found', Object.keys(r.o).length, '/', Object.keys(ids).length, er); return r;
+  };
+  const [d, r] = await Promise.all([A(), B()]); const mt = d[d.length - 1][1]; let bad = 0, n = 0, miss = 0; const px = v => Math.round(v * 10) / 10;
+  let shift = 0;
+  for (const [k, i] of Object.entries(map.boxes)) { const g = r.o[k], x = d[i]; if (!x) continue; if (!g) { miss++; continue } n++;
+    const dx = g[0] - x[0], dy = (g[1] - r.top) - (x[1] - mt), dw = g[2] - x[2], dh = g[3] - x[3], ds = dy - shift; const f = [4, 5, 6, 7].filter(j => g[j] !== x[j] && !/e-|Block|Card|List|Row|Item|Image|Section|Table|Photo|Head|Steps|Accordion|field|Fields/.test(k)).map(j => x[j] + '→' + g[j]);
+    if (Math.abs(dx) > 1 || Math.abs(dw) > 1.5 || Math.abs(dh) > 1.5 || Math.abs(ds) > 1.5 || f.length) { bad++; if (bad < 60) console.log(k.padEnd(50), 'dx', px(dx), 'dy', px(dy), 'dw', px(dw), 'dh', px(dh), f.join(' ')) } shift = dy; }
+  console.log('compared', n, 'missing', miss, 'different', bad, 'design height', Math.round(d.reduce((m, x) => Math.max(m, (x[1] || 0) + (x[3] || 0)), 0) - mt)); await b.close();
+})();
