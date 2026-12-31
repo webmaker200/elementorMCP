@@ -5,7 +5,7 @@ Live: https://medcaredemo.online/medcare/specialties/neurosurgery-billing-servic
 - `backup/` the page as it was: structure, content, rendered HTML, two screenshots. **Restore point: revision 411938** (tested, all 13 sections come back identical): `python3 tools/tryrestore.py 411938` puts it back as a draft copy, then publish.
 - `media.json`, `assets/` seven photos in the Media Library; the four product icons are the ones uploaded for ophthalmology.
 - `build/payload.json` what was sent, `build/map_live.json` element ids.
-- `tools/build.py <tree.json> live publish` builds the page. It uses `../ophthalmology/tools/convert.py` (and `extract.js`, `compare.js`, `behave.js`) and holds only what differs here: section names, hover effects for the new blocks, full-width classes, the plain demo link. Request the page twice after publishing so its styles are generated.
+- `tools/build.py <tree.json> live publish` builds the page. It uses `../ophthalmology/tools/convert.py` (and `extract.js`, `compare.js`, `behave.js`) and holds only what differs here: section names, hover effects for the new blocks, full-width classes. Demo buttons carry `?utm_source=neurosurgery-billing-services`. Request the page twice after publishing so its styles are generated.
 
 Notes
 - Content width follows the site template (`parent-container`), not the design's 1240px.

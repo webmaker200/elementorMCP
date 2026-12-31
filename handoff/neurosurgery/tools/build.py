@@ -69,8 +69,7 @@ def srcs(n):
         yield from srcs(k)
 
 
-tree = json.loads(open(sys.argv[1]).read().replace('var(--glass-shadow)', GLASS).replace('var(--text-strong)', '#14212B')
-                  .replace('request-demo/?utm_source=neurosurgery-billing-services', 'request-demo/'))  # plain demo link, as on the ophthalmology page
+tree = json.loads(open(sys.argv[1]).read().replace('var(--glass-shadow)', GLASS).replace('var(--text-strong)', '#14212B'))   # demo links keep the design's utm_source tag
 tree['foot'] = 907
 
 
