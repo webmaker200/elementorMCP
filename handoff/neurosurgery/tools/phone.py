@@ -46,36 +46,40 @@ SPACING = {
     'Audit - Card': 'padding: 40px 28px 28px 28px; gap: 32px;',
 }
 
-def values(names, wrappers):
-    out = {k: SECTION for k in names if k.endswith(' - Section')}; out.update(SPACING)
+def values(names, wrappers, spacing=SPACING):
+    out = {k: SECTION for k in names if k.endswith(' - Section')}; out.update(spacing)
     for k in wrappers: out[k] = (WRAPPER + ' ' + out.get(k, '')).strip()
     assert not set(out) - set(names), set(out) - set(names)
     return out
 
-def apply(style, wrappers):
-    for k, add in values(style, wrappers).items():
+def apply(style, wrappers, spacing=SPACING):
+    for k, add in values(style, wrappers, spacing).items():
         v = style[k]; i = v.find('@media(--mobile){')
         if i < 0: style[k] = v + ' @media(--mobile){' + add + '}'; continue
         j = i + len('@media(--mobile){'); depth = 1
         while depth: depth += {'{': 1, '}': -1}.get(v[j], 0); j += 1
         style[k] = v[:j - 1] + ' ' + add + v[j - 1:]
 
-def css(s):
-    for a, b in CSS: assert a in s; s = s.replace(a, b)
+def css(s, changes=CSS):
+    for a, b in changes: assert a in s, a; s = s.replace(a, b)
     return s
 
-if __name__ == '__main__' and 'live' in sys.argv:
-    sys.path.insert(0, os.path.join(ROOT, '..', 'healus', 'tools'))
+def live(post, root, spacing=SPACING):
+    """patch only the phone spacing of the page that is already live, then publish"""
+    sys.path.insert(0, os.path.join(root, '..', 'healus', 'tools'))
     import mcp
     def call(n, a):
         for _ in range(6):
             try: return mcp.call(n, a)
             except (KeyError, IndexError): mcp._sid[0] = None; mcp.init()
-    d = json.load(open(os.path.join(ROOT, 'build', 'payload.json'))); m = json.load(open(os.path.join(ROOT, 'build', 'map_live.json')))['resolved']
+    d = json.load(open(os.path.join(root, 'build', 'payload.json'))); m = json.load(open(os.path.join(root, 'build', 'map_live.json')))['resolved']
     ids = dict(re.findall(r'configuration-id="([^"]*)"[^>]*? id="([^"]+)"', m))
-    ops = [{'action': 'update', 'element_id': ids[k], 'style': '@media(--mobile){' + v + '}'} for k, v in values(d['style'], d['classes']).items()]
+    ops = [{'action': 'update', 'element_id': ids[k], 'style': '@media(--mobile){' + v + '}'} for k, v in values(d['style'], d['classes'], spacing).items()]
     for i in range(0, len(ops), 25):
-        r = call('elementor-manage-elements', {'post_id': 375445, 'operations': ops[i:i + 25]})
+        r = call('elementor-manage-elements', {'post_id': post, 'operations': ops[i:i + 25]})
         print(len(ops[i:i + 25]), {x['status'] for x in r['results']}, 'undo', r.get('undo_revision_id'))
-    print(call('elementor-update-page-settings', {'post_id': 375445, 'settings': {'custom_css': d['css']}}).get('success'))
-    print(call('elementor-publish-document', {'post_id': 375445}).get('status'), call('elementor-clear-cache', {}).get('success'))
+    print(call('elementor-update-page-settings', {'post_id': post, 'settings': {'custom_css': d['css']}}).get('success'))
+    print(call('elementor-publish-document', {'post_id': post}).get('status'), call('elementor-clear-cache', {}).get('success'))
+
+if __name__ == '__main__' and 'live' in sys.argv:
+    live(375445, ROOT)

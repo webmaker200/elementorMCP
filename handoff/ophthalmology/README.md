@@ -27,5 +27,7 @@ Yoast strips preview tokens from URLs, so anonymous preview links return 404 for
 * Width: the design stops at 1240px. At the user's request the sections use the template's `parent-container` class instead
   (10% side margins, 5% up to 1440px), so they line up with the header. The five panels keep to the same width.
 * Demo buttons carry `?utm_source=ophthalmology-billing-services`.
+* Phone spacing (up to 767px) is tighter than the design at the user's request: 56px between sections, set in
+  `tools/phone_spacing.py` (shared logic in `../neurosurgery/tools/phone.py`).
 * The site's own header and footer are used, not the design's.
 * Reason cards 2 and 3 are up to 48px shorter at tablet widths: the design equalises them with a script.
