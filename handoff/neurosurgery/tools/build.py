@@ -110,7 +110,7 @@ xml = C.build(tree, dict(zip(srcs(tree['main']), ['00', '01', '02', '03', '04', 
 O = C.O; css = NAME(C.page_css())
 xml = xml.replace('"Ophthalmology page"', '"Neurosurgery page"'); O.style['Neurosurgery page'] = O.style.pop('Ophthalmology page'); O.cfg['Neurosurgery page'] = O.cfg.pop('Ophthalmology page')
 O.cfg['Audit form'] = json.loads(NAME(json.dumps(O.cfg['Audit form'])))
-import faq; xml = faq.apply(xml, O.cfg, O.style)   # the live site's own FAQs instead of the design file's
+import faq; xml = faq.apply(ROOT, xml, O.cfg, O.style)   # the live site's own FAQs instead of the design file's
 # Practices, Changes: the text stays under the header and travels down beside the taller photo / card
 for k in ('Practices - Block', 'Changes - Block'):
     O.style[k] = O.style[k].replace('position: static;', 'position: sticky; top: 110px; align-self: start;') + ' @media(--tablet){position: static; top: auto; align-self: stretch;}'

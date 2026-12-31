@@ -1,14 +1,13 @@
-"""python3 faq.py live   puts the questions of ../faqs.json into the live page's FAQ (6 in place of the design file's 8) and publishes
-faqs.json holds the FAQs of https://medcaremso.com/specialties/neurosurgery-billing-services/ word for word, at the user's request (2026-12-31).
-build.py calls apply(), so a rebuild keeps them."""
+"""python3 faq.py <ophthalmology|neurosurgery|homehealth> live   puts the questions of <page>/faqs.json into the live page's FAQ, removes the other items and publishes
+faqs.json holds the FAQs of the same page on https://medcaremso.com word for word, at the user's request (2026-12-31).
+Each build.py calls apply(), so a rebuild keeps them."""
 import json, os, re, sys, time
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-QA = json.load(open(os.path.join(ROOT, 'faqs.json')))
+PAGES = {'ophthalmology': 375429, 'neurosurgery': 375445, 'homehealth': 375421}
 
 
-def apply(xml, *maps):
+def apply(root, xml, *maps):
     """texts into the element config (first map); items past the last question leave the xml and every map"""
-    cfg = maps[0]; n = 1
+    cfg = maps[0]; n = 1; QA = json.load(open(os.path.join(root, 'faqs.json')))
     for n, (q, a) in enumerate(QA, 1):
         cfg[f'FAQ - Question {n}']['paragraph'] = q; cfg[f'FAQ - Answer {n}']['paragraph'] = a
     while f'"FAQ - Item {n + 1}"' in xml:
@@ -19,7 +18,7 @@ def apply(xml, *maps):
     return xml
 
 
-def live(post):
+def live(ROOT, post):
     sys.path.insert(0, os.path.join(ROOT, '..', 'healus', 'tools'))
     import mcp
 
@@ -31,6 +30,7 @@ def live(post):
                 mcp._sid[0] = None; time.sleep(2); mcp.init()
         raise SystemExit('server kept refusing ' + n)
     mcp.init()
+    QA = json.load(open(os.path.join(ROOT, 'faqs.json')))
     F = os.path.join(ROOT, 'build', 'map_live.json'); m = json.load(open(F)); ids = dict(re.findall(r'configuration-id="([^"]*)"[^>]*? id="([^"]+)"', m['resolved']))
     ops = [{'action': 'update', 'element_id': ids[f'FAQ - {w} {i}'], 'settings': {'paragraph': t}} for i, qa in enumerate(QA, 1) for w, t in zip(('Question', 'Answer'), qa)]
     n = len(QA) + 1
@@ -41,10 +41,10 @@ def live(post):
     if 'results' not in r or any(x['status'] in ('error', 'failed') for x in r['results']):
         raise SystemExit(json.dumps(r)[:2000])
     print(call('elementor-publish-document', {'post_id': post}).get('status'), call('elementor-clear-cache', {}).get('success'))
-    P = os.path.join(ROOT, 'build', 'payload.json'); d = json.load(open(P)); d['xml'] = apply(d['xml'], d['cfg'], d['style'], d['classes'], d['phone'])
+    P = os.path.join(ROOT, 'build', 'payload.json'); d = json.load(open(P)); d['xml'] = apply(ROOT, d['xml'], d['cfg'], d['style'], d['classes'], d['phone'])
     json.dump(d, open(P, 'w'), ensure_ascii=False, indent=1)
-    m['resolved'] = apply(m['resolved'], {k: {} for k in d['cfg']}); json.dump(m, open(F, 'w'), ensure_ascii=False)
+    m['resolved'] = apply(ROOT, m['resolved'], {k: {} for k in d['cfg']}); json.dump(m, open(F, 'w'), ensure_ascii=False)
 
 
 if __name__ == '__main__' and 'live' in sys.argv:
-    live(375445)
+    page = sys.argv[1]; live(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', page), PAGES[page])

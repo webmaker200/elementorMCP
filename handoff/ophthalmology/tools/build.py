@@ -31,6 +31,7 @@ tree = json.loads(open(sys.argv[1]).read().replace('var(--glass-shadow)', GLASS)
 tree['foot'] = 907
 xml = convert.build(tree, dict(zip(srcs(tree['main']), ORDER)))
 O = convert.O; css = convert.page_css()
+import faq; xml = faq.apply(ROOT, xml, O.cfg, O.style)   # only the questions the live site has
 # phones: the long submit label needs more of the button's width
 k = next(x for x in O.style if x.startswith('Audit - Button Request My Free')); O.style[k] += ' @media(--mobile){padding: 8px 56px 8px 14px; font-size: 14px; white-space: normal;}'
 # stacked (tablet / phone): this photo goes below its text, or it meets the photo that ends the section before it

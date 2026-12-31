@@ -15,3 +15,4 @@ Notes
 - Phone values (up to 767px) are in `tools/phone_spacing.py`: 56px between sections, h1 30 / h2 26 / h3 17-22px, text and lists 15px, FAQ questions 16px, centred headings, buttons, figures and icon cards; checklists, tables, steps, denial lists and form fields stay left.
 - Stacked layout: section photos go above their text, never two photos back to back.
 - Audit form: saved in Elementor submissions and emailed to the same people as on the other two pages. It has not been test-submitted.
+* FAQ: only the five questions of https://medcaremso.com/specialties/home-health-billing-services/ (`faqs.json`), at the user's request; the design file had ten. Revision 413230 is the page just before that. Tool: `ophthalmology/tools/faq.py`.

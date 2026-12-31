@@ -38,3 +38,4 @@ Yoast strips preview tokens from URLs, so anonymous preview links return 404 for
 * Phone alignment (up to 767px): headings with their intro, buttons, figures, icon cards and reviews are centred at the user's request; checklists,
   code tables, steps, cause / fix lists, questions and form fields stay left. See `CENTER` in the same file.
 * Drug table on phones: name on top, the four values in two columns (the design's single column left the right half empty).
+* FAQ: only the six questions of https://medcaremso.com/specialties/ophthalmology-billing-services/ (`faqs.json`), at the user's request; the design file had eight. Revision 413234 is the page just before that. Tool: `ophthalmology/tools/faq.py`.

@@ -114,6 +114,7 @@ IMGS = ['cd596658', '30c73503', '4f0e7f8a', 'f7d8a9d6', '1ecaf520', 'f8823dcd', 
 assert len(IMGS) == len(list(srcs(tree['main'])))
 xml = C.build(tree, dict(zip(srcs(tree['main']), IMGS)))
 O = C.O; css = NAME(C.page_css())
+import faq; xml = faq.apply(ROOT, xml, O.cfg, O.style)   # only the questions the live site has
 xml = xml.replace('"Ophthalmology page"', '"Home health page"'); O.style['Home health page'] = O.style.pop('Ophthalmology page'); O.cfg['Home health page'] = O.cfg.pop('Ophthalmology page')
 O.cfg['Audit form'] = json.loads(NAME(json.dumps(O.cfg['Audit form'])))
 # stacked (tablet / phone): these photos go above their text, and never meet the photo of the next section
