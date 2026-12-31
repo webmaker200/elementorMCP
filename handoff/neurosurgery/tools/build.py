@@ -129,6 +129,7 @@ keys = {a['value'] for k in CLASSES for a in O.cfg.get(k, {}).get('attributes', 
 for key in keys:   # the design's phone width for these wrappers would fight the template's padding
     css = css.replace(f'[data-oph~={key}]{{width: calc(100% - 36px) !important;}}\n', '')
 print('full width wrappers', len(CLASSES), 'phone rules dropped', keys)
+import phone; phone.apply(O.style, CLASSES); css = phone.css(css)
 print('widgets', len(O.used), 'payload', len(xml) + len(json.dumps(O.style)) + len(json.dumps(O.cfg)), 'page css', len(css))
 os.makedirs(os.path.join(ROOT, 'build'), exist_ok=True)
 json.dump({'xml': xml, 'cfg': O.cfg, 'style': O.style, 'css': css, 'classes': CLASSES}, open(os.path.join(ROOT, 'build', 'payload.json'), 'w'), ensure_ascii=False, indent=1)

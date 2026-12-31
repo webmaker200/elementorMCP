@@ -12,3 +12,5 @@ Notes
 - The site has `p{margin-block-end:0 !important}`, so `tidy()` turns bottom margins of paragraphs into padding or the next element's top margin.
 - Audit form: saved in Elementor submissions and emailed to the same three people as the ophthalmology form. It has not been test-submitted.
 - `data-oph` is the hook for the few page-level phone rules, shared with ophthalmology.
+* Phone spacing (up to 767px) is tighter than the design at the user's request: 56px between sections, set in `tools/phone.py`.
+  It also zeroes the 7% top/bottom padding that `parent-container` adds on phones.
