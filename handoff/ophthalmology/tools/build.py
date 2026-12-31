@@ -27,13 +27,14 @@ def srcs(n):
         yield from srcs(k)
 
 
-tree = json.loads(open(sys.argv[1]).read().replace('var(--glass-shadow)', GLASS).replace('var(--text-strong)', '#14212B')
-                  .replace('request-demo/?utm_source=ophthalmology-billing-services', 'request-demo/'))  # plain link, as the user asked
+tree = json.loads(open(sys.argv[1]).read().replace('var(--glass-shadow)', GLASS).replace('var(--text-strong)', '#14212B'))   # demo links keep the design's utm_source tag
 tree['foot'] = 907
 xml = convert.build(tree, dict(zip(srcs(tree['main']), ORDER)))
 O = convert.O; css = convert.page_css()
+# phones: the long submit label needs more of the button's width
+k = next(x for x in O.style if x.startswith('Audit - Button Request My Free')); O.style[k] += ' @media(--mobile){padding: 8px 56px 8px 14px; font-size: 14px; white-space: normal;}'
 # Full width like the site template: wrappers take the template's parent-container class (10% sides, 5% up to 1440px);
-# the tinted panels stick out 52px each side, as in the design, so the text inside them lines up with the rest.
+# the five panels keep to the same width (80% / 90% wide boxes).
 CLASSES = {}
 for k, v in O.style.items():
     if 'width: min(1240px, 100% - 48px);' in v:
@@ -41,12 +42,10 @@ for k, v in O.style.items():
         assert ' padding: 0px;' in v and 'min(1240px' not in v, k
         O.style[k] = v.replace(' padding: 0px;', ' padding-top: 0px; padding-bottom: 0px;'); CLASSES[k] = ['parent-container']
     elif 'width: min(1344px, 100% - 48px);' in v:
-        v = v.replace('width: min(1344px, 100% - 48px);', 'width: min(100% - 40px, 80% + 104px);').replace('@media(--mobile){width: calc(100% - 36px); ', '@media(--mobile){')
-        head, *rest = v.split('@media(', 1); tail = '@media(' + rest[0] if rest else ''
-        tail = tail if '@media(--tablet){' in tail else '@media(--tablet){} ' + tail
-        tail = tail.replace('@media(--tablet){', '@media(--tablet){width: calc(100% - 48px); ')
-        tail = tail.replace('@media(--mobile){', '@media(--mobile){width: calc(100% - 36px); ') if '@media(--mobile){' in tail else tail + ' @media(--mobile){width: calc(100% - 36px); }'
-        O.style[k] = head + '@media(--laptop){width: min(100% - 40px, 90% + 104px); } ' + tail
+        assert '@media(--laptop)' not in v, k
+        v = v.replace('width: min(1344px, 100% - 48px);', 'width: 80%;').replace('width: calc(100% - 36px);', '')
+        h, t, r = v.partition('@media('); O.style[k] = h + '@media(--laptop){width: 90%;} ' + t + r
+css = css.replace(' width: calc(100% - 24px) !important;', '').replace('width: calc(100% - 24px) !important; ', '')   # phone width of the panels
 keys = {a['value'] for k in CLASSES for a in O.cfg.get(k, {}).get('attributes', []) if a['key'] == 'data-oph'}
 for key in keys:   # the design's phone width for these wrappers would fight the template's padding
     css = css.replace(f'[data-oph~={key}]{{width: calc(100% - 36px) !important;}}\n', '')
