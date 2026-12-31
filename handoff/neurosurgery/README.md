@@ -20,3 +20,4 @@ Notes
 * Running text and list items are 15px on phones (16 or 17px in the design), at the user's request. Smaller notes, form labels and codes keep their size; the bold titles of neurosurgery list items are 16px.
 * Phone alignment (up to 767px): headings with their intro, buttons, figures, icon cards and reviews are centred at the user's request; checklists,
   code tables, steps, cause / fix lists, questions and form fields stay left. See `CENTER` in the same file.
+* FAQ: the six questions of https://medcaremso.com/specialties/neurosurgery-billing-services/ word for word (`faqs.json`, `tools/faq.py`), at the user's request, in place of the design file's eight. Revision 413231 is the page just before that.
