@@ -31,3 +31,5 @@ Yoast strips preview tokens from URLs, so anonymous preview links return 404 for
   `tools/phone_spacing.py` (shared logic in `../neurosurgery/tools/phone.py`).
 * The site's own header and footer are used, not the design's.
 * Reason cards 2 and 3 are up to 48px shorter at tablet widths: the design equalises them with a script.
+* Phone heading sizes (up to 767px) are smaller than the design at the user's request: h1 30px, h2 26px, h3 17-22px; same file as the phone spacing.
+* Drug table on phones: name on top, the four values in two columns (the design's single column left the right half empty).

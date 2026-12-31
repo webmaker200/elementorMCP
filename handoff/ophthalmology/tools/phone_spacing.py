@@ -38,6 +38,15 @@ SPACING = {
     'Audit - Section': 'padding: 56px 0px 56px 0px;',
     'Audit - Card': 'padding: 40px 28px 28px 28px; gap: 32px;',
 }
+CELL = 'padding: 0px 0px 0px 0px; grid-template-columns: minmax(0px, 1fr); gap: 2px; align-content: start;'
+NAMES = ('Aflibercept (Eylea)', 'Aflibercept HD (Eylea HD)', 'Ranibizumab (Lucentis)', 'Faricimab (Vabysmo)', 'Bevacizumab (Avastin), repackaged')
+CELLS = ('J0178', '1 mg', '2 mg', '2', 'J0177', '1 mg 2', '8 mg', '8', 'J2778', '0.1 mg', '0.5 mg', '5', 'J2777', '0.1 mg 2', '6 mg', '60',
+         'Varies by payer', 'Varies', '1.25 mg', 'Per payer rule')
+TEXT = {   # drug table: name on top, the four values in two even columns, so the card is filled
+    **{f'Retina - Row {n}': 'display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 12px 16px;' for n in range(2, 7)},
+    **{f'Retina - {n}': 'padding: 0px 0px 0px 0px; grid-column: 1 / -1;' for n in NAMES},
+    **{f'Retina - {n}': CELL for n in CELLS},
+}
 
 if __name__ == '__main__' and 'live' in sys.argv:
-    phone.live(375429, ROOT, SPACING)
+    phone.live(375429, ROOT)

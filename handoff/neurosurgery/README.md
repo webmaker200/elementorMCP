@@ -14,3 +14,4 @@ Notes
 - `data-oph` is the hook for the few page-level phone rules, shared with ophthalmology.
 * Phone spacing (up to 767px) is tighter than the design at the user's request: 56px between sections, set in `tools/phone.py`.
   It also zeroes the 7% top/bottom padding that `parent-container` adds on phones.
+* Phone heading sizes (up to 767px) are smaller than the design at the user's request: h1 30px, h2 26px, h3 17-22px; same file as the phone spacing.

@@ -1,4 +1,4 @@
-"""Phone spacing (up to 767px). The design keeps its tablet / desktop distances on phones, which left 140-210px
+"""Phone spacing and heading sizes (up to 767px). The design keeps its tablet / desktop distances on phones, which left 140-210px
 between sections; the user asked for less. Used by build.py; `python3 phone.py live` patches only these on the live page."""
 import json, os, re, sys
 
@@ -46,26 +46,56 @@ SPACING = {
     'Audit - Card': 'padding: 40px 28px 28px 28px; gap: 32px;',
 }
 
+# phone heading sizes: the design's size -> the size used up to 767px (the user asked for slightly smaller headings)
+SIZES = {36: 30, 31: 26, 28: 24, 26: 22, 24: 20, 22: 19, 21: 19, 20: 18, 19: 17, 18: 17}
+TEXT = {   # titles and large figures that are not heading elements
+    **{k: '& b{font-size: 18px; }' for k in ('Hero - Neurosurgery Spine, cranial, neuro', 'Hero - Neurology Office visits, EEG, EMG,',
+       'Process - 1 Schedule Coverage and authoriza', 'Process - 2 Report We collect the operative', 'Process - 3 Code Procedures, add-ons, and m',
+       'Process - 4 Claim The claim is checked agai', 'Process - 5 Follow through Payment is check')},
+    **{k: 'font-size: 34px;' for k in ('Why different - 100%', 'Why different - 50%', 'Why different - 100% 2')},
+}
+
+def mobile(v):
+    """(start, end) of the phone block's content in a style, or None"""
+    i = v.find('@media(--mobile){')
+    if i < 0: return None
+    i += len('@media(--mobile){'); j, depth = i, 1
+    while depth: depth += {'{': 1, '}': -1}.get(v[j], 0); j += 1
+    return i, j - 1
+
+def headings(cfg, style):
+    out = {}
+    for k, c in cfg.items():
+        if not re.fullmatch('h[1-6]', str(c.get('tag', ''))): continue
+        m = mobile(style[k]); size = re.search(r'font-size: (?:clamp\()?([\d.]+)px', style[k][m[0]:m[1]]) if m else None
+        size = size or re.search(r'font-size: (?:clamp\()?([\d.]+)px', style[k])
+        out[k] = f'font-size: {SIZES[int(float(size[1]))]}px;'
+    return out
+
 def values(names, wrappers, spacing=SPACING):
     out = {k: SECTION for k in names if k.endswith(' - Section')}; out.update(spacing)
     for k in wrappers: out[k] = (WRAPPER + ' ' + out.get(k, '')).strip()
     assert not set(out) - set(names), set(out) - set(names)
     return out
 
-def apply(style, wrappers, spacing=SPACING):
-    for k, add in values(style, wrappers, spacing).items():
-        v = style[k]; i = v.find('@media(--mobile){')
-        if i < 0: style[k] = v + ' @media(--mobile){' + add + '}'; continue
-        j = i + len('@media(--mobile){'); depth = 1
-        while depth: depth += {'{': 1, '}': -1}.get(v[j], 0); j += 1
-        style[k] = v[:j - 1] + ' ' + add + v[j - 1:]
+def apply(style, wrappers, spacing=SPACING, cfg=None, text=TEXT):
+    """adds the phone values to the styles; returns what was added, for live()"""
+    adds = values(style, wrappers, spacing)
+    for more in (headings(cfg, style), text):
+        for k, v in more.items(): adds[k] = (adds.get(k, '') + ' ' + v).strip()
+    assert not set(adds) - set(style), set(adds) - set(style)
+    for k, add in adds.items():
+        m = mobile(style[k])
+        style[k] = style[k] + ' @media(--mobile){' + add + '}' if not m else style[k][:m[1]] + ' ' + add + style[k][m[1]:]
+        if '{' in style[k][slice(*mobile(style[k]))]: adds[k] = style[k][slice(*mobile(style[k]))]   # nested rules are replaced as a whole
+    return adds
 
 def css(s, changes=CSS):
     for a, b in changes: assert a in s, a; s = s.replace(a, b)
     return s
 
-def live(post, root, spacing=SPACING):
-    """patch only the phone spacing of the page that is already live, then publish"""
+def live(post, root):
+    """patch only the phone values of the page that is already live, then publish"""
     sys.path.insert(0, os.path.join(root, '..', 'healus', 'tools'))
     import mcp
     def call(n, a):
@@ -74,7 +104,7 @@ def live(post, root, spacing=SPACING):
             except (KeyError, IndexError): mcp._sid[0] = None; mcp.init()
     d = json.load(open(os.path.join(root, 'build', 'payload.json'))); m = json.load(open(os.path.join(root, 'build', 'map_live.json')))['resolved']
     ids = dict(re.findall(r'configuration-id="([^"]*)"[^>]*? id="([^"]+)"', m))
-    ops = [{'action': 'update', 'element_id': ids[k], 'style': '@media(--mobile){' + v + '}'} for k, v in values(d['style'], d['classes'], spacing).items()]
+    ops = [{'action': 'update', 'element_id': ids[k], 'style': '@media(--mobile){' + v + '}'} for k, v in d['phone'].items()]
     for i in range(0, len(ops), 25):
         r = call('elementor-manage-elements', {'post_id': post, 'operations': ops[i:i + 25]})
         print(len(ops[i:i + 25]), {x['status'] for x in r['results']}, 'undo', r.get('undo_revision_id'))
